@@ -122,7 +122,7 @@ export default function SearchResultsPosts({
           >
             <Pressable
               className={clsx(
-                'bg-white active:bg-blue-50 px-5 py-2 rounded-full shadow shadow-blue-600',
+                'ml-8 bg-white active:bg-blue-50 px-5 py-2 rounded-full shadow shadow-blue-600',
                 mutation.isPending && 'opacity-50',
               )}
               onPress={() =>
@@ -133,7 +133,7 @@ export default function SearchResultsPosts({
               }
               disabled={mutation.isPending}
             >
-              <Text className="text-blue-800">
+              <Text numberOfLines={1} className="text-blue-800">
                 {followingTag ? 'Unfollow' : 'Follow'}{' '}
                 <Text className="font-medium">{query}</Text>
               </Text>

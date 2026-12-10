@@ -28,7 +28,7 @@ export default function SearchBox({
       style={{ marginTop: sx.paddingTop }}
       className={clsx(
         className,
-        'flex-row items-center border-b border-gray-600 h-16 pr-2',
+        'flex-row items-center border-b border-gray-600 h-16',
         ringClassName,
       )}
     >
@@ -43,14 +43,15 @@ export default function SearchBox({
         {...inputProps}
         placeholderTextColorClassName="accent-gray-500"
         placeholder="Search text or enter URL"
-        className="text-white grow"
+        className="text-white shrink grow"
+        numberOfLines={1}
         value={searchTerm}
         onChangeText={setSearchTerm}
         inputMode="search"
         onSubmitEditing={(e) => onSearch(e.nativeEvent.text)}
       />
       <TouchableOpacity
-        className="absolute top-3 right-2 z-10 p-2 rounded-full"
+        className="shrink-0 grow-0 p-2 mr-2 rounded-full"
         accessibilityLabel="Clear search"
         onPress={() => {
           if (query) {

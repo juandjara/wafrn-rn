@@ -8,10 +8,13 @@ import SearchResultsPosts from '@/components/search/SearchResultsPosts'
 import SearchBox from '@/components/search/SearchBox'
 
 const HISTORY_LIMIT = 20
+const QUERY_LIMIT = 4000
 
 export default function Search() {
   const { q } = useLocalSearchParams<{ q: string }>()
-  const query = decodeURIComponent(q || '').toLowerCase()
+  const query = decodeURIComponent(q || '')
+    .toLowerCase()
+    .slice(0, QUERY_LIMIT)
 
   const {
     value: recent,
@@ -23,6 +26,7 @@ export default function Search() {
     if (!newQuery) {
       router.setParams({ q: '' })
     } else if (!loadingRecent) {
+      newQuery = newQuery.slice(0, QUERY_LIMIT)
       const prev = (recent || []).filter((item) => item !== newQuery)
       const next = [newQuery, ...prev].slice(0, HISTORY_LIMIT)
       setRecent(next)

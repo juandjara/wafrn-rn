@@ -9,6 +9,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons'
 import useAsyncStorage from '@/lib/useLocalStorage'
 
 const HISTORY_LIMIT = 20
+const QUERY_LIMIT = 4000
 
 export default function RightSidebar() {
   const gray300 = useCSSString('--color-gray-300')
@@ -27,6 +28,7 @@ export default function RightSidebar() {
     if (!newQuery || loadingRecent) {
       return
     }
+    newQuery = newQuery.slice(0, QUERY_LIMIT)
     const prev = (recent || []).filter((item) => item !== newQuery)
     const next = [newQuery, ...prev].slice(0, HISTORY_LIMIT)
     await setRecent(next)
