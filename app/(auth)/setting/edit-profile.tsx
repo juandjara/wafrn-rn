@@ -99,12 +99,12 @@ export default function EditProfile() {
   const savedFormState: FormState = {
     avatar: me?.avatar
       ? {
-          uri: formatAvatarUrl(me?.id || ''),
+          uri: formatAvatarUrl(me),
         }
       : null,
     headerImage: me?.headerImage
       ? {
-          uri: formatHeaderUrl(me?.id || ''),
+          uri: formatHeaderUrl(me),
         }
       : null,
     name: me?.name || '',

@@ -16,7 +16,7 @@ export default function ReportRibbon({
   return (
     <BaseRibbon
       className={className}
-      avatar={formatAvatarUrl(user.id)}
+      avatar={formatAvatarUrl(user)}
       name={formatUserUrl(user.url)}
       emojis={[]}
       link={`/user/${user.url}`}

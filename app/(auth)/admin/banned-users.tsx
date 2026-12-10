@@ -31,7 +31,7 @@ export default function BanList() {
         renderItem={({ item }) => (
           <View className="p-3 bg-gray-800 rounded-lg mb-3 m-2">
             <View className="flex-row items-center gap-3">
-              <Image source={{ uri: formatAvatarUrl(item.id) }} style={cn} />
+              <Image source={{ uri: formatAvatarUrl(item) }} style={cn} />
               <Text className="text-white grow shrink">{item.url}</Text>
             </View>
             <Pressable

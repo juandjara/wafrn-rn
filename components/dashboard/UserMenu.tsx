@@ -28,7 +28,7 @@ export default function UserMenu({ size }: { size?: number }) {
   const { env } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
 
-  const avatar = formatAvatarUrl(me?.id ?? '')
+  const avatar = me ? formatAvatarUrl(me) : ''
   const { accounts, loading, selectAccount } = useAccounts()
 
   const gray600 = useCSSString('--color-gray-600')

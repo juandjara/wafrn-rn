@@ -143,7 +143,7 @@ export function usePluraldawnSystem(userId: string) {
 
 /** the name, avatar and handle to show for a user, replaced by its member's when `user.memberId` is set */
 export function useDisplayUser(
-  user: Pick<PostUser, 'id' | 'url' | 'name' | 'memberId'>,
+  user: Pick<PostUser, 'id' | 'url' | 'name' | 'avatar' | 'memberId'>,
 ) {
   const { data: member } = useQuery({
     ...pluraldawnSystemQuery(user.id),
@@ -153,7 +153,7 @@ export function useDisplayUser(
   if (!member) {
     return {
       name: user.name,
-      avatarUrl: formatAvatarUrl(user.id),
+      avatarUrl: formatAvatarUrl(user),
       handle: formatUserUrl(user.url),
     }
   }
@@ -161,7 +161,7 @@ export function useDisplayUser(
     name: member.name,
     avatarUrl: member.avatarEmojiUuid
       ? formatEmojiUrl(member.avatarEmojiUuid)
-      : formatAvatarUrl(user.id),
+      : formatAvatarUrl(user),
     handle: formatMemberHandle(user.url, member.id),
   }
 }

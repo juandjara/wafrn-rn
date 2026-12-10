@@ -162,7 +162,7 @@ export default function UserDetail({ user }: { user: User }) {
     <View className="mb-2">
       {user.headerImage ? (
         <ZoomableImage
-          src={formatHeaderUrl(user.id)}
+          src={formatHeaderUrl(user)}
           width={width}
           height={height}
           className="border-b border-gray-500"
@@ -176,7 +176,7 @@ export default function UserDetail({ user }: { user: User }) {
       )}
       <View className="flex-row justify-center items-center my-4 rounded-md -mt-12">
         <ZoomableImage
-          src={formatAvatarUrl(user.id)}
+          src={formatAvatarUrl(user)}
           width={150}
           height={150}
           className="rounded-xl border border-gray-500 bg-black"
@@ -328,7 +328,7 @@ export default function UserDetail({ user }: { user: User }) {
                 <Link key={f.id} href={`/user/${f.url}`}>
                   <Image
                     key={f.id}
-                    source={formatAvatarUrl(f.id)}
+                    source={formatAvatarUrl(f)}
                     style={{ width: 32, height: 32, borderRadius: 100 }}
                   />
                 </Link>

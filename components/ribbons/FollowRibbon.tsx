@@ -13,7 +13,7 @@ export default function FollowRibbon({
 }) {
   return (
     <BaseRibbon
-      avatar={formatAvatarUrl(user.id)}
+      avatar={formatAvatarUrl(user)}
       name={user.name}
       emojis={emojis}
       link={`/user/${user.url}`}

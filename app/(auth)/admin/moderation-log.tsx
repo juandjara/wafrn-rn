@@ -107,7 +107,7 @@ function ModerationActionItem({ item }: { item: ModerationAction }) {
   return (
     <View className="bg-indigo-950 border-b border-gray-600">
       <BaseRibbon
-        avatar={formatAvatarUrl(item.admin.id)}
+        avatar={formatAvatarUrl({ id: item.admin.id, avatar: undefined })}
         name={item.admin.name}
         label={`did some admin stuff`}
         className="px-2"

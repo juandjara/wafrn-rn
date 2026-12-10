@@ -16,7 +16,7 @@ export default function EmojiReactRibbon({
 }) {
   return (
     <BaseRibbon
-      avatar={formatAvatarUrl(user.id)}
+      avatar={formatAvatarUrl(user)}
       name={user.name}
       emojis={userEmojis}
       link={`/user/${user.url}`}

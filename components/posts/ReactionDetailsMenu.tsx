@@ -56,7 +56,7 @@ export default function ReactionDetailsMenu({
       >
         <Pressable className="my-1 flex-row items-center gap-2">
           <Image
-            source={{ uri: formatAvatarUrl(user.id) }}
+            source={{ uri: formatAvatarUrl(user) }}
             style={{ borderRadius: 8, width: 24, height: 24 }}
           />
           <Text className="text-gray-200 grow shrink-0">

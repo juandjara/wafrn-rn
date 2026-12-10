@@ -25,7 +25,7 @@ export default function FollowCard({ follow }: { follow: Follow }) {
   return (
     <View className="flex-row gap-3 items-stretch">
       <Image
-        source={{ uri: formatAvatarUrl(follow.id) }}
+        source={{ uri: formatAvatarUrl(follow) }}
         style={[
           useResolveClassNames(
             'rounded-md border border-gray-500 shrink-0 my-3 mx-1',

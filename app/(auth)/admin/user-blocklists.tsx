@@ -43,7 +43,7 @@ export default function UserBlocklists() {
                     <Image
                       style={imageCn}
                       source={{
-                        uri: formatAvatarUrl(item.blockedUser.id),
+                        uri: formatAvatarUrl(item.blockedUser),
                       }}
                     />
                     <Text className="text-white grow shrink">

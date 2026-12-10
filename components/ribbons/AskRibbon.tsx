@@ -16,7 +16,7 @@ export default function AskRibbon({
   return (
     <BaseRibbon
       className={className}
-      avatar={user ? formatAvatarUrl(user.id) : ''}
+      avatar={user ? formatAvatarUrl(user) : ''}
       name={user?.name ?? 'Anon'}
       emojis={emojis ?? []}
       link={user ? `/user/${user.url}` : ''}

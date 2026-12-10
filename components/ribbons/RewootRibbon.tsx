@@ -15,7 +15,7 @@ export default function RewootRibbon({
 }) {
   return (
     <BaseRibbon
-      avatar={formatAvatarUrl(user.id)}
+      avatar={formatAvatarUrl(user)}
       name={user.name}
       emojis={emojis}
       icon={

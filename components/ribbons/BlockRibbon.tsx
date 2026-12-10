@@ -18,7 +18,7 @@ export default function BlockRibbon({
   return (
     <BaseRibbon
       className={className}
-      avatar={formatAvatarUrl(user.id)}
+      avatar={formatAvatarUrl(user)}
       name={formatUserUrl(user.url)}
       emojis={[]}
       link={`/user/${user.url}`}

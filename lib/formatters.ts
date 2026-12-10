@@ -56,19 +56,34 @@ function formatCacheHost(host?: string) {
   return host.startsWith('http') ? host : `https://${host}`
 }
 
-export function formatHeaderUrl(userId: string, cacheHost?: string) {
-  if (!userId) {
+// we need the actual image path and not just the id to help expo-image revalidate
+// because expo-image caches by URL and never revalidates
+export function formatHeaderUrl(
+  user: { id: string; headerImage: string | null | undefined },
+  cacheHost?: string,
+) {
+  if (!user.id) {
     return ''
   }
   const host = formatCacheHost(cacheHost)
-  return `${host}/api/v2/cache/header/${userId}`
+  const url = `${host}/api/v2/cache/header/${user.id}`
+  return user.headerImage
+    ? `${url}?v=${encodeURIComponent(user.headerImage)}`
+    : url
 }
-export function formatAvatarUrl(userId: string, cacheHost?: string) {
-  if (!userId) {
+
+// we need the actual image path and not just the id to help expo-image revalidate
+// because expo-image caches by URL and never revalidates
+export function formatAvatarUrl(
+  user: { id: string; avatar: string | null | undefined },
+  cacheHost?: string,
+) {
+  if (!user.id) {
     return ''
   }
   const host = formatCacheHost(cacheHost)
-  return `${host}/api/v2/cache/avatar/${userId}`
+  const url = `${host}/api/v2/cache/avatar/${user.id}`
+  return user.avatar ? `${url}?v=${encodeURIComponent(user.avatar)}` : url
 }
 export function formatMediaIdUrl(mediaId: string, cacheHost?: string) {
   const host = formatCacheHost(cacheHost)

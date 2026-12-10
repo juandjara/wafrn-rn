@@ -144,7 +144,7 @@ function MentionSuggestionItem({
       <Image
         contentFit="contain"
         enforceEarlyResizing
-        source={{ uri: formatAvatarUrl(user.id) }}
+        source={{ uri: formatAvatarUrl(user) }}
         style={{ width: 48, height: 48 }}
       />
       <Text className="text-white text-lg font-medium shrink">{url}</Text>

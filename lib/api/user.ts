@@ -190,7 +190,10 @@ export function useAccounts() {
         return null
       }
       // avatars must be fetched from the home server because current server may not have them cached
-      const avatar = formatAvatarUrl(user.userId, a.cacheHost || a.instance)
+      const avatar = formatAvatarUrl(
+        { id: user.userId, avatar: undefined },
+        a.cacheHost || a.instance,
+      )
       const instanceHost = isValidURL(a.instance)
         ? new URL(a.instance).host
         : a.instance
