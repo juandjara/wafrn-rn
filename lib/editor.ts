@@ -330,8 +330,8 @@ export function useEditorData() {
       formState.contentWarning = post.content_warning || ''
       formState.contentWarningOpen = !!post.content_warning
       formState.articleMode = !!post.slug
-      formState.articleTitle = post.title
-      formState.articleSlug = post.slug
+      formState.articleTitle = post.title ?? undefined
+      formState.articleSlug = post.slug ?? undefined
 
       if (post.replyControl) {
         formState.canReply = post.replyControl

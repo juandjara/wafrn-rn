@@ -40,39 +40,52 @@ export const EXCLUSIVITY_LABELS = {
 }
 
 type PostArticle = {
-  title?: string
-  slug?: string
+  title?: string | null
+  slug?: string | null
 }
+
+export type BlueskySelfLabel = 'porn' | 'sexual' | 'nudity'
 
 export type Post = {
   id: string
-  content_warning: string
+  content_warning: string | null
+  forcedCw?: string | null // CW imposed by moderation, shown on top of the author's own
+  blueskySelfLabel?: BlueskySelfLabel | null
+  blueskyGraphicMedia?: boolean
   content: string
-  markdownContent?: string
+  markdownContent?: string | null
   remotePostId: string | null
   privacy: PrivacyLevel
   featured?: string | null // ISO string of when the post was pinned
-  isRewoot?: boolean // TODO: defined only for local posts
-  isDeleted?: boolean // TODO: (not sure about this one) defined only for local posts ??
+  isReblog?: boolean
+  isDeleted?: boolean
   isReply?: boolean
   isBskyExclusive?: boolean
+  waitToSendPost?: boolean // held until a manual-approval interaction is accepted
+  authorizationUrl?: string | null
+  publishAt?: string | null // ISO string, set for scheduled posts
+  queuedPostPublishing?: boolean | null
   createdAt: string // ISO string
   updatedAt: string // ISO string
   userId: string
   hierarchyLevel: number
   parentId: string | null
   rootId?: string | null
+  detached?: boolean
+  language?: string | null
   notes: number
-  bskyCid?: string
-  bskyUri?: string // uri in the format at://<did>/app.bsky.feed.post/<postId>
+  bskyCid?: string | null
+  bskyUri?: string | null // uri in the format at://<did>/app.bsky.feed.post/<postId>
   displayUrl: string | null // for cases of bridging and such
   exclusivity?: Exclusivity
 } & PostInteractionControl &
   PostArticle
+
 export type PostThread = Post & {
   ancestors: Post[]
   notes: number
   omittedAncestors?: number // number of ancestors cut from the thread
+  omittedAncestorsAfter?: string | null // id of the ancestor the omitted ones come after
 }
 
 export type PostUser = {

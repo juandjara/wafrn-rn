@@ -44,7 +44,7 @@ export const INLINE_MEDIA_REGEX = /!\[media-(\d+)\]/gi
 const AI_REPLACE_REGEX = /(\bAI\b)|(\bhttps?:\/\/[^\s$.?#].[^\s]*\b)/gi
 
 export function isEmptyRewoot(post: Post, context: DashboardContextData) {
-  if (post.isRewoot) {
+  if (post.isReblog) {
     return true
   }
 
