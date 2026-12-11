@@ -7,16 +7,16 @@
     <key>com.apple.developer.associated-domains</key>
     <array>
       <string>applinks:app.wafrn.net</string>
-      <string>applinks:bark.wolp.chat</string>
       <string>applinks:fedisky.it</string>
-      <string>applinks:social.cybernetica.cc</string>
       <string>applinks:wafrn.vaguely.art</string>
+      <string>applinks:social.cybernetica.cc</string>
       <string>applinks:problemeowtic.net</string>
       <string>applinks:homestuck.fr</string>
       <string>applinks:vifrn.vilant.org</string>
       <string>applinks:waf.gaycatgirl.sex</string>
       <string>applinks:waf.c00lest-kats-on.ovh</string>
       <string>applinks:sleepy.girlkissing.club</string>
+      <string>applinks:shitposting.jetzt</string>
       <string>applinks:dragonite.blog</string>
       <string>applinks:neo.tokyonight.city</string>
       <string>applinks:wafrn.is.sillyand.gay</string>
@@ -29,11 +29,11 @@
       <string>applinks:irminsul.cc</string>
       <string>applinks:club.endormis.cat</string>
       <string>applinks:wf.jbc.lol</string>
-      <string>applinks:plaza.minkalia.city</string>
       <string>applinks:wafrn.nikes.website</string>
       <string>applinks:wafrn.bunnynabbit.com</string>
       <string>applinks:wafrn.catgirlpatchouli.online</string>
       <string>applinks:killevery.one</string>
+      <string>applinks:plaza.minkalia.city</string>
       <string>applinks:social.sztupy.hu</string>
       <string>applinks:blog.goodanser.com</string>
       <string>applinks:social.stg.sztupy.hu</string>
