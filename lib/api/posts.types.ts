@@ -9,7 +9,7 @@ export enum InteractionControl {
   FollowersAndFollowing = 3,
   FollowersAndMentioned = 4,
   FollowingAndMentioned = 5,
-  FollowersFollowersAndMentioned = 6,
+  FollowersFollowingAndMentioned = 6,
   MentionedUsersOnly = 7,
   NoOne = 8,
   // Same audiences as above, but interactions are held (waitToSendPost)

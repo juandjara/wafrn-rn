@@ -36,7 +36,7 @@ export function interactionControlToOptions(
       return ['followers', 'mentioned']
     case InteractionControl.FollowingAndMentioned:
       return ['following', 'mentioned']
-    case InteractionControl.FollowersFollowersAndMentioned:
+    case InteractionControl.FollowersFollowingAndMentioned:
       return ['followers', 'following', 'mentioned']
     case InteractionControl.MentionedUsersOnly:
       return ['mentioned']
@@ -58,7 +58,7 @@ export function interactionOptionsToControl(options: InteractionOption[]) {
     options.includes('followers') &&
     options.includes('following')
   ) {
-    return InteractionControl.FollowersFollowersAndMentioned
+    return InteractionControl.FollowersFollowingAndMentioned
   }
   if (options.includes('following') && options.includes('mentioned')) {
     return InteractionControl.FollowingAndMentioned
