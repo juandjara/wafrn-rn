@@ -1,4 +1,9 @@
-import { InteractionControl } from './api/posts.types'
+import {
+  DashboardData,
+  InteractionControl,
+  Post,
+  PostThread,
+} from './api/posts.types'
 
 export type InteractionOption =
   | 'anyone'
@@ -25,6 +30,33 @@ export function isManualApproval(control?: InteractionControl) {
     control !== undefined &&
     control >= InteractionControl.AnyoneManualApproval &&
     control <= InteractionControl.MentionedUsersOnlyManualApproval
+  )
+}
+
+// undefined when the root is hidden from the viewer and so missing from ancestors
+export function findRootPost(post: PostThread): Post | undefined {
+  if (!post.rootId || post.rootId === post.id) {
+    return post
+  }
+  return post.ancestors.find((a) => a.id === post.rootId)
+}
+
+export function replyNeedsApproval(reply: DashboardData, posterId: string) {
+  const parent = reply.posts[0]
+  if (!parent) {
+    return false
+  }
+  const policyPost =
+    parent.replyControl === InteractionControl.SameAsOp
+      ? findRootPost(parent)
+      : parent
+  return (
+    !!policyPost &&
+    isManualApproval(policyPost.replyControl) &&
+    policyPost.userId !== posterId &&
+    !reply.mentions.some(
+      (m) => m.post === parent.id && m.userMentioned === posterId,
+    )
   )
 }
 

@@ -57,6 +57,7 @@ import PostingAsSelector from '@/components/editor/PostingAsSelector'
 import { usePluraldawnSystem } from '@/lib/api/pluraldawn'
 import BottomSheet from '@/components/BottomSheet'
 import InteractionControlPicker from '@/components/InteractionControlPicker'
+import { replyNeedsApproval } from '@/lib/interactionControl'
 import RadioGroup from '@/components/RadioGroup'
 
 export default function EditorView() {
@@ -72,7 +73,6 @@ export default function EditorView() {
     replyLabel,
     privacySelectDisabled,
     interactionControlDisabled,
-    replyNeedsApproval,
     maxPrivacy,
     invertMaxPrivacy,
   } = useEditorData()
@@ -530,7 +530,9 @@ export default function EditorView() {
               </View>
             </View>
           </View>
-          {replyNeedsApproval ? (
+          {params.type === 'reply' &&
+          reply &&
+          replyNeedsApproval(reply, form.postingAs) ? (
             <View className="mx-2 mt-2 flex-row items-start gap-2 rounded-lg bg-indigo-950 px-3 py-2">
               <Ionicons
                 name="warning"

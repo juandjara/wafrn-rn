@@ -15,12 +15,7 @@ import {
   combineDashboardContextPages,
 } from './api/dashboard'
 import { useAsks } from './asks'
-import {
-  Exclusivity,
-  InteractionControl,
-  Post,
-  PostUser,
-} from './api/posts.types'
+import { Exclusivity, InteractionControl, PostUser } from './api/posts.types'
 import { useShareIntentContext } from 'expo-share-intent'
 import {
   generateValueFromMentionStateAndChangedText,
@@ -29,7 +24,7 @@ import {
 import { EDITOR_TRIGGERS_CONFIG } from './api/content'
 import type { PluraldawnSystem } from './api/pluraldawn'
 import { matchPluraldawnText } from './pluraldawn'
-import { isManualApproval } from './interactionControl'
+import { findRootPost } from './interactionControl'
 
 export type EditorSearchParams = {
   text?: string
@@ -217,7 +212,6 @@ export function useEditorData() {
     let privacySelectDisabled = false
     let interactionControlDisabled =
       params.type === 'edit' || params.type === 'reply'
-    let replyNeedsApproval = false
     let maxPrivacy: PrivacyLevel | undefined
     let invertMaxPrivacy = false
 
@@ -236,26 +230,12 @@ export function useEditorData() {
       if (replyPost) {
         formState.exclusivity = replyPost.exclusivity
 
-        let root = replyPost as Post | undefined
-        if (replyPost.rootId && replyPost.rootId !== replyPost.id) {
-          root = replyPost.ancestors.find((a) => a.id === replyPost.rootId)
-        }
-        if (root?.replyControl === InteractionControl.Anyone) {
+        if (
+          findRootPost(replyPost)?.replyControl === InteractionControl.Anyone
+        ) {
           interactionControlDisabled = false
           formState.canReply = defaultCanReply
         }
-
-        const policyPost =
-          replyPost.replyControl === InteractionControl.SameAsOp
-            ? root
-            : replyPost
-        const mentionedByParent = reply.mentions.some(
-          (m) => m.post === replyPost.id && m.userMentioned === me?.userId,
-        )
-        replyNeedsApproval =
-          !mentionedByParent &&
-          policyPost?.userId !== me?.userId &&
-          isManualApproval(policyPost?.replyControl)
 
         maxPrivacy = replyPost.privacy
         formState.privacy = isLessPrivateThan(replyPost.privacy, defaultPrivacy)
@@ -411,7 +391,6 @@ export function useEditorData() {
       isLoading,
       privacySelectDisabled,
       interactionControlDisabled,
-      replyNeedsApproval,
       maxPrivacy,
       invertMaxPrivacy,
     }
