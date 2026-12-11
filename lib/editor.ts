@@ -15,7 +15,12 @@ import {
   combineDashboardContextPages,
 } from './api/dashboard'
 import { useAsks } from './asks'
-import { Exclusivity, InteractionControl, PostUser } from './api/posts.types'
+import {
+  Exclusivity,
+  InteractionControl,
+  Post,
+  PostUser,
+} from './api/posts.types'
 import { useShareIntentContext } from 'expo-share-intent'
 import {
   generateValueFromMentionStateAndChangedText,
@@ -209,6 +214,8 @@ export function useEditorData() {
     }
 
     let privacySelectDisabled = false
+    let interactionControlDisabled =
+      params.type === 'edit' || params.type === 'reply'
     let maxPrivacy: PrivacyLevel | undefined
     let invertMaxPrivacy = false
 
@@ -226,10 +233,21 @@ export function useEditorData() {
       const replyPost = reply.posts[0]
       if (replyPost) {
         formState.exclusivity = replyPost.exclusivity
+
+        let root = replyPost as Post | undefined
+        if (replyPost.rootId && replyPost.rootId !== replyPost.id) {
+          root = replyPost.ancestors.find((a) => a.id === replyPost.rootId)
+        }
+        if (root?.replyControl === InteractionControl.Anyone) {
+          interactionControlDisabled = false
+          formState.canReply = defaultCanReply
+        }
+
         maxPrivacy = replyPost.privacy
         formState.privacy = isLessPrivateThan(replyPost.privacy, defaultPrivacy)
           ? defaultPrivacy
           : replyPost.privacy
+
         const replyCW = replyPost.content_warning || ''
         if (replyCW) {
           const cw = replyCW.toLowerCase().startsWith('re:')
@@ -239,7 +257,6 @@ export function useEditorData() {
           formState.contentWarningOpen = true
         }
 
-        // generating mentionsPrefix and mentionedUserIds
         const userId = replyPost.userId
 
         privacySelectDisabled = !!replyPost.isBskyExclusive
@@ -332,14 +349,7 @@ export function useEditorData() {
       formState.articleMode = !!post.slug
       formState.articleTitle = post.title ?? undefined
       formState.articleSlug = post.slug ?? undefined
-
-      if (post.replyControl) {
-        formState.canReply = post.replyControl
-      } else if (post.parentId) {
-        formState.canReply = InteractionControl.SameAsOp
-      } else {
-        formState.canReply = InteractionControl.Anyone
-      }
+      formState.canReply = post.replyControl ?? InteractionControl.Anyone
       formState.canQuote = !post.quoteControl
 
       if (post.parentId) {
@@ -386,6 +396,7 @@ export function useEditorData() {
       mentionedUsers,
       isLoading,
       privacySelectDisabled,
+      interactionControlDisabled,
       maxPrivacy,
       invertMaxPrivacy,
     }

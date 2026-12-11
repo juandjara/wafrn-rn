@@ -71,6 +71,7 @@ export default function EditorView() {
     mentionedUsers,
     replyLabel,
     privacySelectDisabled,
+    interactionControlDisabled,
     maxPrivacy,
     invertMaxPrivacy,
   } = useEditorData()
@@ -555,7 +556,11 @@ export default function EditorView() {
             }}
           />
         </BottomSheet>
-        <EditorActions actions={actions} form={form} />
+        <EditorActions
+          actions={actions}
+          form={form}
+          interactionControlDisabled={interactionControlDisabled}
+        />
       </KeyboardAvoidingView>
     </DashboardContextProvider>
   )

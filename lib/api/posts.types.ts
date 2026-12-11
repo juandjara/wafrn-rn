@@ -12,6 +12,17 @@ export enum InteractionControl {
   FollowersFollowersAndMentioned = 6,
   MentionedUsersOnly = 7,
   NoOne = 8,
+  // Same audiences as above, but interactions are held (waitToSendPost)
+  // until the post owner accepts them (FEP-6fce manualApproval).
+  // Never selectable in the UI.
+  AnyoneManualApproval = 9,
+  FollowersManualApproval = 10,
+  FollowingManualApproval = 11,
+  FollowersAndFollowingManualApproval = 12,
+  FollowersAndMentionedManualApproval = 13,
+  FollowingAndMentionedManualApproval = 14,
+  FollowersFollowingAndMentionedManualApproval = 15,
+  MentionedUsersOnlyManualApproval = 16,
   // Defer interaction control to root post policy.
   // Set by the backend on many cases but never selectable in the UI.
   SameAsOp = 100,

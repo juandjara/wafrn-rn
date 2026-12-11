@@ -10,9 +10,8 @@ import { launchImageLibraryAsync } from 'expo-image-picker'
 import EditorCanvas from './EditorCanvas'
 import EmojiPicker from '../EmojiPicker'
 import GifSearch from './GifSearch'
-import { EditorFormState, EditorImage, EditorSearchParams } from '@/lib/editor'
+import { EditorFormState, EditorImage } from '@/lib/editor'
 import { useCSSString } from '@/lib/cssVariables'
-import { useLocalSearchParams } from 'expo-router'
 import { InteractionControl } from '@/lib/api/posts.types'
 import { clsx } from 'clsx'
 
@@ -25,11 +24,14 @@ export type EditorActionProps = {
     setInteractionPickerOpen: (flag: boolean) => void
   }
   form: EditorFormState
+  interactionControlDisabled: boolean
 }
 
-export default function EditorActions({ actions, form }: EditorActionProps) {
-  const { type } = useLocalSearchParams<EditorSearchParams>()
-  const interactionControlDisabled = type === 'edit' || type === 'reply'
+export default function EditorActions({
+  actions,
+  form,
+  interactionControlDisabled,
+}: EditorActionProps) {
   const isInteractionControlModified =
     (form.canReply !== InteractionControl.Anyone &&
       form.canReply !== InteractionControl.SameAsOp) ||
