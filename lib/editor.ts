@@ -29,6 +29,7 @@ import {
 import { EDITOR_TRIGGERS_CONFIG } from './api/content'
 import type { PluraldawnSystem } from './api/pluraldawn'
 import { matchPluraldawnText } from './pluraldawn'
+import { isManualApproval } from './interactionControl'
 
 export type EditorSearchParams = {
   text?: string
@@ -216,6 +217,7 @@ export function useEditorData() {
     let privacySelectDisabled = false
     let interactionControlDisabled =
       params.type === 'edit' || params.type === 'reply'
+    let replyNeedsApproval = false
     let maxPrivacy: PrivacyLevel | undefined
     let invertMaxPrivacy = false
 
@@ -242,6 +244,18 @@ export function useEditorData() {
           interactionControlDisabled = false
           formState.canReply = defaultCanReply
         }
+
+        const policyPost =
+          replyPost.replyControl === InteractionControl.SameAsOp
+            ? root
+            : replyPost
+        const mentionedByParent = reply.mentions.some(
+          (m) => m.post === replyPost.id && m.userMentioned === me?.userId,
+        )
+        replyNeedsApproval =
+          !mentionedByParent &&
+          policyPost?.userId !== me?.userId &&
+          isManualApproval(policyPost?.replyControl)
 
         maxPrivacy = replyPost.privacy
         formState.privacy = isLessPrivateThan(replyPost.privacy, defaultPrivacy)
@@ -397,6 +411,7 @@ export function useEditorData() {
       isLoading,
       privacySelectDisabled,
       interactionControlDisabled,
+      replyNeedsApproval,
       maxPrivacy,
       invertMaxPrivacy,
     }

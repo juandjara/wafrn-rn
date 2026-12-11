@@ -72,12 +72,14 @@ export default function EditorView() {
     replyLabel,
     privacySelectDisabled,
     interactionControlDisabled,
+    replyNeedsApproval,
     maxPrivacy,
     invertMaxPrivacy,
   } = useEditorData()
 
   const gray300 = useCSSString('--color-gray-300')
   const gray800 = useCSSString('--color-gray-800')
+  const yellow500 = useCSSString('--color-yellow-500')
 
   const sx = useSafeAreaPadding()
   const [selection, setSelection] = useState({ start: 0, end: 0 })
@@ -528,6 +530,20 @@ export default function EditorView() {
               </View>
             </View>
           </View>
+          {replyNeedsApproval ? (
+            <View className="mx-2 mt-2 flex-row items-start gap-2 rounded-lg bg-indigo-950 px-3 py-2">
+              <Ionicons
+                name="warning"
+                color={yellow500}
+                size={20}
+                className="mt-1"
+              />
+              <Text className="shrink text-white text-sm">
+                Your reply might not federate until it has been approved by the
+                owner of the woot or thread.
+              </Text>
+            </View>
+          ) : null}
           {reply ? (
             <PostFragment
               post={reply.posts[0]}

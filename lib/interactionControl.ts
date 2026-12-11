@@ -20,6 +20,14 @@ export const INTERACTION_OPTION_LABELS = {
   mentioned: 'Mentioned people',
 } as const
 
+export function isManualApproval(control?: InteractionControl) {
+  return (
+    control !== undefined &&
+    control >= InteractionControl.AnyoneManualApproval &&
+    control <= InteractionControl.MentionedUsersOnlyManualApproval
+  )
+}
+
 export function interactionControlToOptions(
   control: InteractionControl,
 ): InteractionOption[] {
