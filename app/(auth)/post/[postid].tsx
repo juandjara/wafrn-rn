@@ -385,27 +385,26 @@ function PostDetail() {
                     Go to initial post
                   </Link>
                 )}
-                {mainPost?.remotePostId &&
-                  (remoteRepliesMutation.isPending ? (
-                    <Loading />
-                  ) : (
-                    <Text
-                      onPress={() => remoteRepliesMutation.mutate()}
-                      className={clsx(
-                        'text-center items-center mx-4 py-3 rounded-full',
-                        {
-                          'opacity-50 text-gray-300 bg-gray-600/50':
-                            remoteRepliesMutation.isPending,
-                        },
-                        {
-                          'text-indigo-400 bg-indigo-950 active:bg-indigo-900':
-                            remoteRepliesMutation.isIdle,
-                        },
-                      )}
-                    >
-                      Fetch more replies from remote server
-                    </Text>
-                  ))}
+                {remoteRepliesMutation.isPending ? (
+                  <Loading />
+                ) : (
+                  <Text
+                    onPress={() => remoteRepliesMutation.mutate()}
+                    className={clsx(
+                      'text-center items-center mx-4 py-3 rounded-full',
+                      {
+                        'opacity-50 text-gray-300 bg-gray-600/50':
+                          remoteRepliesMutation.isPending,
+                      },
+                      {
+                        'text-indigo-400 bg-indigo-950 active:bg-indigo-900':
+                          remoteRepliesMutation.isIdle,
+                      },
+                    )}
+                  >
+                    Fetch more replies from remote server
+                  </Text>
+                )}
               </View>
             )
           }
