@@ -7,6 +7,7 @@
     <key>com.apple.developer.associated-domains</key>
     <array>
       <string>applinks:app.wafrn.net</string>
+      <string>applinks:bark.wolp.chat</string>
       <string>applinks:fedisky.it</string>
       <string>applinks:wafrn.vaguely.art</string>
       <string>applinks:social.cybernetica.cc</string>

@@ -57,6 +57,18 @@
       </intent-filter>
       <intent-filter android:autoVerify="true" data-generated="true">
         <action android:name="android.intent.action.VIEW"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/post/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/fediverse/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/blog/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/article/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/dashboard/search/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/activate/"/>
+        <data android:scheme="https" android:host="bark.wolp.chat" android:pathPrefix="/resetPassword/"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter android:autoVerify="true" data-generated="true">
+        <action android:name="android.intent.action.VIEW"/>
         <data android:scheme="https" android:host="fedisky.it" android:pathPrefix="/post/"/>
         <data android:scheme="https" android:host="fedisky.it" android:pathPrefix="/fediverse/"/>
         <data android:scheme="https" android:host="fedisky.it" android:pathPrefix="/blog/"/>
