@@ -1,4 +1,4 @@
-import type { Post } from '@/lib/api/posts.types'
+import { Exclusivity, type Post } from '@/lib/api/posts.types'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { formatUserUrl, formatDate } from '@/lib/formatters'
 import { useDashboardContext } from '@/lib/contexts/DashboardContext'
@@ -9,7 +9,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from '@expo/vector-icons'
-import { PRIVACY_ICONS, PRIVACY_LABELS } from '@/lib/api/privacy'
+import { PRIVACY_ICONS, PRIVACY_LABELS, PrivacyLevel } from '@/lib/api/privacy'
 import HtmlEngineRenderer from '../posts/HtmlEngineRenderer'
 import UserCard from '../user/UserCard'
 import Poll from '../posts/Poll'
@@ -153,6 +153,18 @@ function PostFragmentInner({
     }
   }
 
+  function getDateLineIcon() {
+    if (post.privacy === PrivacyLevel.PUBLIC) {
+      if (post.exclusivity === Exclusivity.Bluesky) {
+        return 'butterfly'
+      }
+      if (post.exclusivity === Exclusivity.Fediverse) {
+        return 'asterisk'
+      }
+    }
+    return PRIVACY_ICONS[post.privacy]
+  }
+
   if (isHidden) {
     return null
   }
@@ -202,13 +214,28 @@ function PostFragmentInner({
       {user && <UserCard user={user} emojis={userEmojis} />}
       <View id="date-line" className="w-full flex-row gap-1 items-center">
         {isEdited && (
-          <MaterialCommunityIcons name="pencil" color="white" size={16} />
+          <MaterialCommunityIcons
+            accessibilityLabel="Edited at"
+            name="pencil"
+            color="white"
+            size={16}
+          />
         )}
+        {post.publishAt || post.queuedPostPublishing ? (
+          <MaterialCommunityIcons
+            accessibilityLabel={
+              post.publishAt ? 'Scheduled post' : 'Queued post'
+            }
+            name="clock-plus"
+            color="white"
+            size={16}
+          />
+        ) : null}
         <Text numberOfLines={1} className="text-xs text-gray-200">
-          {formatDate(post.updatedAt)}
+          {formatDate(post.publishAt ?? post.updatedAt)}
         </Text>
         <MaterialCommunityIcons
-          name={PRIVACY_ICONS[post.privacy]}
+          name={getDateLineIcon()}
           color="white"
           size={16}
         />
