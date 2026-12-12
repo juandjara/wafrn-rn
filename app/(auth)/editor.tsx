@@ -74,6 +74,7 @@ export default function EditorView() {
     privacySelectDisabled,
     contentWarningDisabled,
     interactionControlDisabled,
+    pendingPublish,
     maxPrivacy,
     invertMaxPrivacy,
   } = useEditorData()
@@ -405,6 +406,7 @@ export default function EditorView() {
             onPublish={onPublish}
             articleMode={!!form.articleMode}
             setArticleMode={(flag) => update('articleMode', flag)}
+            pendingPublish={pendingPublish}
           />
         </View>
         <ScrollView

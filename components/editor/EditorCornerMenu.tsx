@@ -18,6 +18,7 @@ export default function EditorCornerMenu({
   onPublish,
   articleMode,
   setArticleMode,
+  pendingPublish,
 }: {
   open: boolean
   setOpen: (flag: boolean) => void
@@ -25,10 +26,17 @@ export default function EditorCornerMenu({
   onPublish: (extra?: Partial<CreatePostPayload>) => void
   articleMode: boolean
   setArticleMode: (flag: boolean) => void
+  pendingPublish: 'queued' | 'scheduled' | null
 }) {
   const gray600 = useCSSString('--color-gray-600')
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false)
   const isDraft = privacy === PrivacyLevel.DRAFT
+  const isQueued = pendingPublish === 'queued'
+  const isScheduled = pendingPublish === 'scheduled'
+
+  // the server publishes a pending post when an edit clears both fields
+  const publishNow = () =>
+    onPublish({ queuedPostPublishing: false, publishAt: null })
 
   const options = [
     {
@@ -64,27 +72,43 @@ export default function EditorCornerMenu({
       action: () => setArticleMode(!articleMode),
     },
     {
-      name: 'Add to queue',
-      description:
-        'Add the woot to a slow queue and the server will publish it when it has some alone time (min. 1 hour)',
+      name: isQueued ? 'Publish now' : 'Add to queue',
+      description: isQueued
+        ? 'Take the woot out of the queue and publish it now'
+        : 'Add the woot to a slow queue and the server will publish it when it has some alone time (min. 1 hour)',
       icon: (
         <MaterialCommunityIcons
-          name="layers-outline"
+          name={isQueued ? 'send' : 'layers-outline'}
           color={gray600}
           size={24}
         />
       ),
       action: () => {
-        onPublish({ queuedPostPublishing: true })
+        if (isQueued) {
+          publishNow()
+        } else {
+          onPublish({ queuedPostPublishing: true })
+        }
       },
     },
     {
-      name: 'Schedule post',
-      description:
-        'Schedule your woot to be published at a certain date and time. This is checked in the server every 15 minutes so there might be some small delay in minutes',
-      icon: <MaterialIcons name="schedule" color={gray600} size={24} />,
+      name: isScheduled ? 'Publish now' : 'Schedule post',
+      description: isScheduled
+        ? 'Cancel the schedule and publish the woot now'
+        : 'Schedule your woot to be published at a certain date and time. This is checked in the server every 15 minutes so there might be some small delay in minutes',
+      icon: (
+        <MaterialIcons
+          name={isScheduled ? 'send' : 'schedule'}
+          color={gray600}
+          size={24}
+        />
+      ),
       action: () => {
-        setScheduleModalOpen(true)
+        if (isScheduled) {
+          publishNow()
+        } else {
+          setScheduleModalOpen(true)
+        }
       },
     },
   ]

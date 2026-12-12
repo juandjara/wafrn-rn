@@ -211,6 +211,7 @@ export function useEditorData() {
 
     let privacySelectDisabled = false
     let contentWarningDisabled = false
+    let pendingPublish: 'queued' | 'scheduled' | null = null
     let interactionControlDisabled =
       params.type === 'edit' || params.type === 'reply'
     let maxPrivacy: PrivacyLevel | undefined
@@ -342,6 +343,11 @@ export function useEditorData() {
       formState.contentWarning = post.content_warning || ''
       formState.contentWarningOpen = !!post.content_warning
       contentWarningDisabled = !!post.forcedCw
+      if (post.queuedPostPublishing) {
+        pendingPublish = 'queued'
+      } else if (post.publishAt) {
+        pendingPublish = 'scheduled'
+      }
       formState.articleMode = !!post.slug
       formState.articleTitle = post.title ?? undefined
       formState.articleSlug = post.slug ?? undefined
@@ -394,6 +400,7 @@ export function useEditorData() {
       privacySelectDisabled,
       contentWarningDisabled,
       interactionControlDisabled,
+      pendingPublish,
       maxPrivacy,
       invertMaxPrivacy,
     }

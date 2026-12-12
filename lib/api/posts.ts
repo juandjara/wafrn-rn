@@ -307,7 +307,7 @@ export type CreatePostPayload = {
   canQuote: boolean
   canReply: InteractionControl
   queuedPostPublishing?: boolean
-  publishAt?: number // unix timestamp
+  publishAt?: number | null // unix timestamp
   exclusivity?: Exclusivity
   title?: string
   slug?: string
