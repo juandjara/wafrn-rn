@@ -356,13 +356,18 @@ export function useEditorData() {
 
       if (post.parentId) {
         if (post.privacy === PrivacyLevel.DRAFT) {
+          // draft reply: capped by the parent
           // the server only clamps to the parent privacy on create, not on edit
           const parent = post.ancestors?.find((a) => a.id === post.parentId)
           maxPrivacy = parent?.privacy
         } else {
+          // published reply: picker locked, other flags set for disabling "save as draft"
           privacySelectDisabled = true
+          maxPrivacy = post.privacy
+          invertMaxPrivacy = true
         }
       } else if (post.privacy !== PrivacyLevel.DRAFT) {
+        // published root post
         maxPrivacy = post.privacy
         invertMaxPrivacy = true
       }

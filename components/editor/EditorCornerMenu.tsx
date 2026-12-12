@@ -5,10 +5,16 @@ import {
 } from '@expo/vector-icons'
 import { Pressable, Text, View } from 'react-native'
 import { useState } from 'react'
+import { clsx } from 'clsx'
 import { useCSSString } from '@/lib/cssVariables'
 import BottomSheet from '../BottomSheet'
 import { CreatePostPayload } from '@/lib/api/posts'
-import { PrivacyLevel } from '@/lib/api/privacy'
+import {
+  clampPrivacy,
+  PRIVACY_ICONS,
+  PRIVACY_LABELS,
+  PrivacyLevel,
+} from '@/lib/api/privacy'
 import SchedulePostModal from './SchedulePostModal'
 
 export default function EditorCornerMenu({
@@ -19,10 +25,14 @@ export default function EditorCornerMenu({
   articleMode,
   setArticleMode,
   pendingPublish,
+  maxPrivacy,
+  invertMaxPrivacy,
 }: {
   open: boolean
   setOpen: (flag: boolean) => void
   privacy: PrivacyLevel
+  maxPrivacy?: PrivacyLevel
+  invertMaxPrivacy: boolean
   onPublish: (extra?: Partial<CreatePostPayload>) => void
   articleMode: boolean
   setArticleMode: (flag: boolean) => void
@@ -31,6 +41,13 @@ export default function EditorCornerMenu({
   const gray600 = useCSSString('--color-gray-600')
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false)
   const isDraft = privacy === PrivacyLevel.DRAFT
+  const draftToggleTarget = clampPrivacy(
+    isDraft ? PrivacyLevel.PUBLIC : PrivacyLevel.DRAFT,
+    maxPrivacy,
+    invertMaxPrivacy,
+  )
+  // edits can't make a published post more private, so it can't go back to draft
+  const canSaveAsDraft = isDraft || draftToggleTarget === PrivacyLevel.DRAFT
   const isQueued = pendingPublish === 'queued'
   const isScheduled = pendingPublish === 'scheduled'
 
@@ -40,22 +57,27 @@ export default function EditorCornerMenu({
 
   const options = [
     {
-      name: isDraft ? 'Make draft public' : 'Save as draft',
+      name: isDraft
+        ? draftToggleTarget === PrivacyLevel.PUBLIC
+          ? 'Make draft public'
+          : `Publish draft as ${PRIVACY_LABELS[draftToggleTarget]}`
+        : 'Save as draft',
       description: isDraft
-        ? 'Change privacy to Public and publish the woot'
-        : 'Change privacy to Draft and save the woot',
+        ? `Change privacy to ${PRIVACY_LABELS[draftToggleTarget]} and publish the woot`
+        : canSaveAsDraft
+          ? 'Change privacy to Draft and save the woot'
+          : "Published woots can't go back to draft",
       icon: (
         <MaterialCommunityIcons
-          name={isDraft ? 'earth' : 'archive-edit-outline'}
+          name={
+            isDraft ? PRIVACY_ICONS[draftToggleTarget] : 'archive-edit-outline'
+          }
           color={gray600}
           size={24}
         />
       ),
-      action: () => {
-        onPublish({
-          privacy: isDraft ? PrivacyLevel.PUBLIC : PrivacyLevel.DRAFT,
-        })
-      },
+      disabled: !canSaveAsDraft,
+      action: () => onPublish({ privacy: draftToggleTarget }),
     },
     {
       name: articleMode ? 'Convert back to woot' : 'Convert to article',
@@ -128,7 +150,11 @@ export default function EditorCornerMenu({
             {options.map((opt, i) => (
               <Pressable
                 key={i}
-                className="bg-white active:bg-gray-200 p-4 flex-row gap-4"
+                disabled={opt.disabled}
+                className={clsx(
+                  'bg-white active:bg-gray-200 p-4 flex-row gap-4',
+                  { 'opacity-50': opt.disabled },
+                )}
                 onPress={() => {
                   setOpen(false)
                   opt.action()

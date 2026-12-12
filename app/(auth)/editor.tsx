@@ -411,6 +411,8 @@ export default function EditorView() {
             articleMode={!!form.articleMode}
             setArticleMode={(flag) => update('articleMode', flag)}
             pendingPublish={pendingPublish}
+            maxPrivacy={maxPrivacy}
+            invertMaxPrivacy={invertMaxPrivacy}
           />
         </View>
         <ScrollView
