@@ -165,6 +165,19 @@ function PostFragmentInner({
     return PRIVACY_ICONS[post.privacy]
   }
 
+  function getPrivacyLabel() {
+    const base = PRIVACY_LABELS[post.privacy]
+    if (post.privacy === PrivacyLevel.PUBLIC) {
+      if (post.exclusivity === Exclusivity.Bluesky) {
+        return `${base} (Bluesky only)`
+      }
+      if (post.exclusivity === Exclusivity.Fediverse) {
+        return `${base} (Fedi only)`
+      }
+    }
+    return base
+  }
+
   if (isHidden) {
     return null
   }
@@ -240,7 +253,7 @@ function PostFragmentInner({
           size={16}
         />
         <Text numberOfLines={1} className="grow text-xs text-gray-300">
-          {PRIVACY_LABELS[post.privacy]}
+          {getPrivacyLabel()}
         </Text>
       </View>
       {collapsed ? (
