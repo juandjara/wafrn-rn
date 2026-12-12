@@ -24,12 +24,14 @@ export type EditorActionProps = {
     setInteractionPickerOpen: (flag: boolean) => void
   }
   form: EditorFormState
+  contentWarningDisabled: boolean
   interactionControlDisabled: boolean
 }
 
 export default function EditorActions({
   actions,
   form,
+  contentWarningDisabled,
   interactionControlDisabled,
 }: EditorActionProps) {
   const isInteractionControlModified =
@@ -132,7 +134,10 @@ export default function EditorActions({
         </Pressable>
         <Pressable
           onPress={actions.toggleCW}
-          className="active:bg-white/50 bg-white/15 p-2 rounded-full"
+          disabled={contentWarningDisabled}
+          className={clsx('active:bg-white/50 bg-white/15 p-2 rounded-full', {
+            'opacity-50 pointer-events-none': contentWarningDisabled,
+          })}
           accessibilityLabel="Toggle content warning"
         >
           <Ionicons

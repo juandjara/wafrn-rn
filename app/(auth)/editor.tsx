@@ -72,6 +72,7 @@ export default function EditorView() {
     mentionedUsers,
     replyLabel,
     privacySelectDisabled,
+    contentWarningDisabled,
     interactionControlDisabled,
     maxPrivacy,
     invertMaxPrivacy,
@@ -446,6 +447,7 @@ export default function EditorView() {
             selection={selection}
             mentionState={mentionApi.mentionState}
             disabled={isLoading}
+            contentWarningDisabled={contentWarningDisabled}
             onSelectionChange={setSelection}
           />
           <ImageList
@@ -577,6 +579,7 @@ export default function EditorView() {
         <EditorActions
           actions={actions}
           form={form}
+          contentWarningDisabled={contentWarningDisabled}
           interactionControlDisabled={interactionControlDisabled}
         />
       </KeyboardAvoidingView>

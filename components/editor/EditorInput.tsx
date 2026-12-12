@@ -30,6 +30,7 @@ type EditorProps = MentionApi & {
   mentionState: MentionApi['mentionState']
   showTags?: boolean
   disabled?: boolean
+  contentWarningDisabled?: boolean
   onSelectionChange?: (selection: Selection) => void
 }
 
@@ -44,6 +45,7 @@ export default function EditorInput({
   mentionState,
   showTags = true,
   disabled = false,
+  contentWarningDisabled = false,
   onSelectionChange,
 }: EditorProps) {
   const yellow500 = useCSSString('--color-yellow-500')
@@ -157,6 +159,7 @@ export default function EditorInput({
             placeholderTextColorClassName="accent-gray-500"
             className="text-white py-2 px-3"
             placeholder="Content warning"
+            readOnly={contentWarningDisabled}
             value={formState.contentWarning}
             onChangeText={(text) => updateFormState('contentWarning', text)}
           />

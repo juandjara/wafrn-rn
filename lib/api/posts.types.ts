@@ -60,7 +60,7 @@ export type BlueskySelfLabel = 'porn' | 'sexual' | 'nudity'
 export type Post = {
   id: string
   content_warning: string | null
-  forcedCw?: string | null // CW imposed by moderation, shown on top of the author's own
+  forcedCw?: string | null // CW set by an admin; replaces content_warning, and edits cannot change it
   blueskySelfLabel?: BlueskySelfLabel | null
   blueskyGraphicMedia?: boolean
   content: string

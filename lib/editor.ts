@@ -210,6 +210,7 @@ export function useEditorData() {
     }
 
     let privacySelectDisabled = false
+    let contentWarningDisabled = false
     let interactionControlDisabled =
       params.type === 'edit' || params.type === 'reply'
     let maxPrivacy: PrivacyLevel | undefined
@@ -340,6 +341,7 @@ export function useEditorData() {
       formState.privacy = post.privacy
       formState.contentWarning = post.content_warning || ''
       formState.contentWarningOpen = !!post.content_warning
+      contentWarningDisabled = !!post.forcedCw
       formState.articleMode = !!post.slug
       formState.articleTitle = post.title ?? undefined
       formState.articleSlug = post.slug ?? undefined
@@ -390,6 +392,7 @@ export function useEditorData() {
       mentionedUsers,
       isLoading,
       privacySelectDisabled,
+      contentWarningDisabled,
       interactionControlDisabled,
       maxPrivacy,
       invertMaxPrivacy,
