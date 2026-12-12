@@ -1,5 +1,5 @@
 import {
-  isLessPrivateThan,
+  clampPrivacy,
   PRIVACY_DESCRIPTIONS,
   PRIVACY_ICONS,
   PRIVACY_LABELS,
@@ -43,12 +43,7 @@ export default function PrivacySelect({
   const gray600 = useCSSString('--color-gray-600')
 
   function isDisabled(p: PrivacyLevel) {
-    if (maxPrivacy === undefined) return false
-    // inverted (editing): only equal or less private than the original
-    // default (replying): only equal or more private than the original
-    return invertMaxPrivacy
-      ? isLessPrivateThan(maxPrivacy, p)
-      : isLessPrivateThan(p, maxPrivacy)
+    return clampPrivacy(p, maxPrivacy, invertMaxPrivacy) !== p
   }
 
   function select(p: PrivacyLevel) {

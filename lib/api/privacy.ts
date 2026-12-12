@@ -57,3 +57,20 @@ export const PRIVACY_ORDER = [
 export function isLessPrivateThan(a: PrivacyLevel, b: PrivacyLevel) {
   return PRIVACY_ORDER.indexOf(a) < PRIVACY_ORDER.indexOf(b)
 }
+
+/**
+ * returns maxPrivacy when p is past it, p otherwise.
+ * by default (replying) p can't be less private than maxPrivacy,
+ * inverted (editing) p can't be more private than maxPrivacy
+ */
+export function clampPrivacy(
+  p: PrivacyLevel,
+  maxPrivacy?: PrivacyLevel,
+  invert = false,
+) {
+  if (maxPrivacy === undefined) return p
+  const pastMax = invert
+    ? isLessPrivateThan(maxPrivacy, p)
+    : isLessPrivateThan(p, maxPrivacy)
+  return pastMax ? maxPrivacy : p
+}

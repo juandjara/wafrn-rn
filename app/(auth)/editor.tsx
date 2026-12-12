@@ -49,7 +49,7 @@ import { Colors } from '@/constants/Colors'
 import AskCard from '@/components/posts/Ask'
 import PrivacySelect from '@/components/PrivacySelect'
 import { useAuth } from '@/lib/contexts/AuthContext'
-import { PRIVACY_ORDER, PrivacyLevel } from '@/lib/api/privacy'
+import { clampPrivacy, PRIVACY_ORDER, PrivacyLevel } from '@/lib/api/privacy'
 import { Link } from 'expo-router'
 import { clsx } from 'clsx'
 import EditorCornerMenu from '@/components/editor/EditorCornerMenu'
@@ -219,7 +219,6 @@ export default function EditorView() {
       quotedPostId: params.type === 'quote' ? params.quoteId : undefined,
       editingPostId: params.type === 'edit' ? params.editId : undefined,
       contentWarning: form.contentWarningOpen ? form.contentWarning : undefined,
-      privacy: form.privacy,
       joinedTags: form.tags,
       medias: form.medias.map((m) => ({
         id: m.id!,
@@ -237,6 +236,11 @@ export default function EditorView() {
       title: form.articleMode ? form.articleTitle : undefined,
       slug: form.articleMode ? slug : undefined,
       ...extra,
+      privacy: clampPrivacy(
+        extra?.privacy ?? form.privacy,
+        maxPrivacy,
+        invertMaxPrivacy,
+      ),
     })
   }
 
