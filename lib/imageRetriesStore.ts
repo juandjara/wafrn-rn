@@ -11,8 +11,17 @@ const imageRetriesStore = createStore({
   },
 })
 
-export function useImageRetries(url: string) {
-  return useSelector(imageRetriesStore, (state) => state.context[url] || 0)
+// The retry count goes in the URL rather than in expo-image's `cacheKey`
+// because the image does not get reloaded while it is in memory
+export function useRetriedImageUrl(url: string) {
+  const retries = useSelector(
+    imageRetriesStore,
+    (state) => state.context[url] || 0,
+  )
+  if (retries === 0) {
+    return url
+  }
+  return `${url}${url.includes('?') ? '&' : '?'}retry=${retries}`
 }
 
 export function bumpImageRetries(url: string) {

@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons'
 import { useReloadImageMutation } from '@/lib/api/media'
-import { bumpImageRetries, useImageRetries } from '@/lib/imageRetriesStore'
+import { bumpImageRetries, useRetriedImageUrl } from '@/lib/imageRetriesStore'
 import { Gallery } from 'react-native-zoom-toolkit'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import { useDownloadToGalleryMutation } from '@/lib/downloads'
@@ -49,8 +49,7 @@ export default function ZoomableImage({
     'loading',
   )
   const resolvedImgClassName = useResolveClassNames(imgClassName ?? '')
-  const retries = useImageRetries(src)
-  const cacheKey = retries > 0 ? `${src}-${retries}` : src
+  const uri = useRetriedImageUrl(src)
 
   function onTapImage() {
     if (src) {
@@ -94,12 +93,9 @@ export default function ZoomableImage({
             </View>
           )}
           <Image
-            key={cacheKey}
+            key={uri}
             cachePolicy={'memory-disk'}
-            source={{
-              uri: src,
-              cacheKey,
-            }}
+            source={{ uri }}
             loading="lazy"
             placeholderContentFit={contentFit}
             placeholder={{ blurhash: blurHash, width, height }}

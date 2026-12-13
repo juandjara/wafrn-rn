@@ -17,7 +17,7 @@ import LinkPreviewCard from './LinkPreviewCard'
 import { isGiphyLink, isTenorLink } from '@/lib/api/content'
 import { Image } from 'expo-image'
 import Loading from '../Loading'
-import { useImageRetries } from '@/lib/imageRetriesStore'
+import { useRetriedImageUrl } from '@/lib/imageRetriesStore'
 
 function ImageWithLoader({
   id,
@@ -35,8 +35,7 @@ function ImageWithLoader({
   const [loadState, setLoadState] = useState<'loading' | 'loaded' | 'error'>(
     'loading',
   )
-  const retries = useImageRetries(src)
-  const cacheKey = retries > 0 ? `${src}-${retries}` : src
+  const uri = useRetriedImageUrl(src)
 
   const style = useMemo(
     () => StyleSheet.create({ img: { width, height } }).img,
@@ -61,13 +60,10 @@ function ImageWithLoader({
         </View>
       )}
       <Image
-        key={cacheKey}
+        key={uri}
         enforceEarlyResizing
         recyclingKey={id}
-        source={{
-          uri: src,
-          cacheKey,
-        }}
+        source={{ uri }}
         cachePolicy={'memory-disk'}
         contentFit="cover"
         placeholderContentFit="cover"

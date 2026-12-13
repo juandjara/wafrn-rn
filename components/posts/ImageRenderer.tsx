@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Text, useWindowDimensions, View } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import Loading from '../Loading'
-import { useImageRetries } from '@/lib/imageRetriesStore'
+import { useRetriedImageUrl } from '@/lib/imageRetriesStore'
 
 export type ImageRendererItem = {
   src: string
@@ -22,8 +22,7 @@ function ImageRenderer({ item }: { item: ImageRendererItem }) {
   const [loadState, setLoadState] = useState<'loading' | 'loaded' | 'error'>(
     'loading',
   )
-  const retries = useImageRetries(item.src)
-  const cacheKey = retries > 0 ? `${item.src}-${retries}` : item.src
+  const uri = useRetriedImageUrl(item.src)
 
   return (
     <View style={{ width, height }}>
@@ -43,11 +42,8 @@ function ImageRenderer({ item }: { item: ImageRendererItem }) {
         </View>
       )}
       <Image
-        key={cacheKey}
-        source={{
-          uri: item.src,
-          cacheKey,
-        }}
+        key={uri}
+        source={{ uri }}
         loading="lazy"
         placeholder={{ blurhash: item.blurHash }}
         placeholderContentFit="contain"
