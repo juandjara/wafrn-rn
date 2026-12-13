@@ -213,7 +213,7 @@ async function reloadImage({ src }: ReloadImagePayload) {
   // Force image re-download on the server
   // the native image cache does not go through fetch but through native image libraries
   // and it is bypassed by the retry param from `useRetriedImageUrl`
-  await fetch(`${src}?force=true`)
+  await fetch(`${src}${src.includes('?') ? '&' : '?'}force=true`)
 }
 
 export function useReloadImageMutation() {
