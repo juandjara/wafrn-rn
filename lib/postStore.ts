@@ -1,5 +1,5 @@
-import { createStore } from '@xstate/store'
-import { useSelector } from '@xstate/store/react'
+import { type Atom, createAtom, createStore } from '@xstate/store'
+import { useAtom, useSelector } from '@xstate/store/react'
 import { DerivedPostData } from './api/content'
 
 type PostLayoutState = {
@@ -11,25 +11,25 @@ type StoreState = {
   layout: Record<string, PostLayoutState | undefined>
 }
 
-const derivedStateStore = createStore({
-  context: {} as Record<string, DerivedPostData | undefined>,
-  on: {
-    setState: (context, payload: { id: string; state: DerivedPostData }) => {
-      return {
-        ...context,
-        [payload.id]: payload.state,
-      }
-    },
-  },
-})
+// one atom per post, so a write does not copy the whole object
+// and only notifies the components showing that post
+const derivedStateAtoms = new Map<string, Atom<DerivedPostData | undefined>>()
+
+function getDerivedStateAtom(postId: string) {
+  let atom = derivedStateAtoms.get(postId)
+  if (!atom) {
+    atom = createAtom<DerivedPostData | undefined>(undefined)
+    derivedStateAtoms.set(postId, atom)
+  }
+  return atom
+}
 
 export function useDerivedPostState(postId: string) {
-  const state = useSelector(derivedStateStore, (state) => state.context[postId])
-  return state
+  return useAtom(getDerivedStateAtom(postId))
 }
 
 export function setDerivedPostState(id: string, state: DerivedPostData) {
-  derivedStateStore.send({ type: 'setState', id, state })
+  getDerivedStateAtom(id).set(state)
 }
 
 const postStore = createStore({
