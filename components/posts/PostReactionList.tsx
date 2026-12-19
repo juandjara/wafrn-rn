@@ -28,14 +28,14 @@ export default function PostReactionList({ post }: { post: Post }) {
     PrivateOptionNames.DisableReactCounts,
   )
 
-  const allEmojis = (emojis ?? []).flatMap((e) => e.emojis)
-  const emojiMap = Object.fromEntries(allEmojis.map((e) => [e.name, e]))
-
   function onToggleReaction(reaction: EmojiGroup) {
     let emoji = reaction.emoji
     if (typeof emoji !== 'string' && emoji.external) {
       // before discarding, check: do we have an emoji with the same name?
-      const similarEmoji = emojiMap[emoji.name]
+      const name = emoji.name
+      const similarEmoji = (emojis ?? [])
+        .flatMap((e) => e.emojis)
+        .find((e) => e.name === name)
       if (similarEmoji) {
         emoji = similarEmoji
       } else {
