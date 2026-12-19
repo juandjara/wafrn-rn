@@ -396,7 +396,7 @@ function keyExtractor(item: PostDetailItemData) {
   return item.type
 }
 
-function _PostDetailItem({ item }: { item: PostDetailItemData }) {
+function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'post') {
     const post = item.data.post
     return (
@@ -437,4 +437,4 @@ function _PostDetailItem({ item }: { item: PostDetailItemData }) {
   }
   return null
 }
-const PostDetailItem = memo(_PostDetailItem)
+const PostDetailItem = memo(PostDetailItem_)

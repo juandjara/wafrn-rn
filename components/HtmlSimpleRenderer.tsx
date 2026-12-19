@@ -89,10 +89,10 @@ type ElementNode = DomNode & {
  * It does not support the complex html rendering needed for post contents.
  * For that, use the HtmlEngineRenderer component.
  */
-const HtmlSimpleRenderer = React.memo(_HtmlSimpleRenderer)
+const HtmlSimpleRenderer = React.memo(HtmlSimpleRenderer_)
 export default HtmlSimpleRenderer
 
-function _HtmlSimpleRenderer({
+function HtmlSimpleRenderer_({
   html,
   color,
 }: {
