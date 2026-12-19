@@ -36,7 +36,6 @@ import {
   useState,
 } from 'react'
 import { Dimensions, FlatList, Platform, Text, View } from 'react-native'
-import Reanimated from 'react-native-reanimated'
 import { EmojiBase } from '@/lib/api/emojis'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -348,7 +347,7 @@ function PostDetail() {
     <DashboardContextProvider data={context}>
       {header}
       <View style={{ marginTop: headerInset, flex: 1 }}>
-        <Reanimated.FlatList
+        <FlatList
           ref={listRef}
           data={listData}
           extraData={layoutData}
@@ -364,7 +363,6 @@ function PostDetail() {
           }
           refreshing={isRefreshing}
           onRefresh={refresh}
-          scrollEventThrottle={1}
           onStartReached={onStartReached}
           onStartReachedThreshold={0.1}
           onEndReached={onEndReached}

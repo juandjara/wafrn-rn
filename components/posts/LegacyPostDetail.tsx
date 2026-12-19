@@ -30,7 +30,6 @@ import {
   useState,
 } from 'react'
 import { Dimensions, FlatList, Platform, Text, View } from 'react-native'
-import Reanimated from 'react-native-reanimated'
 import { EmojiBase } from '@/lib/api/emojis'
 
 const POST_HEADER_HEIGHT = 72
@@ -313,7 +312,7 @@ export default function LegacyPostDetail() {
     <DashboardContextProvider data={context}>
       {header}
       <View style={{ marginTop: headerInset, flex: 1 }}>
-        <Reanimated.FlatList
+        <FlatList
           ref={listRef}
           data={currentList}
           extraData={layoutData}
@@ -329,7 +328,6 @@ export default function LegacyPostDetail() {
           }
           refreshing={isFetching}
           onRefresh={refetch}
-          scrollEventThrottle={1}
           onStartReached={onStartReached}
           onStartReachedThreshold={0.1}
           onEndReached={onEndReached}
