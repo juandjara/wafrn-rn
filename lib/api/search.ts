@@ -1,3 +1,4 @@
+import { POST_QUERY_OPTIONS } from '../postStore'
 import { getJSON } from '../http'
 import { DashboardData, PostUser } from './posts.types'
 import { EmojiBase, UserEmojiRelation } from './emojis'
@@ -85,6 +86,7 @@ export function useSearch(query: string) {
   const settings = useFeedSettings()
 
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['search', query],
     queryFn: async ({ pageParam, signal }) => {
       const time = pageParam.time || Date.now()

@@ -16,7 +16,7 @@ export default function ReactionEmojiPicker({
   onClose: (open: boolean) => void
 }) {
   const me = useParsedToken()
-  const extendedReactions = useExtendedReactions(post.id)
+  const extendedReactions = useExtendedReactions(post)
   const emojiReactMutation = useEmojiReactMutation(post)
 
   function onPickEmoji(emoji: Emoji) {

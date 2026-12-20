@@ -23,7 +23,7 @@ export default function PostReactionList({ post }: { post: Post }) {
   const emojiReactMutation = useEmojiReactMutation(post)
   const likeMutation = useLikeMutation(post)
   const { showToastError } = useToasts()
-  const extendedReactions = useExtendedReactions(post.id)
+  const extendedReactions = useExtendedReactions(post)
   const disableReactCounts = usePrivateOptionValue(
     PrivateOptionNames.DisableReactCounts,
   )

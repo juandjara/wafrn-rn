@@ -21,7 +21,7 @@ export function processPost(
   return new Promise<DerivedPostData>((resolve) => {
     requestIdle(() => {
       const state = getDerivedPostState(post, context, settings)
-      setDerivedPostState(post.id, state)
+      setDerivedPostState(post, state)
       resolve(state)
     })
   })

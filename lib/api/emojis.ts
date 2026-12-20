@@ -8,7 +8,7 @@ import {
 import { useAuth, useParsedToken } from '../contexts/AuthContext'
 import { getJSON } from '../http'
 import { getNamedUploadableFile, NamedUploadableFile } from '../files'
-import { PostUser } from './posts.types'
+import { Post, PostUser } from './posts.types'
 import { getEnvironmentStatic } from './auth'
 import { useToasts } from '../toasts'
 import { useDashboardContext } from '../contexts/DashboardContext'
@@ -144,10 +144,11 @@ function combineReactions(
   return Object.values(reactionMap)
 }
 
-export function useExtendedReactions(postId: string) {
+export function useExtendedReactions(post: Post) {
+  const postId = post.id
   const me = useParsedToken()
   const context = useDashboardContext()
-  const postState = useDerivedPostState(postId)
+  const postState = useDerivedPostState(post)
   const emojiReactionState = useMutationState<EmojiReactPayload>({
     filters: {
       mutationKey: ['emojiReact', postId],

@@ -1,3 +1,4 @@
+import { POST_QUERY_OPTIONS } from './postStore'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth, useParsedToken } from './contexts/AuthContext'
 import { getPostDetail } from './api/posts'
@@ -98,6 +99,7 @@ export type EditorImage = {
 export function useEditorReplyContext(params: EditorSearchParams) {
   const { token } = useAuth()
   return useQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['editorContext', params],
     queryFn: async ({ signal }) => {
       if (params.type === 'reply') {

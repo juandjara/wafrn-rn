@@ -1,3 +1,4 @@
+import { POST_QUERY_OPTIONS } from '../postStore'
 import {
   useInfiniteQuery,
   useMutation,
@@ -111,6 +112,7 @@ export function usePostDetail(id: string) {
   const { data: settings } = useSettings()
 
   return useQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['post', id, 'detail'],
     queryFn: async ({ signal }) => {
       const data = await getPostDetail(token!, signal, id)
@@ -144,6 +146,7 @@ export function useLegacyPostDetail(id: string) {
   const { data: settings } = useSettings()
 
   return useQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['post', id, 'legacyDetail'],
     queryFn: async ({ signal }) => {
       const [postData, repliesData] = await Promise.all([
@@ -197,6 +200,7 @@ export function usePostAncestors(id: string, enabled: boolean) {
   const { token } = useAuth()
 
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['post', id, 'ancestors'],
     queryFn: async ({ pageParam, signal }) => {
       const data = await getPostAncestors(token!, signal, id, pageParam)
@@ -247,6 +251,7 @@ export function usePostReplies(id: string) {
   const { token } = useAuth()
 
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['post', id, 'replies'],
     queryFn: async ({ pageParam, signal }) => {
       const data = await getPostReplies(token!, signal, id, pageParam)

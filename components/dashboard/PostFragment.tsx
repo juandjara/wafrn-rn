@@ -52,7 +52,7 @@ type PostFragmentProps = {
 }
 
 export default function PostFragment({ post, ...props }: PostFragmentProps) {
-  const derivedState = useDerivedPostState(post.id)
+  const derivedState = useDerivedPostState(post)
   const context = useDashboardContext()
   const { data: settings } = useSettings()
 
@@ -60,7 +60,7 @@ export default function PostFragment({ post, ...props }: PostFragmentProps) {
     if (settings && !derivedState) {
       return requestIdle(() => {
         const derivedState = getDerivedPostState(post, context, settings)
-        setDerivedPostState(post.id, derivedState)
+        setDerivedPostState(post, derivedState)
       })
     }
   }, [post, derivedState, context, settings])

@@ -1,3 +1,4 @@
+import { POST_QUERY_OPTIONS } from '../postStore'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { getJSON } from '../http'
 import { DashboardData, PostEmojiReaction, PostUser } from './posts.types'
@@ -78,6 +79,7 @@ export function useDashboard(mode: DashboardMode) {
   const settings = useFeedSettings()
 
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: dashboardQueryKey(mode),
     queryFn: async ({ pageParam, signal }) => {
       const list = await getDashboard({
@@ -308,6 +310,7 @@ export function useUserFeed(handle: string) {
   const settings = useFeedSettings()
 
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['dashboard', 'userFeed', handle],
     queryFn: async ({ pageParam, signal }) => {
       const isFirstPage = pageParam === 0
@@ -358,6 +361,7 @@ export function useNotifications(showDetached: boolean) {
   const { token } = useAuth()
   const settings = useFeedSettings()
   return useInfiniteQuery({
+    ...POST_QUERY_OPTIONS,
     queryKey: ['notifications', showDetached],
     queryFn: async ({ pageParam, signal }) => {
       const list = await getNotifications({
