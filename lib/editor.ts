@@ -22,7 +22,7 @@ import {
   generateValueFromMentionStateAndChangedText,
   parseValue,
 } from 'react-native-controlled-mentions'
-import { EDITOR_TRIGGERS_CONFIG } from './api/content'
+import { EDITOR_TRIGGERS_CONFIG, getAskData } from './api/content'
 import type { PluraldawnSystem } from './api/pluraldawn'
 import { matchPluraldawnText } from './pluraldawn'
 import { findRootPost } from './interactionControl'
@@ -308,6 +308,7 @@ export function useEditorData() {
     if (reply && params.type === 'edit') {
       replyLabel = 'editing'
       const post = reply.posts[0]
+      ask = getAskData(post, context)
       const tags = reply.tags
         .filter((t) => t.postId === post.id)
         .map((t) => t.tagName)
