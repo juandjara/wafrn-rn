@@ -34,7 +34,7 @@ export default function UserCard({
   }
 
   const cn = useResolveClassNames(
-    'shrink-0 mt-3 rounded-md border border-gray-500',
+    'shrink-0 mt-3.5 rounded-md border border-gray-500',
   )
 
   return (
