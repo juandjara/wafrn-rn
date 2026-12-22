@@ -34,7 +34,6 @@ async function threadToListItems(
 ) {
   const {
     isRewoot,
-    isReply,
     interactionPost,
     firstPost,
     threadPosts,
@@ -48,19 +47,14 @@ async function threadToListItems(
     return []
   }
 
-  let replyUser = user
   for (const post of [firstPost, ...threadPosts]) {
     if (post) {
-      const state = await processPost(post, context, settings)
-      if (state.user && post === interactionPost) {
-        replyUser = state.user
-      }
+      await processPost(post, context, settings)
     }
   }
 
   const elements = []
-  if (user) {
-    if (isRewoot) {
+  if (user && isRewoot) {
       elements.push({
         threadId: thread.id,
         type: 'rewoot-ribbon' as const,
@@ -69,17 +63,6 @@ async function threadToListItems(
         emojis: userEmojis,
       })
     }
-    if (isReply) {
-      elements.push({
-        threadId: thread.id,
-        type: 'reply-ribbon' as const,
-        postId: interactionPost.id,
-        // show in the reply ribbon the member that wrote it
-        user: replyUser!,
-        emojis: userEmojis,
-      })
-    }
-  }
   if (firstPost) {
     elements.push({
       threadId: thread.id,

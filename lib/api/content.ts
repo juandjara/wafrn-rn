@@ -758,7 +758,6 @@ export function getDerivedThreadState(
   settings?: FeedSettings,
 ) {
   const isRewoot = isEmptyRewoot(thread, context)
-  const isReply = !!thread.parentId && !isRewoot
 
   const threadAncestorLimit = Math.min(
     getPrivateOptionValue(
@@ -836,7 +835,6 @@ export function getDerivedThreadState(
 
   return {
     isRewoot,
-    isReply,
     interactionPost,
     postHidden: postHidden || userHidden || rewootHidden || quoteHidden,
     firstPost,
