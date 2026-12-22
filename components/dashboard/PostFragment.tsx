@@ -85,6 +85,7 @@ function PostFragmentInner({
     userEmojis,
     postContent,
     tags,
+    tagFollowedMap,
     medias,
     quotedPost,
     ask,
@@ -383,11 +384,23 @@ function PostFragmentInner({
                         <Link
                           key={`${tag}-${index}`}
                           href={`/search?q=${tag}`}
-                          className="bg-cyan-600/20 py-0.5 px-1.5 rounded-md"
+                          className={clsx(
+                            'py-0.5 px-1.5 rounded-md',
+                            tagFollowedMap[tag]
+                              ? 'bg-cyan-200/90'
+                              : 'bg-cyan-600/20',
+                          )}
                           asChild
                         >
                           <Pressable>
-                            <Text className="text-cyan-200 text-sm">
+                            <Text
+                              className={clsx(
+                                'text-sm',
+                                tagFollowedMap[tag]
+                                  ? 'text-cyan-900'
+                                  : 'text-cyan-200',
+                              )}
+                            >
                               #{tag}
                             </Text>
                           </Pressable>

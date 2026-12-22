@@ -16,7 +16,7 @@ import type { FullNotification } from './notifications'
 export function processPost(
   post: Post,
   context: DashboardContextData,
-  settings?: Pick<Settings, 'options'>,
+  settings?: Pick<Settings, 'options' | 'followedHashtags'>,
 ) {
   return new Promise<DerivedPostData>((resolve) => {
     requestIdle(() => {
@@ -43,7 +43,6 @@ async function threadToListItems(
   } = getDerivedThreadState(thread, context, settings)
   const user = context.users[thread.userId]
   const userEmojis = user ? getUserEmojis(user, context) : []
-  const { followedUsers, followedHashtags } = settings ?? {}
 
   if (postHidden) {
     return []
@@ -61,18 +60,6 @@ async function threadToListItems(
 
   const elements = []
   if (user) {
-    const tags = context.tags[interactionPost.id]
-    const followedSet = new Set(followedHashtags)
-    if (tags?.length && followedHashtags?.length && !isRewoot) {
-      const followedTag = tags.find((t) => followedSet.has(t))
-      if (followedTag && !followedUsers?.includes(user.id)) {
-        elements.push({
-          threadId: thread.id,
-          tag: followedTag,
-          type: 'tag-ribbon' as const,
-        })
-      }
-    }
     if (isRewoot) {
       elements.push({
         threadId: thread.id,

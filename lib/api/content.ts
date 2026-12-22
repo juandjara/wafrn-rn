@@ -646,7 +646,7 @@ export type DerivedPostData = ReturnType<typeof getDerivedPostState>
 export function getDerivedPostState(
   post: Post,
   context: DashboardContextData,
-  settings?: Pick<Settings, 'options'>,
+  settings?: Pick<Settings, 'options' | 'followedHashtags'>,
 ) {
   const options = settings?.options || []
   const { content, member } = processPostContent(post, context, options)
@@ -657,6 +657,15 @@ export function getDerivedPostState(
 
   let postContent = content
   const tags = context.tags[post.id] ?? []
+  const { followedHashtags } = settings ?? {}
+  const followedSet = new Set(followedHashtags)
+  const tagFollowedMap = Object.fromEntries(
+    tags.map((t) => [t, followedSet.has(t.toLowerCase())]),
+  )
+
+  if (tags.some((t) => followedSet.has(t))) {
+    console.log('tags', { tags, tagFollowedMap })
+  }
 
   // this processes the option "wafrn.disableNSFWCloak"
   const { medias, inlineMedias } = separateInlineMedias(post, context, options)
@@ -730,6 +739,7 @@ export function getDerivedPostState(
     userEmojis,
     postContent,
     tags,
+    tagFollowedMap,
     medias,
     quotedPost,
     ask,
