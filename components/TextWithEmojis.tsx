@@ -7,19 +7,18 @@ import { MAX_FONT_SCALE, useFontScale } from '@/lib/styles'
 import { useTextMetrics } from '@/lib/textMetrics'
 
 const EMOJI_REGEX = /:[a-zA-Z0-9_]+:/g
-const FONT_SIZE = 14
-const LINE_HEIGHT = FONT_SIZE * 1.75
+const LINE_HEIGHT_RATIO = 1.75
 
 export default function TextWithEmojis({
   text,
   emojis,
   className,
-  innerTextProps,
+  fontSize = 14,
   ...props
 }: {
   text: string
   emojis?: EmojiBase[]
-  innerTextProps?: TextProps
+  fontSize?: number
 } & TextProps) {
   if (!text) {
     text = ''
@@ -29,7 +28,7 @@ export default function TextWithEmojis({
 
   const fontScale = useFontScale()
   const { height: emojiSize, baselineOffset: emojiOffset } =
-    useTextMetrics(FONT_SIZE)
+    useTextMetrics(fontSize)
 
   const emojiMap = useMemo(() => {
     const list =
@@ -50,11 +49,7 @@ export default function TextWithEmojis({
       const matchText = match[0]
       const textBefore = text.slice(lastIndex, match.index)
       lastIndex = match.index + matchText.length
-      elements.push(
-        <Text key={`${matchIndex}--text1`} {...innerTextProps}>
-          {textBefore}
-        </Text>,
-      )
+      elements.push(<Text key={`${matchIndex}--text1`}>{textBefore}</Text>)
       const emoji = emojiMap.get(matchText.replaceAll(':', ''))
       if (emoji) {
         elements.push(
@@ -87,12 +82,10 @@ export default function TextWithEmojis({
     }
 
     elements.push(
-      <Text key={`${matchIndex}--text-end`} {...innerTextProps}>
-        {text.slice(lastIndex)}{' '}
-      </Text>,
+      <Text key={`${matchIndex}--text-end`}>{text.slice(lastIndex)} </Text>,
     )
     return elements
-  }, [text, emojiMap, innerTextProps, emojiSize, emojiOffset])
+  }, [text, emojiMap, emojiSize, emojiOffset])
 
   return (
     <Text
@@ -102,7 +95,10 @@ export default function TextWithEmojis({
       style={[
         props.style,
         // scale the line height so it keeps in check with the font size scaled by accesibility settings
-        { fontSize: FONT_SIZE, lineHeight: LINE_HEIGHT * fontScale },
+        {
+          fontSize,
+          lineHeight: fontSize * LINE_HEIGHT_RATIO * fontScale,
+        },
       ]}
       textBreakStrategy="simple"
       id="text-with-emojis"
