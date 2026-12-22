@@ -1,4 +1,6 @@
-import PostFragment from '@/components/dashboard/PostFragment'
+import PostFragment, {
+  type PostPosition,
+} from '@/components/dashboard/PostFragment'
 import ErrorView from '@/components/errors/ErrorView'
 import Header, { useHeaderInset } from '@/components/Header'
 import Loading from '@/components/Loading'
@@ -50,7 +52,7 @@ type PostDetailItemData =
       type: 'post'
       data: {
         post: Post
-        className: string
+        position: PostPosition
       }
     }
   | {
@@ -158,29 +160,16 @@ function PostDetail() {
       const mainUser = context.users[mainPost.userId]
       const mainIsRewoot = isEmptyRewoot(mainPost, context)
 
-      const ancestorItems: PostDetailItemData[] = dedupeById(
-        ancestorPages.flatMap((p) => p.ancestors),
-      )
+      const ancestors = dedupeById(ancestorPages.flatMap((p) => p.ancestors))
         .filter((a) => !hiddenUserIds.includes(a.userId))
         .sort(sortPosts)
-        .map((a) => ({
-          type: 'post',
-          data: { post: a, className: 'border-t border-slate-600' },
-        }))
-
-      const mainItem: PostDetailItemData = {
+      const threadPosts = mainIsRewoot
+        ? [mainPost, ...ancestors]
+        : [...ancestors, mainPost]
+      const thread: PostDetailItemData[] = threadPosts.map((post, index) => ({
         type: 'post',
-        data: {
-          post: mainPost,
-          className: clsx('border-slate-600', {
-            'border-b': mainIsRewoot,
-            'border-t': !mainIsRewoot && ancestorItems.length > 0,
-          }),
-        },
-      }
-      const thread = mainIsRewoot
-        ? [mainItem, ...ancestorItems]
-        : [...ancestorItems, mainItem]
+        data: { post, position: index === 0 ? 'top' : 'middle' },
+      }))
 
       const replyItems: PostDetailItemData[] = []
       for (const entry of repliesPages.flatMap((p) => p.entries)) {
@@ -428,12 +417,7 @@ function keyExtractor(item: PostDetailItemData) {
 
 function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'post') {
-    const post = item.data.post
-    return (
-      <View className={item.data.className}>
-        <PostFragment post={post} />
-      </View>
-    )
+    return <PostFragment post={item.data.post} position={item.data.position} />
   }
   if (item.type === 'interaction-ribbon') {
     return (
@@ -450,7 +434,7 @@ function PostDetailItem_({ item }: { item: PostDetailItemData }) {
       <RewootRibbon
         user={item.data.user}
         emojis={item.data.emojis}
-        className="my-2"
+        className="my-1"
       />
     )
   }

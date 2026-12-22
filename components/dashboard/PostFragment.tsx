@@ -42,14 +42,25 @@ import { useContainerWidth } from '@/lib/contexts/ContainerWidthContext'
 import { requestIdle } from '@/lib/requestIdle'
 import { collapseWhitespace } from '@/lib/api/html'
 
+// Where the post sits inside a card shared with other thread posts, or `alone` for a card of its own.
+// `top` relies on the InteractionRibbon below it to round the bottom corners.
+const POSITION_CN = {
+  top: 'rounded-t-lg',
+  middle: 'border-t border-slate-600',
+  afterGap: '',
+  alone: 'rounded-lg',
+} as const
+
 type PostFragmentProps = {
   post: Post
   isQuote?: boolean
   hasCornerMenu?: boolean
   collapsible?: boolean
   clickable?: boolean
-  className?: string
+  position?: PostPosition
 }
+
+export type PostPosition = keyof typeof POSITION_CN
 
 export default function PostFragment({ post, ...props }: PostFragmentProps) {
   const derivedState = useDerivedPostState(post)
@@ -76,7 +87,7 @@ function PostFragmentInner({
   hasCornerMenu = true,
   collapsible = true,
   clickable = true,
-  className,
+  position,
 }: Omit<PostFragmentProps, 'post'> & {
   postState: DerivedPostData
 }) {
@@ -183,10 +194,18 @@ function PostFragmentInner({
     return null
   }
 
+  const postCN = clsx(
+    'px-3 bg-indigo-950 relative',
+    position && POSITION_CN[position],
+    {
+      'rounded-xl': isQuote,
+    },
+  )
+
   if (hiddenUserMentioned || hiddenUserQuoted) {
     return (
       <View
-        className="bg-blue-950 overflow-hidden relative flex-row items-center gap-2 pl-6 pr-4"
+        className={clsx(postCN, 'overflow-hidden flex-row items-center gap-2')}
         style={{ maxHeight: 300, maxWidth: width }}
       >
         <MaterialIcons name="block" color="white" size={24} />
@@ -201,7 +220,7 @@ function PostFragmentInner({
   if (post.isDeleted) {
     return (
       <View
-        className="bg-blue-950 overflow-hidden relative flex-row items-center gap-3"
+        className={clsx(postCN, 'overflow-hidden flex-row items-center gap-3')}
         style={{ maxHeight: 300, maxWidth: width }}
       >
         <MaterialIcons name="delete-forever" color="white" size={24} />
@@ -214,9 +233,7 @@ function PostFragmentInner({
 
   return (
     <Pressable
-      className={clsx('px-3 bg-indigo-950 relative', className, {
-        'rounded-xl': isQuote,
-      })}
+      className={postCN}
       onLongPress={collapsePost}
       onPress={goToDetail}
     >

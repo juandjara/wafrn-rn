@@ -557,13 +557,15 @@ export default function EditorView() {
             </View>
           ) : null}
           {reply ? (
-            <PostFragment
-              post={reply.posts[0]}
-              collapsible={false}
-              clickable={false}
-              hasCornerMenu={false}
-              className="mx-2 mt-2 rounded-lg"
-            />
+            <View className="mx-2 mt-2">
+              <PostFragment
+                post={reply.posts[0]}
+                collapsible={false}
+                clickable={false}
+                hasCornerMenu={false}
+                position="alone"
+              />
+            </View>
           ) : null}
           {ask ? (
             <AskCard className="mx-2 mt-2 bg-indigo-950 border-0" ask={ask} />

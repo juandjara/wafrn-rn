@@ -55,21 +55,21 @@ async function threadToListItems(
 
   const elements = []
   if (user && isRewoot) {
-      elements.push({
-        threadId: thread.id,
-        type: 'rewoot-ribbon' as const,
-        postId: interactionPost.id,
-        user,
-        emojis: userEmojis,
-      })
-    }
+    elements.push({
+      threadId: thread.id,
+      type: 'rewoot-ribbon' as const,
+      postId: interactionPost.id,
+      user,
+      emojis: userEmojis,
+    })
+  }
   if (firstPost) {
     elements.push({
       threadId: thread.id,
       type: 'post' as const,
       post: firstPost,
       postId: firstPost.id,
-      border: false,
+      position: 'top' as const,
     })
   }
   if (morePostsCount > 0) {
@@ -86,7 +86,10 @@ async function threadToListItems(
       type: 'post' as const,
       post,
       postId: post.id,
-      border: threadPosts.indexOf(post) > 0 || morePostsCount === 0,
+      position:
+        threadPosts.indexOf(post) === 0 && morePostsCount > 0
+          ? ('afterGap' as const)
+          : ('middle' as const),
     })
   }
   elements.push({
@@ -188,7 +191,7 @@ export async function getPinnedFeedData(
         type: 'post',
         post,
         postId: post.id,
-        border: false,
+        position: 'top',
         pinned: true,
       },
       {
