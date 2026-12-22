@@ -663,10 +663,6 @@ export function getDerivedPostState(
     tags.map((t) => [t, followedSet.has(t.toLowerCase())]),
   )
 
-  if (tags.some((t) => followedSet.has(t))) {
-    console.log('tags', { tags, tagFollowedMap })
-  }
-
   // this processes the option "wafrn.disableNSFWCloak"
   const { medias, inlineMedias } = separateInlineMedias(post, context, options)
 
