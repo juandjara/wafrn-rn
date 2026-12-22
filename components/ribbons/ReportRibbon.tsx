@@ -23,10 +23,9 @@ export default function ReportRibbon({
       label="reported"
       icon={
         <MaterialCommunityIcons
-          className="mx-1"
           name="alert-box-outline"
           color="white"
-          size={24}
+          size={20}
         />
       }
     />

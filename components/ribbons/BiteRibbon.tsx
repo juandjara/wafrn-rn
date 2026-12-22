@@ -20,14 +20,7 @@ export default function BiteRibbon({
       emojis={emojis}
       link={`/user/${user.url}`}
       label={type === 'user' ? 'bit you' : 'bit your post'}
-      icon={
-        <MaterialCommunityIcons
-          name="cookie"
-          size={20}
-          color="white"
-          className="mx-1"
-        />
-      }
+      icon={<MaterialCommunityIcons name="cookie" size={20} color="white" />}
     />
   )
 }

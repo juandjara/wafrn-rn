@@ -24,7 +24,7 @@ export default function ReplyRibbon({
       name={isReply ? 'reply' : 'at'}
       size={20}
       color="white"
-      className="mb-0.5 ml-1"
+      className="mb-0.5"
     />
   )
 

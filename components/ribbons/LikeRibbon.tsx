@@ -18,14 +18,7 @@ export default function LikeRibbon({
       emojis={emojis}
       link={`/user/${user.url}`}
       label="liked your post"
-      icon={
-        <MaterialCommunityIcons
-          name="heart"
-          size={20}
-          color="white"
-          className="mx-1"
-        />
-      }
+      icon={<MaterialCommunityIcons name="heart" size={20} color="white" />}
     />
   )
 }

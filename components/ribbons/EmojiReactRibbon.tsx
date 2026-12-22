@@ -23,14 +23,13 @@ export default function EmojiReactRibbon({
       label="reacted to your post"
       icon={
         typeof reactionEmoji === 'string' ? (
-          <Text className="mx-1 text-gray-300">{reactionEmoji}</Text>
+          <Text className="text-gray-300">{reactionEmoji}</Text>
         ) : (
           <Image
             contentFit="contain"
             enforceEarlyResizing
             source={{ uri: formatEmojiUrl(reactionEmoji.uuid) }}
             style={{
-              marginInline: 4,
               width: 20,
               height: 20,
             }}

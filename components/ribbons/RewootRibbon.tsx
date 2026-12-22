@@ -18,9 +18,7 @@ export default function RewootRibbon({
       avatar={formatAvatarUrl(user)}
       name={user.name}
       emojis={emojis}
-      icon={
-        <AntDesign name="retweet" size={20} color="white" className="ml-1.5" />
-      }
+      icon={<AntDesign name="retweet" size={20} color="white" />}
       label="rewooted"
       link={`/user/${user?.url}`}
       className={className}

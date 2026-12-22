@@ -6,7 +6,7 @@ export default function PinRibbon({ className }: { className?: string }) {
   return (
     <View
       className={clsx(
-        'px-1 py-2 flex-row gap-2 items-center bg-blue-950 overflow-hidden',
+        'm-0.5 flex-row gap-1.5 items-center overflow-hidden',
         className,
       )}
     >
@@ -14,9 +14,9 @@ export default function PinRibbon({ className }: { className?: string }) {
         name="pin"
         size={20}
         color="white"
-        className="ml-1"
+        className="ml-1.5"
       />
-      <Text className="text-sm text-gray-300">pinned</Text>
+      <Text className="text-xs text-gray-300">pinned</Text>
     </View>
   )
 }

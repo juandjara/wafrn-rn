@@ -26,20 +26,25 @@ export default function BaseRibbon({
   const content = (
     <View
       className={clsx(
-        'px-1 flex-row gap-2 items-center bg-blue-950 overflow-hidden',
+        'm-0.5 flex-row gap-1.5 items-center overflow-hidden',
         className,
       )}
     >
-      {icon}
+      <View className="ml-1.5">{icon}</View>
       <Image
         source={{ uri: avatar }}
         style={[
-          useResolveClassNames('rounded-md border border-gray-500 my-2'),
-          { width: 24, height: 24 },
+          useResolveClassNames('rounded-md border border-gray-500'),
+          { width: 20, height: 20 },
         ]}
       />
       <Text className="flex-1" numberOfLines={1}>
-        <TextWithEmojis text={name} emojis={emojis} className="text-white" />
+        <TextWithEmojis
+          text={name}
+          emojis={emojis}
+          className="text-white"
+          fontSize={12}
+        />
         <Text className="text-xs text-gray-300"> {label}</Text>
       </Text>
     </View>

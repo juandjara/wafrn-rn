@@ -25,10 +25,9 @@ export default function BlockRibbon({
       label="blocked"
       icon={
         <MaterialCommunityIcons
-          className="mx-1"
           name={type === 'user' ? 'account-cancel-outline' : 'server-off'}
           color="white"
-          size={24}
+          size={20}
         />
       }
     />

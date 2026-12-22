@@ -19,12 +19,7 @@ export default function FollowRibbon({
       link={`/user/${user.url}`}
       label="now follows you"
       icon={
-        <MaterialCommunityIcons
-          name="account-plus"
-          size={20}
-          color="white"
-          className="mx-1"
-        />
+        <MaterialCommunityIcons name="account-plus" size={20} color="white" />
       }
     />
   )

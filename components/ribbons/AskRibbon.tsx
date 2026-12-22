@@ -21,14 +21,7 @@ export default function AskRibbon({
       emojis={emojis ?? []}
       link={user ? `/user/${user.url}` : ''}
       label="asked"
-      icon={
-        <FontAwesome
-          className="ml-1"
-          name="envelope-o"
-          color="white"
-          size={24}
-        />
-      }
+      icon={<FontAwesome name="envelope-o" color="white" size={20} />}
     />
   )
 }

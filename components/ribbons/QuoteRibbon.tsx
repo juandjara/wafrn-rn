@@ -24,7 +24,6 @@ export default function QuoteRibbon({
           name="format-quote-close"
           size={20}
           color="white"
-          className="mx-1"
         />
       }
     />
