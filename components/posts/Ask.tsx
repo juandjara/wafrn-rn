@@ -18,11 +18,7 @@ export default function AskCard({
         className,
       )}
     >
-      <AskRibbon
-        className="bg-transparent"
-        user={ask.user}
-        emojis={ask.userEmojis}
-      />
+      <AskRibbon user={ask.user} emojis={ask.userEmojis} />
       <Text className="text-white px-1.5 py-2 leading-relaxed">
         <HtmlSimpleRenderer html={ask.question} />
       </Text>
