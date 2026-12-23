@@ -1,6 +1,8 @@
 import PostFragment, {
   type PostPosition,
 } from '@/components/dashboard/PostFragment'
+import { InsetWidthProvider } from '@/lib/contexts/ContainerWidthContext'
+import { POST_CARD_INSET } from '@/lib/styles'
 import ErrorView from '@/components/errors/ErrorView'
 import Header, { useHeaderInset } from '@/components/Header'
 import Loading from '@/components/Loading'
@@ -392,9 +394,9 @@ function keyExtractor(item: PostDetailItemData) {
 function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'post') {
     return (
-      <View className="mx-1.5">
+      <InsetWidthProvider inset={POST_CARD_INSET}>
         <PostFragment post={item.data.post} position={item.data.position} />
-      </View>
+      </InsetWidthProvider>
     )
   }
   if (item.type === 'interaction-ribbon') {
@@ -418,9 +420,9 @@ function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   }
   if (item.type === 'reply') {
     return (
-      <View className="mx-1.5 my-2">
+      <InsetWidthProvider inset={POST_CARD_INSET} className="my-2">
         <PostFragment post={item.data.post} position="alone" />
-      </View>
+      </InsetWidthProvider>
     )
   }
   return null

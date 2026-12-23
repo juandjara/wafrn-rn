@@ -30,8 +30,11 @@ import {
   MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG,
 } from '@/lib/api/posts'
 import BiteRibbon from '@/components/ribbons/BiteRibbon'
-import { useBottomBarHeight } from '@/lib/styles'
-import { useContainerWidth } from '@/lib/contexts/ContainerWidthContext'
+import { POST_CARD_INSET, useBottomBarHeight } from '@/lib/styles'
+import {
+  InsetWidthProvider,
+  useContainerWidth,
+} from '@/lib/contexts/ContainerWidthContext'
 import { clsx } from 'clsx'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useCSSString } from '@/lib/cssVariables'
@@ -194,8 +197,9 @@ function NotificationItem_({
   }
 
   return (
-    <View
-      className="mb-4 mx-1.5 rounded-lg overflow-hidden relative"
+    <InsetWidthProvider
+      inset={POST_CARD_INSET}
+      className="mb-4 rounded-lg overflow-hidden relative"
       style={{ maxHeight: 300, maxWidth: width }}
     >
       <View
@@ -229,7 +233,7 @@ function NotificationItem_({
           ></View>
         </>
       ) : null}
-    </View>
+    </InsetWidthProvider>
   )
 }
 const NotificationItem = memo(NotificationItem_)

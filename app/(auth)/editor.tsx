@@ -22,6 +22,7 @@ import {
 import { CreatePostPayload, useCreatePostMutation } from '@/lib/api/posts'
 import { DashboardContextProvider } from '@/lib/contexts/DashboardContext'
 import PostFragment from '@/components/dashboard/PostFragment'
+import { InsetWidthProvider } from '@/lib/contexts/ContainerWidthContext'
 import EditorActions, {
   EditorActionProps,
 } from '@/components/editor/EditorActions'
@@ -557,7 +558,7 @@ export default function EditorView() {
             </View>
           ) : null}
           {reply ? (
-            <View className="mx-2 mt-2">
+            <InsetWidthProvider inset={8} className="mt-2">
               <PostFragment
                 post={reply.posts[0]}
                 collapsible={false}
@@ -565,7 +566,7 @@ export default function EditorView() {
                 hasCornerMenu={false}
                 position="alone"
               />
-            </View>
+            </InsetWidthProvider>
           ) : null}
           {ask ? (
             <AskCard className="mx-2 mt-2 bg-indigo-950 border-0" ask={ask} />

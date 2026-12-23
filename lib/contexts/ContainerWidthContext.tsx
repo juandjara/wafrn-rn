@@ -38,6 +38,25 @@ export function FixedWidthProvider({
   )
 }
 
+/** Inset children by `inset` px on each side and shrink the declared width to match. */
+export function InsetWidthProvider({
+  inset,
+  style,
+  children,
+  ...props
+}: {
+  inset: number
+} & ViewProps) {
+  const width = useContainerWidth()
+  return (
+    <View style={[{ marginHorizontal: inset }, style]} {...props}>
+      <ContainerWidthContext.Provider value={width - inset * 2}>
+        {children}
+      </ContainerWidthContext.Provider>
+    </View>
+  )
+}
+
 /**
  * Declare a inner view and measure its width, passing it via context to all its children.
  * Using an inner view here to not take into account external borders or padding in the `onLayout` width calculation

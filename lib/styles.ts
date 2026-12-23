@@ -12,6 +12,8 @@ export const SIDEBAR_WIDTH = 320
 export const CONTENT_MAX_WIDTH = 680
 export const SHELL_FULL_WIDTH = NAV_WIDTH + CONTENT_MAX_WIDTH + SIDEBAR_WIDTH
 export const SHEET_MAX_SIZE = 768
+// horizontal margin of post cards in lists, see `InsetWidthProvider`
+export const POST_CARD_INSET = 6
 const SMALL_BREAKPOINT = 960
 
 export const buttonCN =

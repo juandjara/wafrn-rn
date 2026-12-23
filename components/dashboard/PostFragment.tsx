@@ -42,6 +42,8 @@ import { useContainerWidth } from '@/lib/contexts/ContainerWidthContext'
 import { requestIdle } from '@/lib/requestIdle'
 import { collapseWhitespace } from '@/lib/api/html'
 
+const QUOTE_BORDER_WIDTH = 1
+
 // Where the post sits inside a card shared with other thread posts, or `alone` for a card of its own.
 // `top` relies on the InteractionRibbon below it to round the bottom corners.
 const POSITION_CN = {
@@ -113,7 +115,8 @@ function PostFragmentInner({
   const showQuotedPost = !!quotedPost && !isQuote
 
   const width = useContainerWidth()
-  const contentWidth = width - POST_MARGIN - (isQuote ? POST_MARGIN : 0)
+  const contentWidth =
+    width - POST_MARGIN - (isQuote ? POST_MARGIN + QUOTE_BORDER_WIDTH * 2 : 0)
 
   const layout = usePostLayout(post.id)
   const cwOpen = layout.cwOpen ?? initialCWOpen
@@ -428,7 +431,8 @@ function PostFragmentInner({
                   {showQuotedPost && (
                     <View
                       id="quoted-post"
-                      className="my-2 border border-gray-500 rounded-xl bg-gray-500/10"
+                      className="my-2 border-gray-500 rounded-xl bg-gray-500/10"
+                      style={{ borderWidth: QUOTE_BORDER_WIDTH }}
                     >
                       <PostFragment isQuote post={quotedPost} />
                     </View>

@@ -6,6 +6,8 @@ import PinRibbon from '../ribbons/PinRibbon'
 import { Link } from 'expo-router'
 import PostFragment from './PostFragment'
 import InteractionRibbon from '../posts/InteractionRibbon'
+import { InsetWidthProvider } from '@/lib/contexts/ContainerWidthContext'
+import { POST_CARD_INSET } from '@/lib/styles'
 
 function FeedItemRenderer_({ item }: { item: FeedItem }) {
   if (item.type === 'pin-ribbon') {
@@ -25,9 +27,9 @@ function FeedItemRenderer_({ item }: { item: FeedItem }) {
   }
   if (item.type === 'post') {
     return (
-      <View className="mx-1.5">
+      <InsetWidthProvider inset={POST_CARD_INSET}>
         <PostFragment post={item.post} position={item.position} />
-      </View>
+      </InsetWidthProvider>
     )
   }
   if (item.type === 'interaction-ribbon') {
