@@ -1,4 +1,6 @@
-import PostFragment from '@/components/dashboard/PostFragment'
+import PostFragment, {
+  type PostPosition,
+} from '@/components/dashboard/PostFragment'
 import ErrorView from '@/components/errors/ErrorView'
 import Header, { useHeaderInset } from '@/components/Header'
 import Loading from '@/components/Loading'
@@ -18,7 +20,6 @@ import { DashboardContextProvider } from '@/lib/contexts/DashboardContext'
 import { formatUserUrl } from '@/lib/formatters'
 import pluralize from '@/lib/pluralize'
 import { useLayoutData } from '@/lib/postStore'
-import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { clsx } from 'clsx'
 import { Link, useLocalSearchParams } from 'expo-router'
 import {
@@ -43,7 +44,7 @@ type PostDetailItemData =
       type: 'post'
       data: {
         post: Post
-        className: string
+        position: PostPosition
       }
     }
   | {
@@ -120,19 +121,13 @@ export default function LegacyPostDetail() {
       const ancestors = mainPost.ancestors
         .filter((a) => !hiddenUserIds.includes(a.userId))
         .sort(sortPosts)
-        .map((a) => ({ post: a, className: 'border-t border-slate-600' }))
-
-      const mainFragment = {
-        post: mainPost,
-        className: clsx('border-slate-600', {
-          'border-b': mainIsRewoot,
-          'border-t': !mainIsRewoot && ancestors.length > 0,
-        }),
-      }
-
-      const thread = mainIsRewoot
-        ? [mainFragment, ...ancestors]
-        : [...ancestors, mainFragment]
+      const threadPosts = mainIsRewoot
+        ? [mainPost, ...ancestors]
+        : [...ancestors, mainPost]
+      const thread = threadPosts.map((post, index) => ({
+        post,
+        position: (index === 0 ? 'top' : 'middle') as PostPosition,
+      }))
 
       const fullReplies = replies
         .filter((p) => {
@@ -396,16 +391,15 @@ function keyExtractor(item: PostDetailItemData) {
 
 function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'post') {
-    const post = item.data.post
     return (
-      <View className={item.data.className}>
-        <PostFragment post={post} />
+      <View className="mx-1.5">
+        <PostFragment post={item.data.post} position={item.data.position} />
       </View>
     )
   }
   if (item.type === 'interaction-ribbon') {
     return (
-      <View className="bg-indigo-900/50">
+      <View className="mx-1.5">
         <InteractionRibbon post={item.data} />
       </View>
     )
@@ -418,18 +412,14 @@ function PostDetailItem_({ item }: { item: PostDetailItemData }) {
       <RewootRibbon
         user={item.data.user}
         emojis={item.data.emojis}
-        className="my-2"
+        className="my-1"
       />
     )
   }
   if (item.type === 'reply') {
-    const post = item.data.post
     return (
-      <View className="my-2 relative bg-blue-950">
-        <PostFragment post={post} />
-        <View className="bg-indigo-700 p-0.5 absolute rounded-full top-1 left-1">
-          <MaterialCommunityIcons name="reply" size={16} color="white" />
-        </View>
+      <View className="mx-1.5 my-2">
+        <PostFragment post={item.data.post} position="alone" />
       </View>
     )
   }
