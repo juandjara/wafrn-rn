@@ -35,7 +35,7 @@ export default function Asks() {
           />
         }
       />
-      <View className="flex-row" accessibilityRole="tabbar">
+      <View className="flex-row mb-2" accessibilityRole="tabbar">
         <TouchableOpacity
           onPress={() => pagerRef.current?.setPage(0)}
           className={clsx('basis-1/2 p-3 border-b', {
@@ -84,11 +84,11 @@ function AskList({ answered }: { answered: boolean }) {
   }) {
     return (
       <View
-        className={clsx('bg-blue-950 mb-4 relative', {
+        className={clsx('mb-4 mx-1.5 rounded-lg bg-indigo-950 relative', {
           'opacity-50': deleteAskMutation.isPending,
         })}
       >
-        <View className="flex-row justify-end gap-1 px-1.5 py-0.5 absolute z-10 bg-blue-950 top-2 right-1.5 rounded-md border border-slate-600">
+        <View className="px-2.5 py-1 absolute z-10 bg-indigo-950 top-2 right-1.5 rounded-md">
           <Text className="text-gray-300 text-xs">
             {formatTimeAgo(ask.createdAt)}
           </Text>
