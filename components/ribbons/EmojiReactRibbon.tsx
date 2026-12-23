@@ -5,6 +5,8 @@ import { EmojiBase } from '@/lib/api/emojis'
 import { Text } from 'react-native'
 import { Image } from 'expo-image'
 
+const EMOJI_SIZE = 20
+
 export default function EmojiReactRibbon({
   user,
   userEmojis,
@@ -26,15 +28,26 @@ export default function EmojiReactRibbon({
       label="reacted to your post"
       icon={
         typeof reactionEmoji === 'string' ? (
-          <Text className="text-gray-300">{reactionEmoji}</Text>
+          // fixed scale so the glyph keeps the same footprint as the image variant
+          <Text
+            allowFontScaling={false}
+            style={{
+              width: EMOJI_SIZE,
+              lineHeight: EMOJI_SIZE,
+              fontSize: 16,
+              textAlign: 'center',
+            }}
+          >
+            {reactionEmoji}
+          </Text>
         ) : (
           <Image
             contentFit="contain"
             enforceEarlyResizing
             source={{ uri: formatEmojiUrl(reactionEmoji.uuid) }}
             style={{
-              width: 20,
-              height: 20,
+              width: EMOJI_SIZE,
+              height: EMOJI_SIZE,
             }}
           />
         )
