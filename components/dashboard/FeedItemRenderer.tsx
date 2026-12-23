@@ -18,8 +18,11 @@ function FeedItemRenderer_({ item }: { item: FeedItem }) {
   }
   if (item.type === 'more-posts') {
     return (
-      <View className="mx-1.5 mb-px border-b border-t border-cyan-700 bg-blue-900/25">
-        <Link href={`/post/${item.postId}`} className="text-sm text-white p-2">
+      <View className="mx-1.5 bg-blue-950">
+        <Link
+          href={`/post/${item.postId}`}
+          className="text-sm text-white py-2 px-4"
+        >
           ...{item.count} more posts
         </Link>
       </View>
