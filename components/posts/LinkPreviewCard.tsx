@@ -29,7 +29,7 @@ export default function LinkPreviewCard({
       <View className={className}>
         <YTPreviewCard href={url} width={width} image={getYoutubeImage(url)!} />
         {_description && (
-          <View className="p-2 bg-blue-950 rounded-b-md00">
+          <View className="p-2 bg-blue-950 rounded-b-md">
             <Text className="text-white">{_description}</Text>
           </View>
         )}
@@ -64,7 +64,7 @@ export default function LinkPreviewCard({
         onLongPress={copyLink}
         className={clsx(
           className,
-          'bg-black/20 flex-row items-start rounded-lg min-h-[60px]',
+          'bg-black/20 flex-row items-start rounded-lg min-h-15',
         )}
       >
         <View className="p-4 shrink-0">
