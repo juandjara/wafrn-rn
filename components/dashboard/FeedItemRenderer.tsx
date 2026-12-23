@@ -1,5 +1,6 @@
 import { type FeedItem } from '@/lib/feeds'
 import { memo } from 'react'
+import { clsx } from 'clsx'
 import { View } from 'react-native'
 import RewootRibbon from '../ribbons/RewootRibbon'
 import PinRibbon from '../ribbons/PinRibbon'
@@ -18,7 +19,9 @@ function FeedItemRenderer_({ item }: { item: FeedItem }) {
   }
   if (item.type === 'more-posts') {
     return (
-      <View className="mx-1.5 bg-blue-950">
+      <View
+        className={clsx('mx-1.5 bg-blue-950', item.first && 'rounded-t-lg')}
+      >
         <Link
           href={`/post/${item.postId}`}
           className="text-sm text-white py-2 px-4"

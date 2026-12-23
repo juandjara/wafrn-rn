@@ -47,13 +47,37 @@ async function threadToListItems(
     return []
   }
 
+  const hiddenPosts = new Set<Post>()
   for (const post of [firstPost, ...threadPosts]) {
     if (post) {
-      await processPost(post, context, settings)
+      const { isHidden } = await processPost(post, context, settings)
+      if (isHidden) {
+        hiddenPosts.add(post)
+      }
     }
   }
 
   const elements = []
+  let previous: 'none' | 'post' | 'gap' = 'none'
+  function postElement(post: Post) {
+    const position =
+      previous === 'none'
+        ? ('top' as const)
+        : previous === 'gap'
+          ? ('afterGap' as const)
+          : ('middle' as const)
+    if (!hiddenPosts.has(post)) {
+      previous = 'post'
+    }
+    return {
+      threadId: thread.id,
+      type: 'post' as const,
+      post,
+      postId: post.id,
+      position,
+    }
+  }
+
   if (user && isRewoot) {
     elements.push({
       threadId: thread.id,
@@ -64,13 +88,7 @@ async function threadToListItems(
     })
   }
   if (firstPost) {
-    elements.push({
-      threadId: thread.id,
-      type: 'post' as const,
-      post: firstPost,
-      postId: firstPost.id,
-      position: 'top' as const,
-    })
+    elements.push(postElement(firstPost))
   }
   if (morePostsCount > 0) {
     elements.push({
@@ -78,19 +96,12 @@ async function threadToListItems(
       type: 'more-posts' as const,
       count: morePostsCount,
       postId: interactionPost.id,
+      first: previous === 'none',
     })
+    previous = 'gap'
   }
   for (const post of threadPosts) {
-    elements.push({
-      threadId: thread.id,
-      type: 'post' as const,
-      post,
-      postId: post.id,
-      position:
-        threadPosts.indexOf(post) === 0 && morePostsCount > 0
-          ? ('afterGap' as const)
-          : ('middle' as const),
-    })
+    elements.push(postElement(post))
   }
   elements.push({
     threadId: thread.id,

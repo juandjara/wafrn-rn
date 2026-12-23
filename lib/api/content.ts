@@ -658,9 +658,8 @@ export function getDerivedPostState(
   let postContent = content
   const tags = context.tags[post.id] ?? []
   const { followedHashtags } = settings ?? {}
-  const followedSet = new Set(followedHashtags)
   const tagFollowedMap = Object.fromEntries(
-    tags.map((t) => [t, followedSet.has(t.toLowerCase())]),
+    tags.map((t) => [t, !!followedHashtags?.includes(t.toLowerCase())]),
   )
 
   // this processes the option "wafrn.disableNSFWCloak"
