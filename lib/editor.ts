@@ -8,7 +8,7 @@ import {
   PrivateOptionNames,
   useSettings,
 } from './api/settings'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { isLessPrivateThan, PrivacyLevel } from './api/privacy'
 import { formatUserUrl, formatMediaUrl } from './formatters'
 import {
@@ -17,7 +17,7 @@ import {
 } from './api/dashboard'
 import { useAsks } from './asks'
 import { Exclusivity, InteractionControl, PostUser } from './api/posts.types'
-import { useShareIntentContext } from 'expo-share-intent'
+import { ShareIntent, useShareIntentContext } from 'expo-share-intent'
 import {
   generateValueFromMentionStateAndChangedText,
   parseValue,
@@ -134,8 +134,49 @@ export function useEditorData() {
   })
   const { env } = useAuth()
   const me = useParsedToken()
-  const { shareIntent: _shareIntent, hasShareIntent } = useShareIntentContext()
-  const shareIntent = hasShareIntent ? _shareIntent : null
+  const {
+    shareIntent: liveShareIntent,
+    hasShareIntent,
+    resetShareIntent,
+  } = useShareIntentContext()
+  const [shareIntent, setShareIntent] = useState<ShareIntent | null>(null)
+
+  // copy the share once it arrives; the live value is cleared right after
+  if (
+    params.type === 'share' &&
+    hasShareIntent &&
+    liveShareIntent !== shareIntent
+  ) {
+    setShareIntent(liveShareIntent)
+  }
+
+  useEffect(() => {
+    if (shareIntent) {
+      resetShareIntent()
+    }
+  }, [shareIntent, resetShareIntent])
+
+  // shared files are not uploaded yet, so the editor adds them through the same path as picked images
+  const sharedMedias = useMemo(() => {
+    if (
+      params.type !== 'share' ||
+      shareIntent?.type !== 'media' ||
+      !shareIntent.files?.length
+    ) {
+      return null
+    }
+    return shareIntent.files.map(
+      (f) =>
+        ({
+          height: f.height ?? 0,
+          width: f.width ?? 0,
+          description: shareIntent.meta?.title ?? '',
+          fileName: f.fileName ?? '',
+          mimeType: f.mimeType,
+          uri: f.path,
+        }) as EditorImage,
+    )
+  }, [params.type, shareIntent])
 
   const isLoading = useMemo(() => {
     if (!params.type) {
@@ -386,16 +427,6 @@ export function useEditorData() {
       if (shareIntent.text) {
         formState.content = shareIntent.text
       }
-      if (shareIntent.type === 'media' && shareIntent.files?.length) {
-        formState.medias = shareIntent.files.map((f) => ({
-          height: f.height ?? 0,
-          width: f.width ?? 0,
-          description: shareIntent.meta?.title ?? '',
-          fileName: f.fileName ?? '',
-          mimeType: f.mimeType,
-          uri: f.path,
-        }))
-      }
       if (shareIntent.type === 'file') {
         // TODO
       }
@@ -417,6 +448,7 @@ export function useEditorData() {
       pendingPublish,
       maxPrivacy,
       invertMaxPrivacy,
+      sharedMedias,
     }
   }, [
     me?.userId,
@@ -427,6 +459,7 @@ export function useEditorData() {
     params,
     isLoading,
     shareIntent,
+    sharedMedias,
   ])
 }
 

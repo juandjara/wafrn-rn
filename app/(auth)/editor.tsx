@@ -3,7 +3,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from '@expo/vector-icons'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   Keyboard,
@@ -79,6 +79,7 @@ export default function EditorView() {
     pendingPublish,
     maxPrivacy,
     invertMaxPrivacy,
+    sharedMedias,
   } = useEditorData()
 
   const gray300 = useCSSString('--color-gray-300')
@@ -344,6 +345,19 @@ export default function EditorView() {
     },
     setInteractionPickerOpen,
   } satisfies EditorActionProps['actions']
+
+  const addedSharedMedias = useRef<EditorImage[] | null>(null)
+  useEffect(() => {
+    if (
+      isLoading ||
+      !sharedMedias ||
+      addedSharedMedias.current === sharedMedias
+    ) {
+      return
+    }
+    addedSharedMedias.current = sharedMedias
+    actions.addImages(sharedMedias)
+  }, [isLoading, sharedMedias, actions])
 
   const { env } = useAuth()
 
