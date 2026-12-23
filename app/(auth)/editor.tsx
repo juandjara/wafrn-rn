@@ -3,7 +3,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from '@expo/vector-icons'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   Keyboard,
@@ -39,6 +39,7 @@ import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import {
   EditorFormState,
   EditorImage,
+  getMediaSourceUri,
   slugify,
   swapPluraldawnIndicator,
   useEditorData,
@@ -78,6 +79,7 @@ export default function EditorView() {
     pendingPublish,
     maxPrivacy,
     invertMaxPrivacy,
+    sharedMedias,
   } = useEditorData()
 
   const gray300 = useCSSString('--color-gray-300')
@@ -142,6 +144,62 @@ export default function EditorView() {
 
   const uploadMutation = useMediaUploadMutation()
   const createMutation = useCreatePostMutation()
+
+  function uploadImages(images: EditorImage[], postingAccountId: string) {
+    const sourceUris = images.map(getMediaSourceUri)
+    uploadMutation.mutate(
+      {
+        postingAccountId,
+        medias: images.map((m, i) => ({
+          uri: sourceUris[i],
+          type: m.mimeType!,
+          name: m.fileName!,
+        })),
+      },
+      {
+        onSuccess: (data) => {
+          setForm((_prev) => {
+            const prev = _prev || formState
+            const medias = prev.medias.map((m) => {
+              const index = sourceUris.indexOf(getMediaSourceUri(m))
+              if (index === -1) {
+                return m
+              }
+              return {
+                ...m,
+                localUri: sourceUris[index],
+                uri: formatMediaUrl(data[index].url || ''),
+                id: data[index].id,
+              }
+            })
+            return { ...prev, medias }
+          })
+        },
+        onError: () => {
+          setForm((_prev) => {
+            const prev = _prev || formState
+            const medias = prev.medias.filter(
+              (m) => !sourceUris.includes(getMediaSourceUri(m)),
+            )
+            return { ...prev, medias }
+          })
+        },
+      },
+    )
+  }
+
+  function updatePostingAs(userId: string) {
+    update('postingAs', userId)
+    const mediaIds = form.medias.filter((m) => m.id)
+    if (mediaIds.length > 0) {
+      uploadImages(mediaIds, userId)
+    }
+  }
+
+  // a post keeps its author when edited,
+  // and an in-flight upload would finish as the previous account
+  const postingAsSelectorDisabled =
+    params.type === 'edit' || uploadMutation.isPending
 
   function computeCanPublish() {
     if (createMutation.isPending || uploadMutation.isPending) {
@@ -280,47 +338,26 @@ export default function EditorView() {
     },
     addImages: (images: EditorImage[]) => {
       update('medias', (prev) => prev.concat(images))
-      uploadMutation.mutate(
-        images.map((a) => ({
-          uri: a.uri,
-          type: a.mimeType!,
-          name: a.fileName!,
-        })),
-        {
-          onSuccess: (data, variables) => {
-            // on success, update the images with the new data
-            const inputUris = variables.map((v) => v.uri)
-            const otherMedias = form.medias.filter(
-              (m) => !inputUris.includes(m.uri),
-            )
-
-            const newMedias = images.map((m) => {
-              const dataIndex = variables.findIndex((v) => v.uri === m.uri)
-              return {
-                ...m,
-                uri: formatMediaUrl(data[dataIndex].url || ''),
-                id: data[dataIndex].id,
-              }
-            })
-
-            update('medias', otherMedias.concat(newMedias))
-          },
-          onError: () => {
-            // on error, remove from the list the images that we were trying to upload
-            update('medias', (prevMedias) => {
-              return (prevMedias as EditorImage[]).filter(
-                (m) => !images.find((a) => a.uri === m.uri),
-              )
-            })
-          },
-        },
-      )
+      uploadImages(images, form.postingAs)
     },
     toggleCW: () => {
       update('contentWarningOpen', !form.contentWarningOpen)
     },
     setInteractionPickerOpen,
   } satisfies EditorActionProps['actions']
+
+  const addedSharedMedias = useRef<EditorImage[] | null>(null)
+  useEffect(() => {
+    if (
+      isLoading ||
+      !sharedMedias ||
+      addedSharedMedias.current === sharedMedias
+    ) {
+      return
+    }
+    addedSharedMedias.current = sharedMedias
+    actions.addImages(sharedMedias)
+  }, [isLoading, sharedMedias, actions])
 
   const { env } = useAuth()
 
@@ -463,13 +500,15 @@ export default function EditorView() {
             images={form.medias}
             setImages={(images) => update('medias', images)}
             disableForceAltText={disableForceAltText}
+            postingAccountId={form.postingAs}
           />
           <View className="mx-2 mt-3 rounded-lg bg-indigo-950">
             <View className="flex-row items-center px-3 py-2 gap-2">
               <PostingAsSelector
                 selectedUserId={form.postingAs}
                 selectedMemberId={form.postingAsMember}
-                setSelectedUserId={(userId) => update('postingAs', userId)}
+                setSelectedUserId={updatePostingAs}
+                disabled={postingAsSelectorDisabled}
               />
               <Text numberOfLines={1} className="text-white text-sm">
                 is {replyLabel}

@@ -234,6 +234,13 @@ export function useAccounts() {
       return parsed && parsed.userId === userId
     })
   }
+  function requireAccountData(userId: string) {
+    const data = getAccountData(userId)
+    if (!data?.token || !data?.instance) {
+      throw new Error(`invalid account data: ${JSON.stringify(data)}`)
+    }
+    return data
+  }
   function updateCacheHost(token: string, cacheHost: string) {
     setAccountsData(
       accountsData.map((a) => {
@@ -281,6 +288,7 @@ export function useAccounts() {
     selectAccount,
     removeAll,
     getAccountData,
+    requireAccountData,
   }
 }
 
