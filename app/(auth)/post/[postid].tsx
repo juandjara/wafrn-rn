@@ -25,7 +25,6 @@ import { useAuth } from '@/lib/contexts/AuthContext'
 import { formatUserUrl } from '@/lib/formatters'
 import pluralize from '@/lib/pluralize'
 import { useLayoutData } from '@/lib/postStore'
-import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { clsx } from 'clsx'
 import { Link, useLocalSearchParams } from 'expo-router'
 import {
@@ -417,11 +416,15 @@ function keyExtractor(item: PostDetailItemData) {
 
 function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'post') {
-    return <PostFragment post={item.data.post} position={item.data.position} />
+    return (
+      <View className="mx-1.5">
+        <PostFragment post={item.data.post} position={item.data.position} />
+      </View>
+    )
   }
   if (item.type === 'interaction-ribbon') {
     return (
-      <View className="bg-indigo-900/50">
+      <View className="mx-1.5">
         <InteractionRibbon post={item.data} />
       </View>
     )
@@ -441,11 +444,8 @@ function PostDetailItem_({ item }: { item: PostDetailItemData }) {
   if (item.type === 'reply') {
     const post = item.data.post
     return (
-      <View className="my-2 relative bg-blue-950">
-        <PostFragment post={post} />
-        <View className="bg-indigo-700 p-0.5 absolute rounded-full top-1 left-1">
-          <MaterialCommunityIcons name="reply" size={16} color="white" />
-        </View>
+      <View className="mx-1.5 my-2">
+        <PostFragment post={post} position="alone" />
       </View>
     )
   }
