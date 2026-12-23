@@ -15,7 +15,7 @@ import {
   PostThread,
 } from './posts.types'
 import { PrivacyLevel } from './privacy'
-import { getEnvironmentStatic, getInstanceEnvironment } from './auth'
+import { getEnvironmentStatic, getInstanceApiUrl } from './auth'
 import { BSKY_HOST } from './html'
 import { EditorImage } from '../editor'
 import { useAccounts } from './user'
@@ -306,7 +306,7 @@ export type CreatePostPayload = {
   editingPostId?: string
   joinedTags?: string // comma separated tags
   privacy: PrivacyLevel
-  medias: Required<Omit<EditorImage, 'fileName' | 'mimeType'>>[]
+  medias: Required<Omit<EditorImage, 'fileName' | 'mimeType' | 'localUri'>>[]
   mentionedUserIds: string[]
   postingAccountId: string
   canQuote: boolean
@@ -331,12 +331,7 @@ export async function createPost(
   payload: Omit<CreatePostPayload, 'postingAccountId'>,
   instance?: string,
 ) {
-  const env = getEnvironmentStatic()
-  let apiURL = env.API_URL
-  if (instance && instance !== env.BASE_URL) {
-    const env = await getInstanceEnvironment(instance)
-    apiURL = env.API_URL
-  }
+  const apiURL = await getInstanceApiUrl(instance)
   const data = await getJSON(`${apiURL}/v3/createPost`, {
     method: 'POST',
     headers: {
@@ -371,19 +366,14 @@ export async function createPost(
 
 export function useCreatePostMutation() {
   const { env } = useAuth()
-  const { getAccountData } = useAccounts()
+  const { getAccountData, requireAccountData } = useAccounts()
   const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<string, Error, CreatePostPayload>({
     mutationKey: ['createPost'],
     mutationFn: async (payload) => {
-      const data = getAccountData(payload.postingAccountId)
-      if (!data?.token || !data?.instance) {
-        throw new Error(
-          `cannot post with invalid account data: ${JSON.stringify(data)}`,
-        )
-      }
-      return await createPost(data.token, payload, data.instance)
+      const { token, instance } = requireAccountData(payload.postingAccountId)
+      return await createPost(token, payload, instance)
     },
     onError: (err, variables, context) => {
       console.error(err)

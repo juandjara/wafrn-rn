@@ -10,10 +10,12 @@ export default function PostingAsSelector({
   selectedUserId,
   selectedMemberId,
   setSelectedUserId,
+  disabled,
 }: {
   selectedUserId: string
   selectedMemberId?: string
   setSelectedUserId: (userId: string) => void
+  disabled?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const { accounts } = useAccounts()
@@ -29,6 +31,7 @@ export default function PostingAsSelector({
     <>
       <Pressable
         accessibilityLabel={`Wooting as ${label}`}
+        disabled={disabled}
         onPress={() => {
           Keyboard.dismiss()
           setOpen(true)

@@ -2,9 +2,9 @@ import { PostMedia } from './posts.types'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { isValidURL } from './content'
 import { Timestamps } from './types'
-import { useAuth } from '../contexts/AuthContext'
+import { useAccounts } from './user'
 import { getJSON } from '../http'
-import { getEnvironmentStatic } from './auth'
+import { getEnvironmentStatic, getInstanceApiUrl } from './auth'
 import { launchImageLibraryAsync } from 'expo-image-picker'
 import { useToasts } from '../toasts'
 import { getUploadableFile } from '@/lib/files'
@@ -96,9 +96,12 @@ export type MediaUploadPayload = {
   name: string
 }
 
-export async function uploadMedia(token: string, payload: MediaUploadPayload) {
-  const env = getEnvironmentStatic()
-  const url = `${env?.API_URL}/uploadMedia`
+export async function uploadMedia(
+  token: string,
+  payload: MediaUploadPayload,
+  instance?: string,
+) {
+  const url = `${await getInstanceApiUrl(instance)}/uploadMedia`
   const fd = new FormData()
   const file = await getUploadableFile(payload)
   fd.append('image', file)
@@ -117,14 +120,23 @@ export async function uploadMedia(token: string, payload: MediaUploadPayload) {
   return Array.isArray(data) ? data[0] : data
 }
 
+export type MediaUploadVariables = {
+  postingAccountId: string
+  medias: MediaUploadPayload[]
+}
+
+// the server only lets a post use media uploaded by its own author,
+// so uploads must go out as the account that will publish the post
 export function useMediaUploadMutation() {
-  const { token } = useAuth()
+  const { requireAccountData } = useAccounts()
   const { showToastSuccess, showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['mediaUpload'],
-    mutationFn: (medias: MediaUploadPayload[]) =>
-      Promise.all(medias.map((m) => uploadMedia(token!, m))),
+    mutationFn: ({ postingAccountId, medias }: MediaUploadVariables) => {
+      const { token, instance } = requireAccountData(postingAccountId)
+      return Promise.all(medias.map((m) => uploadMedia(token, m, instance)))
+    },
     onSuccess: () => {
       showToastSuccess('Media uploaded')
     },

@@ -309,3 +309,12 @@ export function getEnvironmentStatic() {
   }
   return env
 }
+
+export async function getInstanceApiUrl(instance?: string) {
+  const env = getEnvironmentStatic()
+  if (instance && instance !== env.BASE_URL) {
+    const instanceEnv = await getInstanceEnvironment(instance)
+    return instanceEnv.API_URL
+  }
+  return env.API_URL
+}

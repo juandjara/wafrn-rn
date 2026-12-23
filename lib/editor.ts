@@ -92,8 +92,14 @@ export type EditorImage = {
   description?: string
   NSFW?: boolean
   id?: string
+  // source file kept after upload, so it can be re-uploaded as another account
+  localUri?: string
   fileName?: string | null
   mimeType?: string
+}
+
+export function getMediaSourceUri(media: EditorImage) {
+  return media.localUri ?? media.uri
 }
 
 export function useEditorReplyContext(params: EditorSearchParams) {

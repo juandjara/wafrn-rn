@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/Colors'
-import { isVideo } from '@/lib/api/media'
+import { isVideo, MediaUploadVariables } from '@/lib/api/media'
 import { MaterialIcons } from '@expo/vector-icons'
 import { useTheme } from '@react-navigation/native'
 import { useMutationState } from '@tanstack/react-query'
@@ -19,9 +19,9 @@ import {
   View,
 } from 'react-native'
 import Video from '../Video'
-import { useParsedToken } from '@/lib/contexts/AuthContext'
+import { useAccounts } from '@/lib/api/user'
 import { formatUserUrl } from '@/lib/formatters'
-import { EditorImage } from '@/lib/editor'
+import { EditorImage, getMediaSourceUri } from '@/lib/editor'
 import { useResolveClassNames } from 'uniwind'
 import { useCSSString } from '@/lib/cssVariables'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
@@ -34,20 +34,24 @@ export default function ImageList({
   images,
   setImages,
   disableForceAltText,
+  postingAccountId,
 }: {
   images: EditorImage[]
   setImages: (images: EditorImage[]) => void
   disableForceAltText: boolean
+  postingAccountId: string
 }) {
-  const mutationParams = useMutationState({
+  const uploadingMedias = useMutationState({
     filters: {
       mutationKey: ['mediaUpload'],
     },
-    select: (m) => m.state.variables as { uri: string }[],
+    select: (m) =>
+      (m.state.variables as MediaUploadVariables | undefined)?.medias,
   }).at(-1)
 
   const sx = useSafeAreaPadding()
-  const me = useParsedToken()
+  const { accounts } = useAccounts()
+  const postingAccount = accounts.find((a) => a.id === postingAccountId)
   const theme = useTheme()
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const selectedImage = images[openIndex ?? 0]
@@ -73,7 +77,7 @@ export default function ImageList({
   }
 
   function isLoading(img: EditorImage) {
-    return mutationParams?.some((v) => v.uri === img.uri)
+    return uploadingMedias?.some((v) => v.uri === getMediaSourceUri(img))
   }
 
   function removeImage(index: number) {
@@ -133,7 +137,7 @@ export default function ImageList({
                   src={selectedImage.uri}
                   width={size}
                   height={size}
-                  title={`${formatUserUrl(me?.url)} video`}
+                  title={`${formatUserUrl(postingAccount?.url)} video`}
                 />
               ) : (
                 <Image
