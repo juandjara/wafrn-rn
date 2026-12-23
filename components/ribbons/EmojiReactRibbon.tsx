@@ -1,5 +1,5 @@
 import { formatAvatarUrl, formatEmojiUrl } from '@/lib/formatters'
-import BaseRibbon from './BaseRibbon'
+import BaseRibbon, { type RibbonSize } from './BaseRibbon'
 import { PostUser } from '@/lib/api/posts.types'
 import { EmojiBase } from '@/lib/api/emojis'
 import { Text } from 'react-native'
@@ -9,13 +9,16 @@ export default function EmojiReactRibbon({
   user,
   userEmojis,
   reactionEmoji,
+  size,
 }: {
   user: PostUser
   userEmojis: EmojiBase[]
   reactionEmoji: EmojiBase | string
+  size?: RibbonSize
 }) {
   return (
     <BaseRibbon
+      size={size}
       avatar={formatAvatarUrl(user)}
       name={user.name}
       emojis={userEmojis}
