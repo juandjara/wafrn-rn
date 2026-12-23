@@ -24,10 +24,9 @@ import useDebounce from '@/lib/useDebounce'
 import { clsx } from 'clsx'
 import useAsyncStorage from '@/lib/useLocalStorage'
 import { useCSSString } from '@/lib/cssVariables'
-import { useContainerWidth } from '@/lib/contexts/ContainerWidthContext'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import { KeyboardStickyView } from 'react-native-keyboard-controller'
-import { SHEET_MAX_SIZE, useWindowHeight } from '@/lib/styles'
+import { SHEET_MAX_SIZE, useWindowHeight, useWindowWidth } from '@/lib/styles'
 import { useParsedToken } from '@/lib/contexts/AuthContext'
 
 const ucGroups = getUnicodeEmojiGroups()
@@ -81,7 +80,7 @@ export default function EmojiPicker({
   // personal emoji work in post text but the server refuses them as reactions
   includePersonal: boolean
 }) {
-  const width = Math.min(useContainerWidth(), SHEET_MAX_SIZE)
+  const width = Math.min(useWindowWidth(), SHEET_MAX_SIZE)
   const columns = Math.floor(width / 52)
   const height = useWindowHeight() * 0.5
   const sx = useSafeAreaPadding()
