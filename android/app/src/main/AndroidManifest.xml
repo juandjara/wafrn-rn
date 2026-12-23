@@ -165,6 +165,18 @@
       </intent-filter>
       <intent-filter android:autoVerify="true" data-generated="true">
         <action android:name="android.intent.action.VIEW"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/post/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/fediverse/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/blog/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/article/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/dashboard/search/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/activate/"/>
+        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/resetPassword/"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter android:autoVerify="true" data-generated="true">
+        <action android:name="android.intent.action.VIEW"/>
         <data android:scheme="https" android:host="waf.c00lest-kats-on.ovh" android:pathPrefix="/post/"/>
         <data android:scheme="https" android:host="waf.c00lest-kats-on.ovh" android:pathPrefix="/fediverse/"/>
         <data android:scheme="https" android:host="waf.c00lest-kats-on.ovh" android:pathPrefix="/blog/"/>
@@ -184,18 +196,6 @@
         <data android:scheme="https" android:host="shitposting.jetzt" android:pathPrefix="/dashboard/search/"/>
         <data android:scheme="https" android:host="shitposting.jetzt" android:pathPrefix="/activate/"/>
         <data android:scheme="https" android:host="shitposting.jetzt" android:pathPrefix="/resetPassword/"/>
-        <category android:name="android.intent.category.BROWSABLE"/>
-        <category android:name="android.intent.category.DEFAULT"/>
-      </intent-filter>
-      <intent-filter android:autoVerify="true" data-generated="true">
-        <action android:name="android.intent.action.VIEW"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/post/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/fediverse/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/blog/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/article/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/dashboard/search/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/activate/"/>
-        <data android:scheme="https" android:host="hellsite.online" android:pathPrefix="/resetPassword/"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
@@ -393,13 +393,13 @@
       </intent-filter>
       <intent-filter android:autoVerify="true" data-generated="true">
         <action android:name="android.intent.action.VIEW"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/post/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/fediverse/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/blog/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/article/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/dashboard/search/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/activate/"/>
-        <data android:scheme="https" android:host="social.stg.sztupy.hu" android:pathPrefix="/resetPassword/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/post/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/fediverse/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/blog/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/article/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/dashboard/search/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/activate/"/>
+        <data android:scheme="https" android:host="blog.goodanser.com" android:pathPrefix="/resetPassword/"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
