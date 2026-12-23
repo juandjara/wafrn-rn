@@ -3,7 +3,6 @@ import Header, { useHeaderInset } from '@/components/Header'
 import Loading from '@/components/Loading'
 import RefreshButton from '@/components/RefreshButton'
 import RewootRibbon from '@/components/ribbons/RewootRibbon'
-import UserCard from '@/components/user/UserCard'
 import { useHiddenUserIds } from '@/lib/api/mutes-and-blocks'
 import { getUserEmojis } from '@/lib/api/content'
 import {
@@ -19,7 +18,6 @@ import { FullNotification } from '@/lib/notifications'
 import { useLayoutData } from '@/lib/postStore'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import { useScrollToTop } from '@react-navigation/native'
-import { Link } from 'expo-router'
 import { memo, useRef, useState, useTransition } from 'react'
 import { Text, View, FlatList, Pressable } from 'react-native'
 import QuoteRibbon from '@/components/ribbons/QuoteRibbon'
@@ -137,7 +135,7 @@ function NotificationItem_({
   if (hiddenUserIds.includes(user.id)) {
     return (
       <View
-        className="mb-4 bg-blue-950 overflow-hidden relative"
+        className="mb-4 mx-1.5 rounded-lg bg-indigo-950 overflow-hidden relative"
         style={{ maxHeight: 300, maxWidth: width }}
       >
         <Text className="text-gray-300 text-center text-sm p-4">
@@ -149,13 +147,13 @@ function NotificationItem_({
 
   let ribbon = null
   if (notification.notificationType === 'REWOOT') {
-    ribbon = <RewootRibbon user={user} emojis={userEmojis} />
+    ribbon = <RewootRibbon size="regular" user={user} emojis={userEmojis} />
   }
   if (notification.notificationType === 'QUOTE') {
-    ribbon = <QuoteRibbon user={user} emojis={userEmojis} />
+    ribbon = <QuoteRibbon size="regular" user={user} emojis={userEmojis} />
   }
   if (notification.notificationType === 'LIKE') {
-    ribbon = <LikeRibbon user={user} emojis={userEmojis} />
+    ribbon = <LikeRibbon size="regular" user={user} emojis={userEmojis} />
   }
   if (notification.notificationType === 'EMOJIREACT') {
     const id =
@@ -163,6 +161,7 @@ function NotificationItem_({
     const emoji = id ? context.emojis[id]! : notification.emoji!.content
     ribbon = (
       <EmojiReactRibbon
+        size="regular"
         user={user}
         userEmojis={userEmojis}
         reactionEmoji={emoji}
@@ -170,17 +169,22 @@ function NotificationItem_({
     )
   }
   if (notification.notificationType === 'POSTBITE') {
-    ribbon = <BiteRibbon user={user} emojis={userEmojis} type="post" />
+    ribbon = (
+      <BiteRibbon size="regular" user={user} emojis={userEmojis} type="post" />
+    )
   }
   if (notification.notificationType === 'USERBITE') {
-    ribbon = <BiteRibbon user={user} emojis={userEmojis} type="user" />
+    ribbon = (
+      <BiteRibbon size="regular" user={user} emojis={userEmojis} type="user" />
+    )
   }
   if (notification.notificationType === 'FOLLOW') {
-    ribbon = <FollowRibbon user={user} emojis={userEmojis} />
+    ribbon = <FollowRibbon size="regular" user={user} emojis={userEmojis} />
   }
   if (notification.notificationType === 'MENTION') {
     ribbon = (
       <ReplyRibbon
+        size="regular"
         user={user}
         emojis={userEmojis}
         postId={notification.post!.id}
@@ -189,59 +193,42 @@ function NotificationItem_({
     )
   }
 
-  let content = null
-  if (
-    notification.notificationType === 'FOLLOW' ||
-    notification.notificationType === 'USERBITE'
-  ) {
-    content = (
-      <Link href={`/user/${notification.user.url}`} className="mx-3">
-        <UserCard user={user} emojis={userEmojis} />
-      </Link>
-    )
-  } else {
-    const post = notification.post
-    if (post) {
-      content = (
-        <PostFragment post={post} hasCornerMenu={false} collapsible={false} />
-      )
-    }
-  }
-
-  const verbs = {
-    REWOOT: 'rewooted',
-    MENTION: 'mentioned',
-    QUOTE: 'quoted',
-    LIKE: 'liked',
-    EMOJIREACT: 'reacted',
-    FOLLOW: 'followed',
-    USERBITE: 'bit',
-    POSTBITE: 'bit',
-  }
-
   return (
     <View
-      className="mb-4 bg-blue-950 overflow-hidden relative"
+      className="mb-4 mx-1.5 rounded-lg overflow-hidden relative"
       style={{ maxHeight: 300, maxWidth: width }}
     >
-      <View className="border-b border-slate-600">{ribbon}</View>
-      {notification.notificationType !== 'MENTION' && (
-        <View className="px-1.5 py-0.5 absolute bg-blue-950 top-2 right-2 rounded-md border border-slate-600">
-          <Text numberOfLines={1} className="text-gray-300 text-xs">
-            {verbs[notification.notificationType]}{' '}
-            {formatTimeAgo(notification.createdAt)}
-          </Text>
-        </View>
-      )}
-      {content}
-      {notification.notificationType !== 'FOLLOW' && (
-        <View
-          className={clsx(
-            'flex-row justify-center absolute pt-4 pb-2 px-2 bottom-0 -left-3 -right-3',
-            'bg-linear-to-t from-indigo-900 to-transparent',
-          )}
-        ></View>
-      )}
+      <View
+        className={notification.post ? '' : 'border border-gray-600 rounded-lg'}
+      >
+        {ribbon}
+      </View>
+      <View
+        className={clsx(
+          'px-2.5 py-1 absolute bg-indigo-950 rounded-md',
+          notification.post ? 'right-0 top-2' : 'right-2 top-2',
+        )}
+      >
+        <Text numberOfLines={1} className="text-gray-300 text-xs">
+          {formatTimeAgo(notification.createdAt)}
+        </Text>
+      </View>
+      {notification.post ? (
+        <>
+          <PostFragment
+            post={notification.post}
+            hasCornerMenu={false}
+            collapsible={false}
+            position="alone"
+          />
+          <View
+            className={clsx(
+              'flex-row justify-center absolute pt-4 pb-2 px-2 bottom-0 left-0 right-0',
+              'bg-linear-to-t from-indigo-900 to-transparent',
+            )}
+          ></View>
+        </>
+      ) : null}
     </View>
   )
 }
