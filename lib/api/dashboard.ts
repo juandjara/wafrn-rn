@@ -96,12 +96,14 @@ export function useDashboard(mode: DashboardMode) {
           PrivateOptionNames.DedupePostsInFeed,
         )
       const seenPostIds = dedupe ? new Set(pageParam.seenPostIds) : undefined
-      const feed = await getFeedData(context, list.posts, settings, seenPostIds)
+      // ancestors trimmed from this page's threads must count as seen before
+      // filtering, or a long thread resurfaces its trimmed posts later in the same page
       if (seenPostIds) {
         for (const id of list.omittedIds ?? []) {
           seenPostIds.add(id)
         }
       }
+      const feed = await getFeedData(context, list.posts, settings, seenPostIds)
 
       const lastDate =
         list.scannedUntil === undefined
