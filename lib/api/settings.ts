@@ -223,7 +223,7 @@ export const DEFAULT_PRIVATE_OPTIONS = {
   [PrivateOptionNames.DisableReactCounts]: false,
   [PrivateOptionNames.DisablePostCounts]: false,
   [PrivateOptionNames.DisplayMentionsOfBlockedUsers]: false,
-  [PrivateOptionNames.DedupePostsInFeed]: false,
+  [PrivateOptionNames.DedupePostsInFeed]: true,
   [PrivateOptionNames.DefaultExclusivity]: Exclusivity.None,
   [PrivateOptionNames.EnablePluraldawn]: true,
   [PrivateOptionNames.PluraldawnRemoveIndicators]: true,
