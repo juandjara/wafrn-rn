@@ -44,6 +44,7 @@ export default function ImageList({
   const uploadingMedias = useMutationState({
     filters: {
       mutationKey: ['mediaUpload'],
+      status: 'pending',
     },
     select: (m) =>
       (m.state.variables as MediaUploadVariables | undefined)?.medias,
