@@ -72,7 +72,7 @@
     "expo-splash-screen": "~55.0.16",
     "expo-status-bar": "~55.0.5",
     "expo-system-ui": "~55.0.14",
-    "expo-unified-push": "0.5.0",
+    "expo-unified-push": "0.7.0",
     "expo-video": "^55.0.14",
     "expo-web-browser": "~55.0.20",
     "houseform": "^1.13.0",
