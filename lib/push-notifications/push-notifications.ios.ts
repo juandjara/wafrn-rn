@@ -12,6 +12,7 @@ import {
 import { router } from 'expo-router'
 import { useToasts } from '../toasts'
 import { setItemAsync } from '@/lib/storage'
+import { handleIncomingLink } from '../accounts'
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -65,6 +66,31 @@ type PushNotificationPayload = {
     userUrl?: string
     emoji?: string
   }
+  // missing on servers that do not build the link themselves
+  url?: string
+}
+
+function getNotificationLink({
+  url,
+  notification,
+  context,
+}: PushNotificationPayload) {
+  if (url) {
+    return url
+  }
+  const path =
+    notification.notificationType === 'FOLLOW' ||
+    notification.notificationType === 'USERBITE'
+      ? `user/${context?.userUrl}`
+      : `post/${notification.postId}`
+  return `wafrn://${path}?account=${notification.notifiedUserId}`
+}
+
+async function openNotification(payload: PushNotificationPayload) {
+  const route = await handleIncomingLink(getNotificationLink(payload))
+  if (route) {
+    router.navigate(route)
+  }
 }
 
 export function usePushNotifications() {
@@ -105,19 +131,11 @@ export function usePushNotifications() {
       const data = lastNotification.notification.request.content
         .data as PushNotificationPayload
 
+      // the last response outlives this component, so a remount would switch accounts again
+      Notifications.clearLastNotificationResponse()
+
       if (data.notification) {
-        // parse app link from notification
-        if (
-          data.notification.notificationType === 'FOLLOW' ||
-          data.notification.notificationType === 'USERBITE'
-        ) {
-          const url = `/user/${data.context?.userUrl}`
-          router.navigate(url)
-        } else {
-          const postId = data.notification.postId
-          const url = `/post/${postId}`
-          router.navigate(url)
-        }
+        openNotification(data)
       }
     }
   }, [lastNotification])

@@ -1,12 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getJSON, statusError, StatusError } from '../http'
-import {
-  envAtom,
-  getEnvironmentStatic,
-  getInstanceEnvironment,
-  instanceAtom,
-  parseToken,
-} from './auth'
+import { getEnvironmentStatic, instanceAtom, parseToken } from './auth'
 import { EmojiBase, UserEmojiRelation } from './emojis'
 import { Timestamps } from './types'
 import { useAuth, useParsedToken } from '../contexts/AuthContext'
@@ -17,6 +11,11 @@ import { toggleFollowUser } from '../interaction'
 import type { MediaUploadPayload } from './media'
 import { formatAvatarUrl, formatFaviconUrl, formatUserUrl } from '../formatters'
 import useAsyncStorage from '../useLocalStorage'
+import {
+  ACCOUNT_SWITCHER_KEY,
+  type SavedAccount,
+  switchAccount,
+} from '../accounts'
 import { useToasts } from '../toasts'
 import { getUploadableFile } from '@/lib/files'
 import { router } from 'expo-router'
@@ -159,23 +158,13 @@ export function useRefetchUserDataMutation(user: User) {
   })
 }
 
-const ACCOUNT_SWITCHER_KEY = 'wafrn_account_switcher_data'
-
-type SavedAccount = {
-  token: string
-  instance: string
-  cacheHost?: string
-}
-
 export function useAccounts() {
-  const qc = useQueryClient()
-  const { env, token, setToken, instance, setInstance } = useAuth()
+  const { env, token, instance } = useAuth()
   const {
     loading: _loading,
     value: _accountsData,
     setValue: setAccountsData,
   } = useAsyncStorage<SavedAccount[]>(ACCOUNT_SWITCHER_KEY, [])
-  const { showToastSuccess } = useToasts()
   const [loadingTransition, startTransition] = useTransition()
   const loading = _loading || loadingTransition
 
@@ -241,42 +230,9 @@ export function useAccounts() {
     }
     return data
   }
-  function updateCacheHost(token: string, cacheHost: string) {
-    setAccountsData(
-      accountsData.map((a) => {
-        if (a.token === token) {
-          return { ...a, cacheHost }
-        }
-        return a
-      }),
-    )
-  }
-
-  function nextTick() {
-    return new Promise<void>((resolve) => {
-      setTimeout(resolve)
-    })
-  }
-
-  async function selectAccount(userId: string) {
-    const account = accounts.find((a) => a.id === userId)
-    if (!account) {
-      return
-    }
-
-    const { token, instance } = account
+  function selectAccount(userId: string) {
     startTransition(async () => {
-      setInstance(instance)
-      setToken(token)
-      const env = await getInstanceEnvironment(instance)
-      envAtom.set(env)
-      updateCacheHost(token, env.CACHE_HOST)
-      const url = parseToken(token)?.url ?? ''
-      showToastSuccess(`You are now waffing as ${url}`)
-      await nextTick()
-      await qc.invalidateQueries({
-        predicate: ({ queryKey }) => queryKey[0] !== 'environment',
-      })
+      await switchAccount(userId)
     })
   }
 

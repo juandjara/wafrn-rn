@@ -1,5 +1,5 @@
 import { OIDC_REDIRECT_URL } from '@/lib/api/auth'
-import parseIncomingPath from '@/lib/parseIncomingPath'
+import { handleIncomingLink } from '@/lib/accounts'
 import { NativeIntent } from 'expo-router'
 
 type RedirectFn = NativeIntent['redirectSystemPath']
@@ -13,6 +13,5 @@ export function redirectSystemPath({
   if (path.startsWith(OIDC_REDIRECT_URL)) {
     return null
   }
-  const pathRewrite = parseIncomingPath(path)
-  return pathRewrite ?? path
+  return handleIncomingLink(path)
 }
