@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { getJSON } from '../http'
 import { createAtom } from '@xstate/store'
 import { getItem } from '@/lib/storage'
+import { setStorageItemAsync } from '../useLocalStorage'
 import * as WebBrowser from 'expo-web-browser'
 
 export const AUTH_TOKEN_KEY = 'wafrn_token'
@@ -31,6 +32,15 @@ export const tokenAtom = createAtom<string | null>(token)
 export const instanceAtom = createAtom<string>(instance ?? DEFAULT_INSTANCE)
 export const envAtom = createAtom<Environment | undefined>(undefined)
 export const statusAtom = createAtom<EnvStatus>('pending')
+
+// sync token and instance writes with storage
+// subscribed here because a notification link can switch accounts before any component mounts
+tokenAtom.subscribe((value) => {
+  setStorageItemAsync(AUTH_TOKEN_KEY, value ? JSON.stringify(value) : null)
+})
+instanceAtom.subscribe((value) => {
+  setStorageItemAsync(SAVED_INSTANCE_KEY, value ? JSON.stringify(value) : null)
+})
 
 export type ParsedToken = {
   birthDate: string // ISO date

@@ -3,15 +3,12 @@ import {
   parseToken,
   tokenAtom,
   instanceAtom,
-  AUTH_TOKEN_KEY,
-  SAVED_INSTANCE_KEY,
   envAtom,
   EnvStatus,
   statusAtom,
   useEnvironment,
 } from '../api/auth'
 import { useAtom } from '@xstate/store/react'
-import { setStorageItemAsync } from '../useLocalStorage'
 import SplashScreen from '@/components/SplashScreen'
 
 export function AuthProvider({ children }: PropsWithChildren) {
@@ -37,23 +34,6 @@ function useAuthRestore() {
   useEffect(() => {
     envAtom.set(data)
   }, [data])
-
-  // sync writes to token and instance atoms with storage
-  useEffect(() => {
-    const tokenSubscription = tokenAtom.subscribe((value) => {
-      setStorageItemAsync(AUTH_TOKEN_KEY, value ? JSON.stringify(value) : null)
-    })
-    const instanceSubscription = instanceAtom.subscribe((value) => {
-      setStorageItemAsync(
-        SAVED_INSTANCE_KEY,
-        value ? JSON.stringify(value) : null,
-      )
-    })
-    return () => {
-      tokenSubscription.unsubscribe()
-      instanceSubscription.unsubscribe()
-    }
-  }, [])
 
   return envStatus === 'pending'
 }
