@@ -4,7 +4,7 @@ import { useAuth } from './contexts/AuthContext'
 import { getJSON } from './http'
 import { getEnvironmentStatic } from './api/auth'
 import { normalizeTagName } from './api/html'
-import { useToasts } from './toasts'
+import { showToastError, showToastSuccess } from './toasts'
 
 export async function toggleLikePost({
   token,
@@ -28,7 +28,6 @@ export async function toggleLikePost({
 
 export function useLikeMutation({ id }: { id: string }) {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, boolean>({
     mutationKey: ['like', id],
@@ -74,7 +73,6 @@ export function useFollowMutation(user: {
 }) {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, boolean>({
     mutationKey: ['follow', user.id],
@@ -124,7 +122,6 @@ export async function toggleBookmarkPost({
 
 export function useBookmarkMutation({ id }: { id: string }) {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, boolean>({
     mutationKey: ['bookmark', id],
@@ -167,7 +164,6 @@ export async function togglePinPost({
 export function usePinMutation({ id }: { id: string }) {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   // the `isPinned` variable is not being used in the mutation fn, but it is used on the callback notifications
   return useMutation<void, Error, boolean>({
@@ -213,7 +209,6 @@ export async function toggleFollowTag({
 export function useFollowTagMutation() {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, { tag: string; isFollowing: boolean }>({
     mutationKey: ['followTag'],
@@ -252,7 +247,6 @@ async function bitePost(token: string, postId: string) {
 
 export function useBitePostMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, string>({
     mutationKey: ['bitePost'],
@@ -281,7 +275,6 @@ async function biteUser(token: string, userId: string) {
 
 export function useBiteUserMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, string>({
     mutationKey: ['biteUser'],

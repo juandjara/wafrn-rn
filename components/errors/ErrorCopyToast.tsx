@@ -1,7 +1,8 @@
-import { toast, Toast } from '@backpackapp-io/react-native-toast'
+import { Toast } from '@backpackapp-io/react-native-toast'
 import { Pressable, Text, View } from 'react-native'
 import * as Clipboard from 'expo-clipboard'
 import { useCSSString } from '@/lib/cssVariables'
+import { showToastSuccess } from '@/lib/toasts'
 
 export default function ErrorCopyToast({
   toast: _toast,
@@ -12,8 +13,6 @@ export default function ErrorCopyToast({
 }) {
   const { id, width } = _toast
   const red800 = useCSSString('--color-red-800')
-  const green900 = useCSSString('--color-green-900')
-  const green100 = useCSSString('--color-green-100')
   return (
     <View
       key={id}
@@ -26,17 +25,7 @@ export default function ErrorCopyToast({
         onPress={async () => {
           if (error.stack) {
             await Clipboard.setStringAsync(error.stack)
-            toast.success('Error details copied!', {
-              styles: {
-                text: {
-                  color: green900,
-                },
-                view: {
-                  backgroundColor: green100,
-                  borderRadius: 8,
-                },
-              },
-            })
+            showToastSuccess('Error details copied!')
           }
         }}
       >

@@ -22,7 +22,7 @@ import {
   useAuth,
   useParsedToken,
 } from '@/lib/contexts/AuthContext'
-import { useToasts } from '@/lib/toasts'
+import { showToastError, showToastSuccess } from '@/lib/toasts'
 import * as Clipboard from 'expo-clipboard'
 import { DomUtils, parseDocument } from 'htmlparser2'
 import { PrivateOptionNames, usePrivateOptionValue } from '@/lib/api/settings'
@@ -69,8 +69,6 @@ export default function InteractionMenu({ post }: { post: Post }) {
       return null
     }
   }
-
-  const { showToastSuccess, showToastError } = useToasts()
 
   async function copyPostText() {
     try {

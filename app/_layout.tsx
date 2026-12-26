@@ -23,7 +23,7 @@ import { Toasts } from '@backpackapp-io/react-native-toast'
 import { Colors } from '@/constants/Colors'
 import { queryClient } from '@/lib/queryClient'
 import HtmlEngineProvider from '@/components/posts/HtmlEngineProvider'
-import { useToasts } from '@/lib/toasts'
+import { showToastSuccess } from '@/lib/toasts'
 import { DarkTheme, ThemeProvider } from '@react-navigation/native'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { ShareIntentProvider } from 'expo-share-intent'
@@ -113,7 +113,6 @@ export default function RootLayout() {
 
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const sx = useSafeAreaPadding()
-  const { showToastSuccess } = useToasts()
 
   return (
     <SafeAreaProvider>

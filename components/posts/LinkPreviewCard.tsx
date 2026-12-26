@@ -6,7 +6,7 @@ import { Image } from 'expo-image'
 import { Link } from 'expo-router'
 import * as Clipboard from 'expo-clipboard'
 import { clsx } from 'clsx'
-import { useToasts } from '@/lib/toasts'
+import { showToastError, showToastSuccess } from '@/lib/toasts'
 
 export default function LinkPreviewCard({
   url,
@@ -22,7 +22,6 @@ export default function LinkPreviewCard({
   const isYTLink = isValidYTLink(url)
   const isGiphy = isGiphyLink(url)
   const { data } = useLinkPreview(isYTLink ? null : url)
-  const { showToastError, showToastSuccess } = useToasts()
 
   if (isYTLink) {
     return (

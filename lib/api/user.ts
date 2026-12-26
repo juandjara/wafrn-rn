@@ -16,7 +16,7 @@ import {
   type SavedAccount,
   switchAccount,
 } from '../accounts'
-import { useToasts } from '../toasts'
+import { showToastError, showToastInfo, showToastSuccess } from '../toasts'
 import { getUploadableFile } from '@/lib/files'
 import { router } from 'expo-router'
 import { useTransition } from 'react'
@@ -139,7 +139,6 @@ async function refetchUserData(token: string, handle: string) {
 export function useRefetchUserDataMutation(user: User) {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess, showToastInfo } = useToasts()
 
   return useMutation({
     mutationKey: ['refetchUserData', user.url],
@@ -387,7 +386,6 @@ async function updateProfile(token: string, payload: EditProfilePayload) {
 export function useEditProfileMutation() {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
   const { data: me } = useCurrentUser()
   const handle = me?.url
 
@@ -439,7 +437,6 @@ export function useApproveFollowMutation() {
   const qc = useQueryClient()
   const me = useParsedToken()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['approveFollow'],
@@ -478,7 +475,6 @@ export function useDeleteFollowMutation() {
   const qc = useQueryClient()
   const me = useParsedToken()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['deleteFollow'],
@@ -543,7 +539,6 @@ async function loadMastodonFollowersCSV(token: string, localFileUri: string) {
 export function useFollowsParserMutation() {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['importFollows'],
@@ -573,7 +568,6 @@ export function useFollowsParserMutation() {
 export function useFollowAllMutation() {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['followAll'],
@@ -660,7 +654,6 @@ export async function register(token: string, payload: RegisterPayload) {
 
 export function useRegisterMutation() {
   const { token } = useAuth()
-  const { showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['register'],
@@ -693,7 +686,6 @@ export async function requestPasswordChange(token: string, email: string) {
 
 export function usePasswordChangeRequestMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['password-change-request'],
@@ -738,7 +730,6 @@ async function completePasswordChange(
 
 export function usePasswordChangeCompleteMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['password-change-complete'],
@@ -756,7 +747,6 @@ export function usePasswordChangeCompleteMutation() {
 
 export function useAccountActivateMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['account-activation'],
@@ -809,7 +799,6 @@ export function useEnableBlueskyMutation() {
   const qc = useQueryClient()
   const me = useParsedToken()
   const handle = me?.url
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['enableBluesky'],
@@ -871,7 +860,6 @@ export async function deleteAccount(token: string, password: string) {
 
 export function useDeleteAccountMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
   const { removeAccount } = useAccounts()
 
   return useMutation({

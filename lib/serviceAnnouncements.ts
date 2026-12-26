@@ -1,12 +1,11 @@
 import { useEffect } from 'react'
 import { useSettings } from './api/settings'
-import { useToasts } from './toasts'
+import { showToastError, showToastInfo } from './toasts'
 import { useVersionCheck } from './api/versionCheck'
 
 export function useServiceAnnouncements() {
   const { data: settings } = useSettings()
   const { data: versionCheck } = useVersionCheck()
-  const { showToastError, showToastInfo } = useToasts()
 
   useEffect(() => {
     const announcements = settings?.serviceAnnouncements ?? []
@@ -36,10 +35,5 @@ export function useServiceAnnouncements() {
         showToastInfo(msg, { id: announcement.code, duration })
       }
     }
-  }, [
-    versionCheck,
-    settings?.serviceAnnouncements,
-    showToastError,
-    showToastInfo,
-  ])
+  }, [versionCheck, settings?.serviceAnnouncements])
 }

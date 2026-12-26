@@ -1,4 +1,4 @@
-import { useCSSVariable } from 'uniwind'
+import { Uniwind, useCSSVariable } from 'uniwind'
 
 type Hue =
   | 'red'
@@ -59,13 +59,20 @@ export function useCSSString(name: StringVariable): string {
   return value as string
 }
 
+/** Read the current value outside of render, like in event handlers. Use `useCSSString` for values used while rendering */
+export function getCSSString(name: StringVariable): string {
+  const value = Uniwind.getCSSVariable(name)
+  if (value === undefined) {
+    warnMissing(name)
+  }
+  return value as string
+}
+
 export function useCSSNumber(name: NumberVariable): number
 export function useCSSNumber<T extends readonly NumberVariable[]>(
   names: T,
 ): { [K in keyof T]: number }
-export function useCSSNumber(
-  name: NumberVariable | readonly NumberVariable[],
-) {
+export function useCSSNumber(name: NumberVariable | readonly NumberVariable[]) {
   const value = useCSSVariable(name as never)
   const names = Array.isArray(name) ? name : [name]
   const values = Array.isArray(value) ? value : [value]

@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { TextInput, View, Text } from 'react-native'
 import { Colors } from '@/constants/Colors'
 import InstanceProvider from '@/components/InstanceProvider'
-import { useToasts } from '@/lib/toasts'
+import { showToastError } from '@/lib/toasts'
 import Button from './Button'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { useAuth } from '@/lib/contexts/AuthContext'
@@ -31,8 +31,6 @@ export default function ModalSignIn({
 
   const { data: env, status, isLoading } = useEnvironment(instance)
   const envStatus = isLoading ? 'pending' : status
-
-  const { showToastError } = useToasts()
 
   const textInputColor = Colors.dark.text
   const placeholderColor = useCSSString('--color-gray-400')

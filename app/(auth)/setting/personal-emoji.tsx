@@ -16,7 +16,7 @@ import { useParsedToken } from '@/lib/contexts/AuthContext'
 import { useCSSString } from '@/lib/cssVariables'
 import { extensionFromMimeType } from '@/lib/api/media'
 import { formatEmojiUrl } from '@/lib/formatters'
-import { useToasts } from '@/lib/toasts'
+import { showToastError, showToastSuccess } from '@/lib/toasts'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { clsx } from 'clsx'
@@ -114,7 +114,6 @@ export default function PersonalEmoji() {
 function CollectionCard({ collection }: { collection: EmojiGroupConfig }) {
   const me = useParsedToken()
   const gray400 = useCSSString('--color-gray-400')
-  const { showToastSuccess, showToastError } = useToasts()
   const renameMutation = useRenameEmojiCollectionMutation()
   const deleteMutation = useDeleteEmojiCollectionMutation()
   const renameEmojiMutation = useRenamePersonalEmojiMutation()

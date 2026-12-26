@@ -1,5 +1,5 @@
 import { getJSON } from './http'
-import { useToasts } from './toasts'
+import { showToastError } from './toasts'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
 const SLINGSHOT_URL = 'https://slingshot.microcosm.blue'
@@ -169,7 +169,6 @@ export function useRPGItems(did: string) {
 }
 
 export function useRPGDataMutation() {
-  const { showToastError } = useToasts()
   return useMutation({
     mutationKey: ['rpg-actor-check'],
     mutationFn: (did: string) => getSpritesheetRecord(did),

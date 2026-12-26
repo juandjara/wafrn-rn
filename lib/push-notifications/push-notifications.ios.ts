@@ -10,7 +10,7 @@ import {
   useNotificationBadges,
 } from '../notifications'
 import { router } from 'expo-router'
-import { useToasts } from '../toasts'
+import { showToastError } from '../toasts'
 import { setItemAsync } from '@/lib/storage'
 import { handleIncomingLink } from '../accounts'
 
@@ -97,7 +97,6 @@ export function usePushNotifications() {
   const { token } = useAuth()
   const { refetch: refetchBadges } = useNotificationBadges()
   const lastNotification = Notifications.useLastNotificationResponse()
-  const { showToastError } = useToasts()
 
   useEffect(() => {
     if (!!token) {

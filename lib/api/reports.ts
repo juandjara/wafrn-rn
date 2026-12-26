@@ -4,7 +4,7 @@ import { Post, PostUser } from './posts.types'
 import { Timestamps } from './types'
 import { useAuth } from '../contexts/AuthContext'
 import { getEnvironmentStatic } from './auth'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 
 export enum ReportSeverity {
   SPAM = 1,
@@ -73,7 +73,6 @@ async function sendReport(token: string, payload: ReportPayload) {
 export function useReportMutation() {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastSuccess, showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['report'],

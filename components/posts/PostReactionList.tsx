@@ -13,7 +13,7 @@ import { useLikeMutation } from '@/lib/interaction'
 import { useDashboardContext } from '@/lib/contexts/DashboardContext'
 import { PrivateOptionNames, usePrivateOptionValue } from '@/lib/api/settings'
 import { isUnicodeHeart } from '@/lib/api/content'
-import { useToasts } from '@/lib/toasts'
+import { showToastError } from '@/lib/toasts'
 
 export default function PostReactionList({ post }: { post: Post }) {
   const me = useParsedToken()
@@ -22,7 +22,6 @@ export default function PostReactionList({ post }: { post: Post }) {
   const { data: emojis } = useInstanceEmojis()
   const emojiReactMutation = useEmojiReactMutation(post)
   const likeMutation = useLikeMutation(post)
-  const { showToastError } = useToasts()
   const extendedReactions = useExtendedReactions(post)
   const disableReactCounts = usePrivateOptionValue(
     PrivateOptionNames.DisableReactCounts,

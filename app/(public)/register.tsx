@@ -25,7 +25,7 @@ import { MediaUploadPayload, pickEditableImage } from '@/lib/api/media'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useRegisterMutation } from '@/lib/api/user'
 import { useCSSString } from '@/lib/cssVariables'
-import { useToasts } from '@/lib/toasts'
+import { showToastSuccess } from '@/lib/toasts'
 import { useAuth } from '@/lib/contexts/AuthContext'
 import Button from '@/components/Button'
 
@@ -60,7 +60,6 @@ export default function Register() {
   const inputTextColor = Colors.dark.text
   const placeholderColor = useCSSString('--color-gray-400')
   const mutation = useRegisterMutation()
-  const { showToastSuccess } = useToasts()
   const gray500 = useCSSString('--color-gray-500')
   const { env } = useAuth()
   // prefilled when an OIDC login finds no account for the provider's email

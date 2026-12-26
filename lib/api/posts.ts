@@ -20,7 +20,7 @@ import { BSKY_HOST } from './html'
 import { EditorImage } from '../editor'
 import { useAccounts } from './user'
 import { router } from 'expo-router'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 import {
   PrivateOptionNames,
   usePrivateOptionValue,
@@ -367,7 +367,6 @@ export async function createPost(
 export function useCreatePostMutation() {
   const { env } = useAuth()
   const { getAccountData, requireAccountData } = useAccounts()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<string, Error, CreatePostPayload>({
     mutationKey: ['createPost'],
@@ -431,7 +430,6 @@ export async function deleteRewoot(token: string, postId: string) {
 
 export function useRewootMutation(post: Post) {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   // the backend will limit the privacy level to the rewooted post's privacy
   // when that one is more private than this
@@ -471,7 +469,6 @@ export async function deletePost(token: string, postId: string) {
 export function useDeleteMutation(post: Post) {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['deletePost', post.id],
@@ -516,7 +513,6 @@ export async function voteOnPoll(
 
 export function useVoteMutation(pollId: number | null) {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['votePoll', pollId],
@@ -565,7 +561,6 @@ async function refederatePost(token: string, postId: string) {
 
 export function useRefederatePostMutation() {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['refederate-post'],

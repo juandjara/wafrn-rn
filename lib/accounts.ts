@@ -1,4 +1,3 @@
-import { toast } from '@backpackapp-io/react-native-toast'
 import {
   envAtom,
   getInstanceEnvironment,
@@ -8,6 +7,7 @@ import {
 } from './api/auth'
 import parseIncomingPath from './parseIncomingPath'
 import { queryClient } from './queryClient'
+import { showToastError, showToastSuccess } from './toasts'
 import { getStorageItemAsync, setStorageItemAsync } from './useLocalStorage'
 
 export const ACCOUNT_SWITCHER_KEY = 'wafrn_account_switcher_data'
@@ -70,23 +70,13 @@ export async function switchAccount(userId: string) {
   try {
     const user = await activateAccount(userId)
     if (user) {
-      toast.success(`You are now waffing as ${user.url}`, {
-        styles: {
-          text: { color: '#0d542b' }, // green-900
-          view: { backgroundColor: '#dcfce7', borderRadius: 8 }, // green-100
-        },
-      })
+      showToastSuccess(`You are now waffing as ${user.url}`)
     }
     return true
   } catch (error) {
     console.error('[switchAccount]: error switching account', error)
     const reason = error instanceof Error ? error.message : 'unknown error'
-    toast.error(`Could not switch account: ${reason}`, {
-      styles: {
-        text: { color: '#82181a' }, // red-900
-        view: { backgroundColor: '#ffe2e2', borderRadius: 8 }, // red-100
-      },
-    })
+    showToastError(`Could not switch account: ${reason}`)
     return false
   }
 }

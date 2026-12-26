@@ -10,7 +10,7 @@ import { getJSON } from '../http'
 import { getNamedUploadableFile, NamedUploadableFile } from '../files'
 import { Post, PostUser } from './posts.types'
 import { getEnvironmentStatic } from './auth'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 import { useDashboardContext } from '../contexts/DashboardContext'
 import { useMemo } from 'react'
 import { useDerivedPostState } from '../postStore'
@@ -77,7 +77,6 @@ export async function emojiReact(
 
 export function useEmojiReactMutation({ id }: { id: string }) {
   const { token } = useAuth()
-  const { showToastError, showToastSuccess } = useToasts()
 
   return useMutation<void, Error, EmojiReactPayload>({
     mutationKey: ['emojiReact', id],
@@ -297,7 +296,6 @@ function usePersonalEmojiMutation<T, R>(
 ) {
   const { token } = useAuth()
   const queryClient = useQueryClient()
-  const { showToastError, showToastSuccess } = useToasts()
   return useMutation<R, Error, T>({
     mutationFn: (variables) => request(token!, variables),
     onSuccess: (result, variables) =>

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PostAsk, PostUser } from './api/posts.types'
 import { getJSON } from './http'
 import { useAuth } from './contexts/AuthContext'
-import { useToasts } from './toasts'
+import { showToastError, showToastSuccess } from './toasts'
 import { getEnvironmentStatic } from './api/auth'
 import { EmojiBase } from './api/emojis'
 
@@ -75,7 +75,6 @@ async function deleteAsk(token: string, askId: number) {
 export function useDeleteAskMutation() {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastSuccess, showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['deleteAsk'],
@@ -119,7 +118,6 @@ async function ask(token: string, payload: Omit<AskPayload, 'anonymous'>) {
 export function useAskMutation() {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastSuccess, showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['ask'],

@@ -5,7 +5,7 @@ import { type PropsWithChildren, useState } from 'react'
 import { Image } from 'expo-image'
 import { useCSSString } from '@/lib/cssVariables'
 import { isValidURL } from '@/lib/api/content'
-import { useToasts } from '@/lib/toasts'
+import { showToastError } from '@/lib/toasts'
 
 export default function InstanceProvider({
   children,
@@ -20,7 +20,6 @@ export default function InstanceProvider({
   const gray600 = useCSSString('--color-gray-600')
   const red700 = useCSSString('--color-red-700')
   const [modalOpen, setModalOpen] = useState(false)
-  const { showToastError } = useToasts()
   const isFetching = envStatus === 'pending'
   const isError = envStatus === 'error'
   const isSuccess = envStatus === 'success'

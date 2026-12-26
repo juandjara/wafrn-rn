@@ -1,4 +1,4 @@
-import { useToasts } from './toasts'
+import { showToastError, showToastSuccess } from './toasts'
 import { useMutation } from '@tanstack/react-query'
 import { downloadToDevice } from './files'
 
@@ -8,7 +8,6 @@ export type DownloadToGalleryPayload = {
 }
 
 export function useDownloadToGalleryMutation() {
-  const { showToastSuccess, showToastError } = useToasts()
   return useMutation<void, Error, DownloadToGalleryPayload>({
     mutationKey: ['download-to-gallery'],
     mutationFn: ({ url, mime }) => downloadToDevice(url, mime),

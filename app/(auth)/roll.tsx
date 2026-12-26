@@ -9,7 +9,11 @@ import {
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import Header, { useHeaderInset } from '@/components/Header'
 import { useRef, useState } from 'react'
-import { useToasts } from '@/lib/toasts'
+import {
+  showToastDarkSouls,
+  showToastInfo,
+  showToastSuccess,
+} from '@/lib/toasts'
 
 const FAIL_MESSAGES = [
   'You die! No more wafrn for you',
@@ -40,7 +44,6 @@ export default function RollScreen() {
     inputRange: [0, 1],
     outputRange: ['0deg', '360deg'],
   })
-  const { showToastDarkSouls, showToastInfo, showToastSuccess } = useToasts()
 
   const animation = useRef(
     Animated.loop(

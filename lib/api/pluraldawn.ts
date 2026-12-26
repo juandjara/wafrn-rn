@@ -9,7 +9,7 @@ import { getJSON, StatusError } from '../http'
 import { formatAvatarUrl, formatEmojiUrl, formatUserUrl } from '../formatters'
 import { getEnvironmentStatic } from './auth'
 import { useAuth, useParsedToken } from '../contexts/AuthContext'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 import {
   createEmojiCollection,
   EmojiBase,
@@ -182,7 +182,6 @@ export function useSaveSystemMutation() {
   const { token } = useAuth()
   const me = useParsedToken()
   const qc = useQueryClient()
-  const { showToastError, showToastSuccess } = useToasts()
   return useMutation({
     mutationFn: (members: StoredMember[]) => saveSystem(token!, members),
     onSuccess: () => showToastSuccess('Profiles saved'),
@@ -212,7 +211,6 @@ function memberAvatarShortcode(memberName: string) {
 export function useUploadMemberAvatarMutation() {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastError } = useToasts()
   return useMutation<
     EmojiBase,
     Error,

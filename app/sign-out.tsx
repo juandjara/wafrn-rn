@@ -6,14 +6,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { useAuth } from '@/lib/contexts/AuthContext'
 import { router } from 'expo-router'
-import { useToasts } from '@/lib/toasts'
+import { showToastError } from '@/lib/toasts'
 
 export default function SignOut() {
   const sx = useSafeAreaPadding()
   const qc = useQueryClient()
   const notificationCleanup = useNotificationCleanupMutation()
   const { setToken } = useAuth()
-  const { showToastError } = useToasts()
 
   useEffect(() => {
     if (notificationCleanup.isIdle) {
@@ -31,7 +30,7 @@ export default function SignOut() {
         },
       )
     }
-  }, [qc, showToastError, notificationCleanup, setToken])
+  }, [qc, notificationCleanup, setToken])
 
   return (
     <View

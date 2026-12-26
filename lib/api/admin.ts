@@ -9,7 +9,7 @@ import { getJSON } from '../http'
 import type { Report } from './reports'
 import { getEnvironmentStatic } from './auth'
 import { Timestamps } from './types'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 import { PostUser } from './posts.types'
 import { getNamedUploadableFile, NamedUploadableFile } from '../files'
 
@@ -70,7 +70,6 @@ async function requireEmailConfirmation(token: string, userId: string) {
 export function useNewUserMutation() {
   const qc = useQueryClient()
   const { token } = useAuth()
-  const { showToastSuccess } = useToasts()
 
   return useMutation({
     mutationKey: ['new-user'],
@@ -547,7 +546,6 @@ async function deletePersonalEmoji(
 export function useAdminDeletePersonalEmojiMutation(postId: string) {
   const { token } = useAuth()
   const qc = useQueryClient()
-  const { showToastError, showToastSuccess } = useToasts()
   return useMutation<
     void,
     Error,

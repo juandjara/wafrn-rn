@@ -24,7 +24,7 @@ import { encodeQR } from 'qr'
 import { saveTextToDevice } from '@/lib/files'
 import { setStringAsync } from 'expo-clipboard'
 import { Image } from 'expo-image'
-import { useToasts } from '@/lib/toasts'
+import { showToastError, showToastSuccess } from '@/lib/toasts'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { useMutation } from '@tanstack/react-query'
 
@@ -38,7 +38,6 @@ export default function MfaSettings() {
   const createMutation = useCreateMfaMutation()
   const verifyMutation = useVerifyMfaMutation()
   const deleteMutation = useDeleteMfaMutation()
-  const { showToastSuccess, showToastError } = useToasts()
 
   const newMfa = createMutation.data
   const canCreate = createMutation.status === 'idle' && !!name

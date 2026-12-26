@@ -6,7 +6,7 @@ import { useAccounts } from './user'
 import { getJSON } from '../http'
 import { getEnvironmentStatic, getInstanceApiUrl } from './auth'
 import { launchImageLibraryAsync } from 'expo-image-picker'
-import { useToasts } from '../toasts'
+import { showToastError, showToastSuccess } from '../toasts'
 import { getUploadableFile } from '@/lib/files'
 
 const AUDIO_EXTENSIONS = [
@@ -129,7 +129,6 @@ export type MediaUploadVariables = {
 // so uploads must go out as the account that will publish the post
 export function useMediaUploadMutation() {
   const { requireAccountData } = useAccounts()
-  const { showToastSuccess, showToastError } = useToasts()
 
   return useMutation({
     mutationKey: ['mediaUpload'],

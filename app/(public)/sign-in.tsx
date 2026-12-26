@@ -21,7 +21,7 @@ import { Image } from 'expo-image'
 import { Colors } from '@/constants/Colors'
 import { ScrollView } from 'react-native-gesture-handler'
 import InstanceProvider from '@/components/InstanceProvider'
-import { useToasts } from '@/lib/toasts'
+import { showToastError } from '@/lib/toasts'
 import Button from '@/components/Button'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useAccounts } from '@/lib/api/user'
@@ -52,7 +52,6 @@ export default function SignIn() {
   const [firstPassToken, setFirstPassToken] = useState('')
   const { token, setToken, env, envStatus, instance, setInstance } = useAuth()
   const { next } = useLocalSearchParams<{ next?: string }>()
-  const { showToastError } = useToasts()
   const placeholderColor = useCSSString('--color-gray-400')
   const loginMfaMutation = useLoginMfaMutation(env!)
   const loginMutation = useLoginMutation(env!)
