@@ -21,7 +21,7 @@ import {
   View,
 } from 'react-native'
 import { encodeQR } from 'qr'
-import { saveTextToDevice } from '@/lib/files'
+import { saveBytesToDevice } from '@/lib/files'
 import { setStringAsync } from 'expo-clipboard'
 import { Image } from 'expo-image'
 import { showToastError, showToastSuccess } from '@/lib/toasts'
@@ -60,9 +60,11 @@ export default function MfaSettings() {
   const downloadMutation = useMutation({
     mutationKey: ['download-qr'],
     mutationFn: async () => {
-      if (qrCodeSvg && newMfa?.name) {
-        const filename = `qr-${newMfa.name}.svg`
-        await saveTextToDevice(filename, qrCodeSvg, 'image/svg+xml')
+      if (newMfa?.qrString) {
+        // Android can't infer the file type from names with characters like @ or +
+        const safeName = newMfa.name.replace(/[^\w-]+/g, '_')
+        const gif = encodeQR(newMfa.qrString, 'gif', { scale: 8 })
+        await saveBytesToDevice(`qr-${safeName}.gif`, gif, 'image/gif')
       }
     },
     onSuccess: () => showToastSuccess('QR code downloaded to your gallery'),

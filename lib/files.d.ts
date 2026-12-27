@@ -33,13 +33,14 @@ export declare function writeBase64ToCache(
 ): Promise<string>
 
 /**
- * User-initiated "save this text to my device" action. `text` is plain UTF-8 (e.g. an SVG QR code).
+ * User-initiated "save this file to my device" action, for media generated in the app (e.g. a QR code).
+ * The format must be one the device gallery accepts. SVG is not.
  * On native, persists to the cache then saves to the media library.
  * On web, triggers a browser download.
  */
-export declare function saveTextToDevice(
+export declare function saveBytesToDevice(
   filename: string,
-  text: string,
+  bytes: Uint8Array,
   mimeType: string,
 ): Promise<void>
 

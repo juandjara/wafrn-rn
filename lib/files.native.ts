@@ -1,11 +1,11 @@
 import { Platform } from 'react-native'
 import { Paths, Directory, File } from 'expo-file-system'
 import {
-  saveToLibraryAsync,
-  createAlbumAsync,
+  Album,
+  Asset,
   getPermissionsAsync,
   requestPermissionsAsync,
-} from 'expo-media-library/legacy'
+} from 'expo-media-library'
 import * as Device from 'expo-device'
 import { getUserAgent, handleFetchError } from './http'
 
@@ -50,9 +50,10 @@ async function saveToDevice(localUri: string) {
   await ensureMediaLibraryPermission()
   if (Platform.OS === 'android') {
     // write to Pictures/WAFRN instead of DCIM
-    await createAlbumAsync(ALBUM_NAME, undefined, false, localUri)
+    await Album.create(ALBUM_NAME, [localUri])
   } else {
-    await saveToLibraryAsync(localUri)
+    // saving into an album on iOS needs full library access, we only ask for write access
+    await Asset.create(localUri)
   }
 }
 
@@ -115,16 +116,15 @@ export async function writeBase64ToCache(
   return file.uri
 }
 
-export async function saveTextToDevice(
+export async function saveBytesToDevice(
   filename: string,
-  text: string,
+  bytes: Uint8Array,
   _mimeType: string,
 ): Promise<void> {
   ensureCacheDir()
   const file = new File(getCachePath(), filename)
-  await file.write(text)
-  await ensureMediaLibraryPermission()
-  await saveToLibraryAsync(file.uri)
+  await file.write(bytes)
+  await saveToDevice(file.uri)
 }
 
 export async function fetchToLocalUri(

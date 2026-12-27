@@ -76,12 +76,12 @@ export async function writeBase64ToCache(
   return URL.createObjectURL(blob)
 }
 
-export async function saveTextToDevice(
+export async function saveBytesToDevice(
   filename: string,
-  text: string,
+  bytes: Uint8Array,
   mimeType: string,
 ): Promise<void> {
-  const blob = new Blob([text], { type: mimeType })
+  const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type: mimeType })
   triggerBrowserDownload(URL.createObjectURL(blob), filename)
 }
 
