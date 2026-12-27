@@ -86,7 +86,14 @@ type PostDetailItemData =
 // use the old full client-side pagination model for servers without paginated thread support
 export default function PostDetailScreen() {
   const { env } = useAuth()
-  return env?.ENABLE_PAGINATED_THREADS ? <PostDetail /> : <LegacyPostDetail />
+  const { postid } = useLocalSearchParams<{ postid: string }>()
+
+  // the key resets pagination and scroll state when navigating between posts on a thread
+  return env?.ENABLE_PAGINATED_THREADS ? (
+    <PostDetail key={postid} />
+  ) : (
+    <LegacyPostDetail key={postid} />
+  )
 }
 
 function PostDetail() {
@@ -101,7 +108,7 @@ function PostDetail() {
 
   // FlatList jumps if rows are prepended while scrolling,
   // so reaching the top only marks that ancestors are wanted
-  const needsAncestors = useRef(false)
+  const needsAncestors = useRef(true)
 
   // and they are shown or loaded once the scroll comes to rest
   const [ancestorsShown, setAncestorsShown] = useState(false)
@@ -277,18 +284,12 @@ function PostDetail() {
   )
 
   useLayoutEffect(() => {
-    setAncestorsShown(false)
-    needsAncestors.current = true
-
-    // scroll to the top on next frame
+    // on next frame, scroll past the ancestors spinner to the main post
     if (mainPost?.id) {
       setTimeout(() => {
         listRef.current?.scrollToIndex({ index: 0, animated: false })
       })
     }
-
-    // run this effect everytime a new post is fetched
-    // like when navigating between posts on a thread
   }, [mainPost?.id])
 
   const header = (
