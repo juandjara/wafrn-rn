@@ -28,7 +28,7 @@ ENV PORT=3000
 # different from the app's dependency tree, only what the server needs
 RUN npm install --omit=dev --no-package-lock --no-fund --no-audit \
   express@5.2.1 \
-  @expo/server@0.7.5
+  expo-server@58.1.2
 
 COPY --from=build /app/dist ./dist
 COPY server.js ./

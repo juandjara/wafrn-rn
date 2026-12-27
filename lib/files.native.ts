@@ -5,7 +5,7 @@ import {
   createAlbumAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
-} from 'expo-media-library'
+} from 'expo-media-library/legacy'
 import * as Device from 'expo-device'
 import { getUserAgent, handleFetchError } from './http'
 
@@ -100,7 +100,7 @@ export async function getNamedUploadableFile({
   )
   dir.create({ intermediates: true })
   const copy = new File(dir, name)
-  new File(uri).copy(copy)
+  await new File(uri).copy(copy)
   return copy as unknown as Blob
 }
 
@@ -111,7 +111,7 @@ export async function writeBase64ToCache(
 ): Promise<string> {
   ensureCacheDir()
   const file = new File(getCachePath(), filename)
-  file.write(base64, { encoding: 'base64' })
+  await file.write(base64, { encoding: 'base64' })
   return file.uri
 }
 
@@ -122,7 +122,7 @@ export async function saveTextToDevice(
 ): Promise<void> {
   ensureCacheDir()
   const file = new File(getCachePath(), filename)
-  file.write(text)
+  await file.write(text)
   await ensureMediaLibraryPermission()
   await saveToLibraryAsync(file.uri)
 }

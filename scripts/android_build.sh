@@ -56,6 +56,7 @@ fi
 
 if [ "$env" == "dev" ]; then
   export NODE_ENV=development
+  export APP_VARIANT=development
   echo '> setting up development environment'
   pnpm run setup:dev
   pushd android
@@ -67,6 +68,7 @@ if [ "$env" == "dev" ]; then
 
 elif [ "$env" == "prod-google" ]; then
   export NODE_ENV=production
+  export APP_VARIANT=production
   echo '> setting up production environment'
   pnpm run setup:prod
   pushd android
@@ -77,6 +79,7 @@ elif [ "$env" == "prod-google" ]; then
 
 else
   export NODE_ENV=production
+  export APP_VARIANT=production
   echo '> setting up production (FOSS) environment'
   pnpm run setup:prod
 

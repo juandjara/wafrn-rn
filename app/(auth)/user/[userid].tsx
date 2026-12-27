@@ -163,7 +163,7 @@ export default function UserFeed() {
               )}
             </View>
           }
-          ListFooterComponent={hasNextPage ? <Loading /> : null}
+          ListFooterComponent={hasNextPage ? <Loading /> : undefined}
           {...FLATLIST_PERFORMANCE_CONFIG}
         />
       </View>

@@ -15,7 +15,7 @@ import {
 import { DashboardContextProvider } from '@/lib/contexts/DashboardContext'
 import { useQueryClient } from '@tanstack/react-query'
 import Loading from '../Loading'
-import { useScrollToTop, useFocusEffect } from '@react-navigation/native'
+import { useScrollToTop, useFocusEffect } from 'expo-router/react-navigation'
 import { useLayoutData } from '@/lib/postStore'
 import {
   FLATLIST_PERFORMANCE_CONFIG,
@@ -115,7 +115,7 @@ export default function Dashboard({
         keyExtractor={feedKeyExtractor}
         renderItem={itemRenderer}
         onEndReached={onEndReached}
-        ListFooterComponent={hasNextPage ? <Loading /> : null}
+        ListFooterComponent={hasNextPage ? <Loading /> : undefined}
         ListHeaderComponent={header}
         ListEmptyComponent={ListEmpty}
         contentInset={contentInset}

@@ -1,4 +1,7 @@
-import { ScrollViewStyleReset } from 'expo-router/html'
+import {
+  ScrollViewStyleReset,
+  useServerDocumentContext,
+} from 'expo-router/html'
 import type { PropsWithChildren } from 'react'
 import { Colors } from '@/constants/Colors'
 
@@ -6,8 +9,12 @@ import { Colors } from '@/constants/Colors'
  * Wraps every web page. Runs only in Node during static/server rendering.
  */
 export default function Root({ children }: PropsWithChildren) {
+  // headNodes and bodyNodes carry the page metadata, styles and JS bundles
+  const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } =
+    useServerDocumentContext()
+
   return (
-    <html lang="en">
+    <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -21,12 +28,14 @@ export default function Root({ children }: PropsWithChildren) {
             `,
           }}
         />
+        {headNodes}
       </head>
-      <body>
+      <body {...bodyAttributes}>
         <noscript>
           Please enable Javascript in order to use this webapp
         </noscript>
         {children}
+        {bodyNodes}
       </body>
     </html>
   )

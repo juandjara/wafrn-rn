@@ -17,7 +17,7 @@ import { formatTimeAgo } from '@/lib/formatters'
 import { FullNotification } from '@/lib/notifications'
 import { useLayoutData } from '@/lib/postStore'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
-import { useScrollToTop } from '@react-navigation/native'
+import { useScrollToTop } from 'expo-router/react-navigation'
 import { memo, useRef, useState, useTransition } from 'react'
 import { Text, View, FlatList, Pressable } from 'react-native'
 import QuoteRibbon from '@/components/ribbons/QuoteRibbon'
@@ -112,7 +112,7 @@ export default function NotificationList() {
           renderItem={({ item }) => <NotificationItem notification={item} />}
           onEndReached={() => hasNextPage && !isFetching && fetchNextPage()}
           onEndReachedThreshold={2}
-          ListFooterComponent={isFetching ? <Loading /> : null}
+          ListFooterComponent={isFetching ? <Loading /> : undefined}
           contentInset={{ bottom: bottomPadding }}
           maintainVisibleContentPosition={
             MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG

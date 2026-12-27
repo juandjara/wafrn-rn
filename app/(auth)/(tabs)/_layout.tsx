@@ -4,20 +4,26 @@ import { usePushNotifications } from '@/lib/push-notifications/push-notification
 import { useShareIntentHandler } from '@/lib/useShareIntentHandler'
 import { AntDesign, MaterialCommunityIcons } from '@expo/vector-icons'
 import { Tabs, usePathname } from 'expo-router'
-import { View, Text, Platform, useWindowDimensions } from 'react-native'
+import {
+  View,
+  Text,
+  Platform,
+  useWindowDimensions,
+  type ViewInstance,
+} from 'react-native'
 import { useCSSString } from '@/lib/cssVariables'
 import { Extrapolation } from 'react-native-reanimated'
 import {
   type BottomTabBarButtonProps,
   type BottomTabNavigationOptions,
-} from '@react-navigation/bottom-tabs'
+} from 'expo-router/js-tabs'
 import WigglyPressable from '@/components/WigglyPressable'
 import { useServiceAnnouncements } from '@/lib/serviceAnnouncements'
 import { useShowBottomBar } from '@/lib/styles'
 import { rootStyles } from '@/constants/Colors'
 
 export const unstable_settings = {
-  initialRouteName: 'index',
+  anchor: 'index',
 }
 
 const ICON_SIZE = 28
@@ -203,7 +209,7 @@ function TabButton({
       ) : null}
       <WigglyPressable
         {...props}
-        ref={ref as React.Ref<View>}
+        ref={ref as React.Ref<ViewInstance>}
         style={[
           style,
           {

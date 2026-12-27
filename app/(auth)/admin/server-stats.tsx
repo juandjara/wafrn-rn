@@ -17,7 +17,10 @@ export default function ServerStats() {
       />
       <ScrollView
         refreshControl={
-          <RefreshControl refreshing={isFetching} onRefresh={refetch} />
+          <RefreshControl
+            refreshing={isFetching}
+            onRefresh={() => void refetch()}
+          />
         }
       >
         {data && (
