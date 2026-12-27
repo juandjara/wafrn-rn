@@ -12,9 +12,10 @@ const QUERY_LIMIT = 4000
 
 export default function Search() {
   const { q } = useLocalSearchParams<{ q: string }>()
-  const query = decodeURIComponent(q || '')
-    .toLowerCase()
-    .slice(0, QUERY_LIMIT)
+  const term = decodeURIComponent(q || '').slice(0, QUERY_LIMIT)
+  const type = detectSearchType(term)
+  // URL paths can be case-sensitive
+  const query = type === SearchType.URL ? term : term.toLowerCase()
 
   const {
     value: recent,
@@ -37,7 +38,6 @@ export default function Search() {
 
   function renderResults() {
     if (query) {
-      const type = detectSearchType(q)
       if (type === SearchType.User) {
         return <SearchResultsUsers key={query} query={query} />
       } else {

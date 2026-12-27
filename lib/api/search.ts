@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { getEnvironmentStatic } from './auth'
 import { useFeedSettings } from './settings'
-import { getDashboardContextPage } from './dashboard'
+import { dedupeById, getDashboardContextPage } from './dashboard'
 import { getFeedData } from '../feeds'
 
 export enum SearchType {
@@ -60,15 +60,18 @@ export async function search({
   }
 
   const env = getEnvironmentStatic()
-  const json = await getJSON(
-    `${env?.API_URL}/v2/search?startScroll=${time}&term=${term}&page=${page}&user=${user}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      signal,
+  const params = new URLSearchParams({
+    startScroll: String(time),
+    term,
+    page: String(page),
+    user,
+  })
+  const json = await getJSON(`${env?.API_URL}/v2/search?${params.toString()}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  )
+    signal,
+  })
   const data = json as SearchResponse
   return {
     users: {
@@ -104,7 +107,13 @@ export function useSearch(query: string) {
         const data = list.posts
         const context = getDashboardContextPage(data)
         const feed = await getFeedData(context, data.posts, settings)
-        return { time, context, feed, isLastPage: data.posts.length === 0 }
+        return {
+          time,
+          context,
+          feed,
+          users: type === SearchType.URL ? list.users : undefined,
+          isLastPage: data.posts.length === 0,
+        }
       }
     },
     initialPageParam: {
@@ -125,6 +134,18 @@ export function useSearch(query: string) {
     },
     enabled: !!token && !!settings,
     staleTime: Infinity, // prevent re-fetching old data
+  })
+}
+
+export function getSearchResultUsers(pages: { users?: SearchData['users'] }[]) {
+  const results = pages.flatMap((page) => page.users ?? [])
+  const emojis = results.flatMap((r) => r.emojis ?? [])
+  const relations = results.flatMap((r) => r.userEmojiRelation ?? [])
+  return dedupeById(results.flatMap((r) => r.foundUsers ?? [])).map((user) => {
+    const ids = relations
+      .filter((e) => e.userId === user.id)
+      .map((e) => e.emojiId)
+    return { user, userEmojis: emojis.filter((e) => ids.includes(e.id)) }
   })
 }
 
@@ -163,7 +184,7 @@ export function detectSearchType(query: string) {
   if (query.startsWith('#')) {
     return SearchType.Tag
   }
-  if (query.startsWith('http')) {
+  if (/^https?:\/\//i.test(query)) {
     return SearchType.URL
   }
   if (query.startsWith('user:@') && query.includes(' #')) {

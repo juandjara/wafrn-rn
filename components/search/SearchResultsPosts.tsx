@@ -16,6 +16,7 @@ import { useCornerButtonAnimation } from '../CornerButton'
 import { KeyboardStickyView } from 'react-native-keyboard-controller'
 import { type FeedItem, feedKeyExtractor } from '@/lib/feeds'
 import FeedItemRenderer from '../dashboard/FeedItemRenderer'
+import SearchResultsUsers from './SearchResultsUsers'
 import { useScrollToTop } from 'expo-router/react-navigation'
 import { requestIdle } from '@/lib/requestIdle'
 
@@ -83,6 +84,11 @@ export default function SearchResultsPosts({
     }
   }, [lastPageIsEmpty, hasNextPage, isFetching, fetchNextPage])
 
+  // a URL can point to a profile instead of a post
+  if (pages.some((p) => p.users?.foundUsers.length)) {
+    return <SearchResultsUsers query={query} />
+  }
+
   return (
     <>
       <DashboardContextProvider data={context}>
@@ -103,7 +109,9 @@ export default function SearchResultsPosts({
             <View>
               {!isFetching && feedData?.length === 0 && (
                 <Text className="text-white text-center py-4">
-                  No posts found
+                  {type === SearchType.URL
+                    ? 'No results found'
+                    : 'No posts found'}
                 </Text>
               )}
             </View>

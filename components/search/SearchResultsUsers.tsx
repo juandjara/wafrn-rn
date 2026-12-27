@@ -1,5 +1,4 @@
-import { dedupeById } from '@/lib/api/dashboard'
-import { useSearch } from '@/lib/api/search'
+import { getSearchResultUsers, useSearch } from '@/lib/api/search'
 import { FlashList, FlashListRef } from '@shopify/flash-list'
 import { forwardRef, useMemo, useRef } from 'react'
 import { Text, View, ScrollViewProps, ScrollView } from 'react-native'
@@ -18,22 +17,10 @@ export default function SearchResultsUsers({ query }: { query: string }) {
   const { data, fetchNextPage, hasNextPage, isFetching, refetch } =
     useSearch(query)
 
-  const users = useMemo(() => {
-    const emojis = data?.pages.flatMap((page) => page.users!.emojis ?? []) || []
-    const emojiUserRelation =
-      data?.pages.flatMap((page) => page.users!.userEmojiRelation ?? []) || []
-    const users = dedupeById(
-      data?.pages.flatMap((page) => page.users!.foundUsers ?? []) || [],
-    )
-    return users.map((user) => {
-      const ids =
-        emojiUserRelation
-          .filter((e) => e.userId === user.id)
-          .map((e) => e.emojiId) || []
-      const userEmojis = emojis.filter((e) => ids.includes(e.id)) || []
-      return { user, userEmojis }
-    })
-  }, [data?.pages])
+  const users = useMemo(
+    () => getSearchResultUsers(data?.pages ?? []),
+    [data?.pages],
+  )
 
   const listRef = useRef<FlashListRef<(typeof users)[number]>>(null)
 
