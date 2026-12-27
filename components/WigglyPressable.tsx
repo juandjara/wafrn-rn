@@ -1,4 +1,4 @@
-import { View, Pressable, PressableProps } from 'react-native'
+import { Pressable, type PressableProps, type ViewInstance } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -13,7 +13,7 @@ export default function WigglyPressable({
   onPressIn,
   onPressOut,
   ...props
-}: PressableProps & React.RefAttributes<View>) {
+}: Omit<PressableProps, 'ref'> & React.RefAttributes<ViewInstance>) {
   const scale = useSharedValue(1)
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],

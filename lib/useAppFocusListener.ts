@@ -15,7 +15,7 @@ export default function useAppFocusListener(
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextAppState) => {
       if (
-        previousAppState.current.match(/inactive|background/) &&
+        previousAppState.current?.match(/inactive|background/) &&
         nextAppState === 'active'
       ) {
         callbackRef.current()

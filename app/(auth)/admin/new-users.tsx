@@ -30,7 +30,10 @@ export default function NewUsers() {
       <ScrollView
         style={{ opacity: isFetching ? 0.5 : 1 }}
         refreshControl={
-          <RefreshControl refreshing={mutation.isPending} onRefresh={refetch} />
+          <RefreshControl
+            refreshing={mutation.isPending}
+            onRefresh={() => void refetch()}
+          />
         }
       >
         {data?.length === 0 && !isFetching && (

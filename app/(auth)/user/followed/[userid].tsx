@@ -49,7 +49,7 @@ export default function Followed() {
             </View>
           )
         }}
-        ListFooterComponent={isFetching ? <Loading /> : null}
+        ListFooterComponent={isFetching ? <Loading /> : undefined}
       />
     </View>
   )

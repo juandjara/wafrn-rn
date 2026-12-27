@@ -10,7 +10,7 @@ const HEADER_HEIGHT = 72
 export default function ArticleRedirect() {
   const headerInset = useHeaderInset()
   const { slug } = useLocalSearchParams()
-  const segments = Array.isArray(slug) ? slug.join('/') : slug
+  const segments = Array.isArray(slug) ? slug.join('/') : (slug ?? '')
   const { data: postId, error, refetch } = useArticlePostId(segments)
 
   if (postId) {

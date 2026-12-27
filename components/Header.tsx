@@ -3,7 +3,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import Head from 'expo-router/head'
 import Constants from 'expo-constants'
-import { Platform, View, Text, Pressable, ViewStyle } from 'react-native'
+import { Platform, View, Text, Pressable } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 export const HEADER_HEIGHT = 64
@@ -29,7 +29,7 @@ export default function Header({
   left?: React.ReactNode
   right?: React.ReactNode
   transparent?: boolean
-  style?: ViewStyle
+  style?: React.ComponentProps<typeof Animated.View>['style']
 }) {
   const sx = useSafeAreaPadding()
   const appName = Constants.expoConfig?.name ?? 'Wafrn'

@@ -5,7 +5,9 @@ const versionName = pkg.version
 const [major, minor, patch] = versionName.split('.').map(Number)
 const versionNumber = major * 1000000 + minor * 1000 + patch
 
-const isDev = process.env.NODE_ENV === 'development'
+// Expo CLI overrides NODE_ENV on its own, so the app variant needs its own variable.
+// Anything that is not explicitly development is production, so a release can never get the dev identity.
+const isDev = process.env.APP_VARIANT === 'development'
 const appId = isDev ? 'dev.djara.wafrn_rn.dev' : 'dev.djara.wafrn_rn'
 const name = isDev ? 'Wafrn Dev' : 'Wafrn'
 const description =
@@ -21,6 +23,16 @@ const plugins = [
   'expo-router',
   'expo-secure-store',
   'expo-font',
+  [
+    'expo-splash-screen',
+    {
+      image: './assets/images/wafrn-logo.png',
+      resizeMode: 'contain',
+      backgroundColor: '#151718',
+      android: { imageWidth: 200 },
+      ios: { enableFullScreenImage_legacy: true },
+    },
+  ],
   '@react-native-community/datetimepicker',
   [
     'expo-video',
@@ -104,11 +116,6 @@ export default {
     icon,
     scheme: 'wafrn',
     userInterfaceStyle: 'dark',
-    splash: {
-      image: './assets/images/wafrn-logo.png',
-      resizeMode: 'contain',
-      backgroundColor: '#151718',
-    },
     platforms: ['ios', 'android', 'web'],
     ios: {
       supportsTablet: true,

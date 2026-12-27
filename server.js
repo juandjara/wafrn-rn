@@ -1,6 +1,6 @@
 const path = require('node:path')
 const express = require('express')
-const { createRequestHandler } = require('@expo/server/adapter/express')
+const { createRequestHandler } = require('expo-server/adapter/express')
 
 const dist = path.join(__dirname, 'dist')
 const client = path.join(dist, 'client')
