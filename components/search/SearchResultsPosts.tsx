@@ -16,7 +16,7 @@ import { useCornerButtonAnimation } from '../CornerButton'
 import { KeyboardStickyView } from 'react-native-keyboard-controller'
 import { type FeedItem, feedKeyExtractor } from '@/lib/feeds'
 import FeedItemRenderer from '../dashboard/FeedItemRenderer'
-import { useScrollToTop } from '@react-navigation/native'
+import { useScrollToTop } from 'expo-router/react-navigation'
 import { requestIdle } from '@/lib/requestIdle'
 
 function renderItem({ item }: { item: any }) {

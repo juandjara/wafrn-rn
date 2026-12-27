@@ -1,0 +1,17 @@
+diff --git a/plugin/build/ios/withIosAppEntitlements.js b/plugin/build/ios/withIosAppEntitlements.js
+index 0633a61..1d1b986 100644
+--- a/plugin/build/ios/withIosAppEntitlements.js
++++ b/plugin/build/ios/withIosAppEntitlements.js
+@@ -8,8 +8,10 @@ const withAppEntitlements = (config, parameters) => {
+         const appIdentifier = config.ios?.bundleIdentifier;
+         const existing = config.modResults["com.apple.security.application-groups"];
+         config.modResults["com.apple.security.application-groups"] = [
+-            (0, constants_1.getAppGroup)(appIdentifier, parameters),
+-            ...(Array.isArray(existing) ? existing : []),
++            ...new Set([
++                (0, constants_1.getAppGroup)(appIdentifier, parameters),
++                ...(Array.isArray(existing) ? existing : []),
++            ]),
+         ];
+         return config;
+     });

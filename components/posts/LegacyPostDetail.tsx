@@ -321,7 +321,7 @@ export default function LegacyPostDetail() {
           }}
           keyExtractor={keyExtractor}
           maintainVisibleContentPosition={
-            isFetching ? null : MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG
+            isFetching ? undefined : MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG
           }
           refreshing={isFetching}
           onRefresh={refetch}
@@ -331,7 +331,9 @@ export default function LegacyPostDetail() {
           onEndReachedThreshold={0.1}
           onMomentumScrollEnd={bumpMaxParentsIfNeeded}
           onScrollToTop={onScrollToTop} // only on iOS
-          ListHeaderComponent={maxParents < postCount - 1 ? <Loading /> : null}
+          ListHeaderComponent={
+            maxParents < postCount - 1 ? <Loading /> : undefined
+          }
           ListFooterComponent={
             maxReplies < replyCount ? (
               <Loading />

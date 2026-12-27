@@ -56,8 +56,7 @@ def createStripTaskForVariant(variantName, libDir) {
         doLast {
             def soFiles = fileTree(dir: file(libDir), include: '**/*.so')
             if (soFiles.isEmpty()) {
-                println "No .so files found to strip for ${variantName}."
-                return
+                throw new GradleException("reproducible-builds: no .so files found in ${libDir}. AGP probably moved this folder, update the path.")
             }
             def stripPath = getLLVMStrip()
             println "Stripping NT_GNU_BUILD_ID from ${soFiles.files.size()} .so files for ${variantName}"
@@ -97,8 +96,7 @@ def normalizeGlideIndexer = { File file ->
     if (!(file.name.startsWith('GlideIndexer_') && file.name.endsWith('.kt'))) return
     def matcher = file.text =~ /(?s)@Index\(modules = \[(.+?)\]\)/
     if (!matcher.find()) {
-        logger.warn("reproducible-builds: GlideIndexer format changed in ${file}; skipping. Inspect and update the patch.")
-        return
+        throw new GradleException("reproducible-builds: GlideIndexer format changed in ${file}. Inspect and update the patch.")
     }
     def modules = matcher.group(1).findAll(/"([^"]+)"/) { it[1] }.sort()
     def newContent = """package com.bumptech.glide.`annotation`.ksp
@@ -133,7 +131,7 @@ def normalizeGeneratedAppGlideModuleImpl = { File file ->
                 i++
             }
             if (!unknown.isEmpty()) {
-                logger.warn("reproducible-builds: unexpected lines inside GeneratedAppGlideModuleImpl.registerComponents — preserving verbatim. Inspect: ${unknown}")
+                throw new GradleException("reproducible-builds: unexpected lines inside GeneratedAppGlideModuleImpl.registerComponents. Inspect: ${unknown}")
             }
             out.addAll(libraryCalls.sort())
             out.addAll(unknown)
@@ -161,10 +159,16 @@ gradle.projectsEvaluated {
             kspTask.doLast {
                 def kspDir = new File(sub.projectDir, "build/generated/ksp")
                 println "reproducible-builds: doLast fired for ${kspTask.path}, kspDir=${kspDir}, exists=${kspDir.exists()}"
-                if (!kspDir.exists()) return
-                kspDir.eachFileRecurse { file ->
-                    normalizeGlideIndexer(file)
-                    normalizeGeneratedAppGlideModuleImpl(file)
+                def glideFiles = 0
+                if (kspDir.exists()) {
+                    kspDir.eachFileRecurse { file ->
+                        if (file.name.startsWith('GlideIndexer_') || file.name == 'GeneratedAppGlideModuleImpl.kt') glideFiles++
+                        normalizeGlideIndexer(file)
+                        normalizeGeneratedAppGlideModuleImpl(file)
+                    }
+                }
+                if (sub.name == 'expo-image' && glideFiles == 0) {
+                    throw new GradleException("reproducible-builds: no Glide KSP output found in ${kspDir}. Inspect and update the patch.")
                 }
             }
         }

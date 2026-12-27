@@ -349,7 +349,7 @@ function PostDetail() {
           }}
           keyExtractor={keyExtractor}
           maintainVisibleContentPosition={
-            isRefreshing ? null : MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG
+            isRefreshing ? undefined : MAINTAIN_VISIBLE_CONTENT_POSITION_CONFIG
           }
           refreshing={isRefreshing}
           onRefresh={refresh}
@@ -359,7 +359,7 @@ function PostDetail() {
           onEndReachedThreshold={0.1}
           onMomentumScrollEnd={loadAncestorsIfNeeded}
           onScrollToTop={onScrollToTop} // only on iOS
-          ListHeaderComponent={hasMoreAncestors ? <Loading /> : null}
+          ListHeaderComponent={hasMoreAncestors ? <Loading /> : undefined}
           ListFooterComponent={
             hasNextPage ? (
               <Loading />

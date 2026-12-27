@@ -71,9 +71,12 @@ export const interactionIconCn =
  * dont'each register an event listener the way `useWindowDimensions` does.
  */
 const windowAtom = createAtom(Dimensions.get('window'))
-Dimensions.addEventListener('change', ({ window }) => {
-  windowAtom.set(window)
-})
+Dimensions.addEventListener(
+  'change',
+  ({ window }: { window: ReturnType<typeof Dimensions.get> }) => {
+    windowAtom.set(window)
+  },
+)
 
 export function useWindowWidth() {
   const { width } = useAtom(windowAtom)

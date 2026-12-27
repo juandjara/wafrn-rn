@@ -24,7 +24,7 @@ import { Colors } from '@/constants/Colors'
 import { queryClient } from '@/lib/queryClient'
 import HtmlEngineProvider from '@/components/posts/HtmlEngineProvider'
 import { showToastSuccess } from '@/lib/toasts'
-import { DarkTheme, ThemeProvider } from '@react-navigation/native'
+import { DarkTheme, ThemeProvider } from 'expo-router/react-navigation'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { ShareIntentProvider } from 'expo-share-intent'
 import NetInfoRibbon from '@/components/NetInfoRibbon'
@@ -51,21 +51,28 @@ configureReanimatedLogger({
 // because the web fallback fonts block the fontfaceobserver readiness detection
 // and it times out never being set to ready.
 // This makes all icon fonts loaded for the first time an icon is rendered
-if (Platform.OS === 'web') {
-  Font.loadAsync({
-    ...AntDesign.font,
-    ...Feather.font,
-    ...FontAwesome6.font,
-    ...Foundation.font,
-    ...Ionicons.font,
-    ...MaterialCommunityIcons.font,
-    ...MaterialIcons.font,
-    ...Octicons.font,
-  }).catch(() => {
+const webIconFonts = {
+  ...AntDesign.font,
+  ...Feather.font,
+  ...FontAwesome6.font,
+  ...Foundation.font,
+  ...Ionicons.font,
+  ...MaterialCommunityIcons.font,
+  ...MaterialIcons.font,
+  ...Octicons.font,
+}
+const isWebServer = Platform.OS === 'web' && typeof window === 'undefined'
+
+function loadWebIconFonts() {
+  Font.loadAsync(webIconFonts).catch(() => {
     // fontfaceobserver may reject because of detection resistance or duplicated font rules
     // but fonts might still be loaded
     console.error('Initial font loading for web failed')
   })
+}
+
+if (Platform.OS === 'web' && !isWebServer) {
+  loadWebIconFonts()
 }
 
 const styles = StyleSheet.create({
@@ -80,6 +87,11 @@ const styles = StyleSheet.create({
 })
 
 export default function RootLayout() {
+  // on the server fonts can only be registered while rendering a request
+  if (isWebServer) {
+    loadWebIconFonts()
+  }
+
   return (
     <KeyboardProvider>
       <QueryClientProvider client={queryClient}>

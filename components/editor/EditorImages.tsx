@@ -1,7 +1,7 @@
 import { Colors } from '@/constants/Colors'
 import { isVideo, MediaUploadVariables } from '@/lib/api/media'
 import { MaterialIcons } from '@expo/vector-icons'
-import { useTheme } from '@react-navigation/native'
+import { useTheme } from 'expo-router/react-navigation'
 import { useMutationState } from '@tanstack/react-query'
 import { clsx } from 'clsx'
 import { Image } from 'expo-image'
@@ -116,7 +116,7 @@ export default function ImageList({
               >
                 <MaterialIcons
                   name="arrow-back"
-                  color={theme.colors.text}
+                  color={theme.colors.text as string}
                   size={24}
                 />
               </Pressable>

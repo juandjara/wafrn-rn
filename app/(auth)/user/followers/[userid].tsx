@@ -120,7 +120,7 @@ export default function Followers() {
             </Pressable>
           )
         }}
-        ListFooterComponent={isFetching ? <Loading /> : null}
+        ListFooterComponent={isFetching ? <Loading /> : undefined}
       />
     </View>
   )
