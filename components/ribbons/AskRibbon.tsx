@@ -18,7 +18,7 @@ export default function AskRibbon({
       className={className}
       avatar={user ? formatAvatarUrl(user) : ''}
       name={user?.name ?? 'Anon'}
-      emojis={emojis ?? []}
+      emojis={emojis}
       link={user ? `/user/${user.url}` : ''}
       label="asked"
       icon={<FontAwesome name="envelope-o" color="white" size={20} />}

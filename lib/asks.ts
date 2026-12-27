@@ -4,16 +4,28 @@ import { getJSON } from './http'
 import { useAuth } from './contexts/AuthContext'
 import { showToastError, showToastSuccess } from './toasts'
 import { getEnvironmentStatic } from './api/auth'
-import { EmojiBase } from './api/emojis'
+import { EmojiBase, UserEmojiRelation } from './api/emojis'
 
 export type UserAsksData = {
   users: PostUser[]
   asks: PostAsk[]
+  emojis?: EmojiBase[]
+  userEmojiRelation?: UserEmojiRelation[]
 }
 
 export type Ask = PostAsk & {
   user?: PostUser
   userEmojis?: EmojiBase[]
+}
+
+function getAskerEmojis(userId: string, data: UserAsksData) {
+  if (!data.emojis || !data.userEmojiRelation) {
+    return undefined
+  }
+  const ids = data.userEmojiRelation
+    .filter((e) => e.userId === userId)
+    .map((e) => e.emojiId)
+  return data.emojis.filter((e) => ids.includes(e.id))
 }
 
 export async function getAsks(
@@ -37,6 +49,7 @@ export async function getAsks(
     return {
       ...ask,
       user,
+      userEmojis: getAskerEmojis(ask.userAsker, data),
     } satisfies Ask
   })
 }
