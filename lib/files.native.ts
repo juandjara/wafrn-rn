@@ -5,7 +5,7 @@ import {
   createAlbumAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
-} from 'expo-media-library'
+} from 'expo-media-library/legacy'
 import * as Device from 'expo-device'
 import { getUserAgent, handleFetchError } from './http'
 
