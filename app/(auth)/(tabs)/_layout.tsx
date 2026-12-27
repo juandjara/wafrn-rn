@@ -23,7 +23,7 @@ import { useShowBottomBar } from '@/lib/styles'
 import { rootStyles } from '@/constants/Colors'
 
 export const unstable_settings = {
-  initialRouteName: 'index',
+  anchor: 'index',
 }
 
 const ICON_SIZE = 28

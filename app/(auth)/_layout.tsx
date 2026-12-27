@@ -5,7 +5,7 @@ import { Redirect, Stack, useUnstableGlobalHref } from 'expo-router'
 import WebShell from '@/components/layout/WebShell'
 
 export const unstable_settings = {
-  initialRouteName: '(tabs)',
+  anchor: '(tabs)',
 }
 
 export default function ProtectedLayout() {
