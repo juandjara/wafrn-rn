@@ -9,6 +9,12 @@ export const BSKY_HOST = 'bsky.app'
 export const BSKY_URL = `https://${BSKY_HOST}`
 export const BR = '\n'
 
+/** Converts at://<did>/app.bsky.feed.post/<postId> into its web url */
+export function getBskyPostUrl(bskyUri: string, host = BSKY_HOST) {
+  const [did, , postId] = bskyUri.replace('at://', '').split('/')
+  return `https://${host}/profile/${did}/post/${postId}`
+}
+
 /**
  * Compute styles for content headings.
  * Leading sizes come from CSS variables at `@theme static` in styles/global.css.

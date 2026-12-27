@@ -21,7 +21,8 @@ import {
 } from './settings'
 import { PrivacyLevel } from './privacy'
 import { Timestamps } from './types'
-import { collapseWhitespace, replaceInlineImages } from './html'
+import { getEnvironmentStatic } from './auth'
+import { collapseWhitespace, getBskyPostUrl, replaceInlineImages } from './html'
 import {
   getCachedPluraldawnSystem,
   PluraldawnMember,
@@ -641,6 +642,21 @@ function getHiddenUserIds(
   return [...new Set([...mutedIds, ...blockedIds])]
 }
 
+/**
+ * Every url a post can be linked by.
+ * Mastodon links quotes by `displayUrl`, other software by `remotePostId`.
+ * Bluesky and local posts may have neither.
+ */
+function getKnownPostUrls(post: Post) {
+  const { BASE_URL } = getEnvironmentStatic()
+  return [
+    post.remotePostId,
+    post.displayUrl,
+    post.bskyUri ? getBskyPostUrl(post.bskyUri) : null,
+    `${BASE_URL}/fediverse/post/${post.id}`,
+  ].filter((url) => !!url) as string[]
+}
+
 export type DerivedPostData = ReturnType<typeof getDerivedPostState>
 
 export function getDerivedPostState(
@@ -711,8 +727,8 @@ export function getDerivedPostState(
   const hiddenLinks = medias
     .filter((m) => m.mediaType === 'text/html')
     .map((m) => m.url)
-  if (quotedPost?.remotePostId) {
-    hiddenLinks.push(quotedPost.remotePostId)
+  if (quotedPost) {
+    hiddenLinks.push(...getKnownPostUrls(quotedPost))
   }
 
   let mentionedUsers = [] as PostUser[]

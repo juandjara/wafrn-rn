@@ -16,7 +16,7 @@ import {
 } from './posts.types'
 import { PrivacyLevel } from './privacy'
 import { getEnvironmentStatic, getInstanceApiUrl } from './auth'
-import { BSKY_HOST } from './html'
+import { BSKY_HOST, getBskyPostUrl } from './html'
 import { EditorImage } from '../editor'
 import { useAccounts } from './user'
 import { router } from 'expo-router'
@@ -539,10 +539,7 @@ export function getRemotePostUrl(post: Post, atprotoHost = BSKY_HOST) {
     return post.remotePostId
   }
   if (post.bskyUri) {
-    const parts = post.bskyUri.replace('at://', '').split('/')
-    const did = parts[0]
-    const postId = parts[2]
-    return `https://${atprotoHost}/profile/${did}/post/${postId}`
+    return getBskyPostUrl(post.bskyUri, atprotoHost)
   }
   return null
 }
