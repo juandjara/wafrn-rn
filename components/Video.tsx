@@ -15,8 +15,19 @@ import Animated, {
 } from 'react-native-reanimated'
 import { Ionicons } from '@expo/vector-icons'
 import { clsx } from 'clsx'
-import type { VideoPlayerStatus } from 'expo-video'
+import type { VideoPlayer, VideoPlayerStatus } from 'expo-video'
 import { Colors } from '@/constants/Colors'
+
+// expo-video is controlled by assigning to player properties, but React Compiler
+// skips components that assign to a value returned from a hook
+
+function setNowPlayingNotification(player: VideoPlayer, enabled: boolean) {
+  player.showNowPlayingNotification = enabled
+}
+
+function toggleMuted(player: VideoPlayer) {
+  player.muted = !player.muted
+}
 
 export default function Video({
   title,
@@ -87,11 +98,11 @@ export default function Video({
   useEventListener(player, 'playingChange', (ev) => {
     setIsPlaying(ev.isPlaying)
     if (ev.isPlaying) {
-      player.showNowPlayingNotification = true
+      setNowPlayingNotification(player, true)
     }
   })
   useEventListener(player, 'playToEnd', () => {
-    player.showNowPlayingNotification = false
+    setNowPlayingNotification(player, false)
   })
   useEventListener(player, 'timeUpdate', (ev) => {
     // Only update currentTime state when controls are visible (bars are updated with animations)
@@ -127,7 +138,7 @@ export default function Video({
   }
 
   function toggleMute() {
-    player.muted = !player.muted
+    toggleMuted(player)
   }
 
   function skipForward() {

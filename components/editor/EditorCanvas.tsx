@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import {
   LayoutChangeEvent,
   Modal,
@@ -14,9 +14,9 @@ import ColorPicker from './ColorPicker'
 import { clsx } from 'clsx'
 import Animated from 'react-native-reanimated'
 import {
-  Gesture,
   GestureDetector,
   GestureHandlerRootView,
+  usePanGesture,
 } from 'react-native-gesture-handler'
 import { Colors } from '@/constants/Colors'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
@@ -141,31 +141,27 @@ export default function EditorCanvas({
 
   const currentD = pointsToD(currentPoints)
 
-  const gesture = useMemo(
-    () =>
-      Gesture.Pan()
-        .minDistance(1)
-        .maxPointers(1)
-        .onStart((ev) => {
-          const pts = [{ x: ev.x, y: ev.y }]
-          currentPointsRef.current = pts
-        })
-        .onUpdate((ev) => {
-          const pts = currentPointsRef.current.concat({ x: ev.x, y: ev.y })
-          currentPointsRef.current = pts
-          setCurrentPoints(pts)
-        })
-        .onEnd(() => {
-          const d = pointsToD(currentPointsRef.current)
-          if (d) {
-            setPaths((prevPaths) => [...prevPaths, { d, mode, color }])
-          }
-          currentPointsRef.current = []
-          setCurrentPoints([])
-        })
-        .runOnJS(true),
-    [mode, color],
-  )
+  const gesture = usePanGesture({
+    minDistance: 1,
+    maxPointers: 1,
+    runOnJS: true,
+    onActivate: (ev) => {
+      currentPointsRef.current = [{ x: ev.x, y: ev.y }]
+    },
+    onUpdate: (ev) => {
+      const pts = currentPointsRef.current.concat({ x: ev.x, y: ev.y })
+      currentPointsRef.current = pts
+      setCurrentPoints(pts)
+    },
+    onDeactivate: () => {
+      const d = pointsToD(currentPointsRef.current)
+      if (d) {
+        setPaths((prevPaths) => [...prevPaths, { d, mode, color }])
+      }
+      currentPointsRef.current = []
+      setCurrentPoints([])
+    },
+  })
 
   function close() {
     setOpen(false)

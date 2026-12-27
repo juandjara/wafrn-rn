@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import useSafeAreaPadding from '@/lib/useSafeAreaPadding'
 import Header, { useHeaderInset } from '@/components/Header'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   showToastDarkSouls,
   showToastInfo,
@@ -33,19 +33,23 @@ const SUCCESS_MESSAGES = [
   'You win! Now go tell your friends you are a winner',
 ]
 
+function rollDie() {
+  return Math.floor(Math.random() * 6) + 1
+}
+
 export default function RollScreen() {
   const sx = useSafeAreaPadding()
   const headerInset = useHeaderInset()
   const [rolls, setRolls] = useState<number[]>([])
   const [isRolling, setIsRolling] = useState(false)
   const [isDead, setIsDead] = useState(false)
-  const movingValue = useRef(new Animated.Value(0)).current
+  const [movingValue] = useState(() => new Animated.Value(0))
   const rotation = movingValue.interpolate({
     inputRange: [0, 1],
     outputRange: ['0deg', '360deg'],
   })
 
-  const animation = useRef(
+  const [animation] = useState(() =>
     Animated.loop(
       Animated.timing(movingValue, {
         toValue: 1,
@@ -54,10 +58,10 @@ export default function RollScreen() {
         easing: Easing.linear,
       }),
     ),
-  ).current
+  )
 
   function processRoll() {
-    const newRoll = Math.min(6, Math.round(Math.random() * 5) + 1)
+    const newRoll = rollDie()
     setRolls([...rolls, newRoll])
 
     if (newRoll === 6) {

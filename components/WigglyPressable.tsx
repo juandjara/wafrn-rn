@@ -24,11 +24,11 @@ export default function WigglyPressable({
       style={[style, animatedStyle]}
       onPressIn={(event) => {
         onPressIn?.(event)
-        scale.value = withSpring(0.85, WigglySpringConfig)
+        scale.set(withSpring(0.85, WigglySpringConfig))
       }}
       onPressOut={(event) => {
         onPressOut?.(event)
-        scale.value = withSpring(1, WigglySpringConfig)
+        scale.set(withSpring(1, WigglySpringConfig))
       }}
       {...props}
     />

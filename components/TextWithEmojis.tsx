@@ -10,7 +10,7 @@ const EMOJI_REGEX = /:[a-zA-Z0-9_]+:/g
 const LINE_HEIGHT_RATIO = 1.75
 
 export default function TextWithEmojis({
-  text,
+  text: textProp,
   emojis,
   className,
   fontSize = 14,
@@ -20,9 +20,7 @@ export default function TextWithEmojis({
   emojis?: EmojiBase[]
   fontSize?: number
 } & TextProps) {
-  if (!text) {
-    text = ''
-  }
+  const text = textProp || ''
 
   const { data: instanceEmojis } = useInstanceEmojis()
 

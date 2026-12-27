@@ -118,7 +118,7 @@ export function usePushNotifications() {
     return () => {
       subscription.remove()
     }
-  }, [])
+  }, [refetchBadges])
 
   // react to last notification response independent of auth token or expo token loading state
   useEffect(() => {

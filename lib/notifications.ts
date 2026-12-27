@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { getJSON } from './http'
 import { useAuth } from './contexts/AuthContext'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -28,33 +27,26 @@ type NotificationsBadges = {
 export async function getNotificationBadges({
   token,
   signal,
-  time,
 }: {
   token: string
   signal: AbortSignal
-  time: number
 }) {
   const env = getEnvironmentStatic()
-  const json = await getJSON(
-    `${env?.API_URL}/v2/notificationsCount?startScroll=${time}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      signal,
+  const json = await getJSON(`${env?.API_URL}/v2/notificationsCount`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  )
+    signal,
+  })
   const data = json as NotificationsBadges
   return data
 }
 
 export function useNotificationBadges() {
   const { token } = useAuth()
-  const time = useMemo(() => Date.now(), [])
   return useQuery({
     queryKey: ['notificationsBadge'],
-    queryFn: ({ signal }) =>
-      getNotificationBadges({ token: token!, time, signal }),
+    queryFn: ({ signal }) => getNotificationBadges({ token: token!, signal }),
     enabled: !!token,
   })
 }

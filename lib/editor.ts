@@ -134,6 +134,7 @@ export function useEditorData() {
   })
   const { env } = useAuth()
   const me = useParsedToken()
+  const myUserId = me?.userId
   const {
     shareIntent: liveShareIntent,
     hasShareIntent,
@@ -239,7 +240,7 @@ export function useEditorData() {
       tags: autoTags,
       privacy: params.privacy ? Number(params.privacy) : defaultPrivacy,
       medias: [] as EditorImage[],
-      postingAs: me?.userId || '',
+      postingAs: myUserId || '',
       canQuote: defaultCanQuote !== InteractionControl.NoOne,
       canReply:
         params.type === 'reply' ? InteractionControl.SameAsOp : defaultCanReply,
@@ -313,8 +314,8 @@ export function useEditorData() {
         // when replying directly to a top-level quote, neither that author
         // nor anyone mentioned inside the quoted post belongs in the reply
         const usersToIgnore = new Set<string>()
-        if (me?.userId) {
-          usersToIgnore.add(me.userId)
+        if (myUserId) {
+          usersToIgnore.add(myUserId)
         }
         if (replyPost.hierarchyLevel <= 1) {
           const quoteRelation = reply.quotes.find(
@@ -334,7 +335,7 @@ export function useEditorData() {
         }
 
         const mentionIds = new Set<string>()
-        if (userId !== me?.userId) {
+        if (userId !== myUserId) {
           mentionIds.add(userId)
         }
         for (const mention of reply.mentions) {
@@ -451,7 +452,7 @@ export function useEditorData() {
       sharedMedias,
     }
   }, [
-    me?.userId,
+    myUserId,
     env?.BASE_URL,
     asks,
     reply,

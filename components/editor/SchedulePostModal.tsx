@@ -23,12 +23,17 @@ export default function SchedulePostModal({
   const [datepickerOpen, setDatepickerOpen] = useState<'date' | 'time' | null>(
     null,
   )
-  const now = Date.now()
+  const [now, setNow] = useState(() => Date.now())
   const today = new Date(now)
   const [datetime, setDatetime] = useState(now + ONE_DAY)
   const dateIsValid = datetime > now
 
   function schedule() {
+    const pressedAt = Date.now()
+    if (datetime <= pressedAt) {
+      setNow(pressedAt)
+      return
+    }
     onPublish({
       publishAt: datetime,
     })

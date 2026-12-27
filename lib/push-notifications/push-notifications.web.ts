@@ -3,13 +3,13 @@ export function usePushNotifications() {
 }
 
 type Distributor = {
-  id: string;
-  name?: string;
-  icon?: string;
-  isInternal?: boolean;
-  isSaved?: boolean;
-  isConnected?: boolean;
-};
+  id: string
+  name?: string
+  icon?: string
+  isInternal?: boolean
+  isSaved?: boolean
+  isConnected?: boolean
+}
 
 export function getSavedDistributor(): string | null {
   return null
@@ -24,4 +24,3 @@ export function saveDistributor(distributorId: string | null) {}
 
 // explicit noop
 export function registerDevice(vapidKey: string, userId: string) {}
-

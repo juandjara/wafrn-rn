@@ -203,7 +203,8 @@ export default function LegacyPostDetail() {
   // has a bug that causes the content to jump around if too many items are getting
   // prepended at once. It also jumps around if items get prepended during scroll.
   // To work around this, we prepend rows after scroll bumps against the top and rests.
-  const needsBumpMaxParents = useRef(false)
+  // Starts as true so the first scroll event reveals the first chunk.
+  const needsBumpMaxParents = useRef(true)
 
   const bumpMaxParentsIfNeeded = useCallback(() => {
     if (needsBumpMaxParents.current) {
@@ -245,22 +246,12 @@ export default function LegacyPostDetail() {
   )
 
   useLayoutEffect(() => {
-    // reset pagination when a new post is fetched
-    setMaxParents(0)
-    setMaxReplies(REPLIES_CHUNK_SIZE)
-
-    // make it so on the next scroll event, we bump the max parents without disturbing the current scroll position
-    needsBumpMaxParents.current = true
-
-    // scroll to the top on next frame
+    // on next frame, scroll past the ancestors spinner to the main post
     if (mainPost?.id) {
       setTimeout(() => {
         listRef.current?.scrollToIndex({ index: 0, animated: false })
       })
     }
-
-    // run this effect everytime a new post is fetched
-    // like when navigating between posts on a thread
   }, [mainPost?.id])
 
   const header = (
