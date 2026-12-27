@@ -1,0 +1,99 @@
+name: Build iOS App
+
+# Runs directly on our Mac (no container), so never add pull request triggers here.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 'Upload to TestFlight (off = only build and sign)'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+env:
+  CI: 'true'
+  LANG: en_US.UTF-8
+
+jobs:
+  build:
+    # the runner must be registered with the label "wafrn-ios:host"
+    runs-on: wafrn-ios
+    timeout-minutes: 60
+    steps:
+      - name: Set up tool paths
+        shell: bash
+        run: |
+          # a runner service does not read ~/.zshrc
+          echo "GEM_HOME=$HOME/.gem/brew-ruby" >> "$GITHUB_ENV"
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          echo "$HOME/Library/pnpm" >> "$GITHUB_PATH"
+          echo "/opt/homebrew/opt/ruby/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.gem/brew-ruby/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout repository
+        shell: bash
+        run: |
+          # full history and tags are needed for the changelog
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch -q --tags origin '+refs/heads/*:refs/remotes/origin/*'
+          git checkout -q --detach "$GITHUB_SHA"
+          git log -1 --oneline
+
+      - name: Check versions
+        shell: bash
+        run: |
+          xcodebuild -version
+          echo "node $(node --version), pnpm $(pnpm --version), $(ruby --version)"
+          version=$(node -p "require('./package.json').version")
+          plist=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' ios/Wafrn/Info.plist)
+          if [ "$plist" != "$version" ]; then
+            echo "Info.plist has version $plist but package.json has $version"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          BUNDLE_FROZEN=true bundle install
+
+      - name: Run TypeScript check
+        shell: bash
+        run: pnpm tsc
+
+      - name: Build, sign and upload
+        shell: bash
+        env:
+          GOOGLE_CLOUD_KEYS: ${{ secrets.GOOGLE_CLOUD_KEYS }}
+          APP_STORE_CONNECT_API_KEY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY }}
+          APP_STORE_CONNECT_API_KEY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_KEY_ID }}
+          APP_STORE_CONNECT_API_KEY_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ISSUER_ID }}
+          SKIP_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload != true && inputs.upload != 'true' }}
+        run: |
+          for name in GOOGLE_CLOUD_KEYS APP_STORE_CONNECT_API_KEY_KEY APP_STORE_CONNECT_API_KEY_KEY_ID APP_STORE_CONNECT_API_KEY_ISSUER_ID; do
+            if [ -z "${!name}" ]; then echo "Missing secret: $name"; exit 1; fi
+          done
+          (umask 077 && printf '%s' "$GOOGLE_CLOUD_KEYS" > gc_keys.json)
+          pnpm build:prod:ios
+
+      - name: Clean up signing files
+        if: always()
+        shell: bash
+        run: |
+          # fastlane makes its temporary keychain the default one, so put the normal one back
+          rm -f gc_keys.json
+          security default-keychain -s "$HOME/Library/Keychains/login.keychain-db"
+          tmp="$HOME/Library/Keychains/fastlane_tmp_keychain-db"
+          if [ -e "$tmp" ]; then security delete-keychain "$tmp"; fi
