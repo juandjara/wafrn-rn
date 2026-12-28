@@ -22,7 +22,7 @@ steps:
       CI: 'true'
       UNSIGNED_APK: '1'
       NODE_OPTIONS: '--openssl-legacy-provider --max_old_space_size=4096'
-      GRADLE_OPTS: '-Xmx2g -Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2 -Dkotlin.daemon.jvm.options=-Xmx512m'
+      GRADLE_OPTS: '-Xmx2g -Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2'
       BUILD_TYPE: ${CI_PIPELINE_DEPLOY_TARGET:-prod-foss}
     commands:
       # ── Node + Java (match F-Droid's Trixie build environment) ──
