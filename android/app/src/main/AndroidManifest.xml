@@ -118,18 +118,6 @@
       </intent-filter>
       <intent-filter android:autoVerify="true" data-generated="true">
         <action android:name="android.intent.action.VIEW"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/post/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/fediverse/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/blog/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/article/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/dashboard/search/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/activate/"/>
-        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/resetPassword/"/>
-        <category android:name="android.intent.category.BROWSABLE"/>
-        <category android:name="android.intent.category.DEFAULT"/>
-      </intent-filter>
-      <intent-filter android:autoVerify="true" data-generated="true">
-        <action android:name="android.intent.action.VIEW"/>
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/post/"/>
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/fediverse/"/>
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/blog/"/>
@@ -137,6 +125,18 @@
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/dashboard/search/"/>
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/activate/"/>
         <data android:scheme="https" android:host="vifrn.vilant.org" android:pathPrefix="/resetPassword/"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+      <intent-filter android:autoVerify="true" data-generated="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/post/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/fediverse/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/blog/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/article/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/dashboard/search/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/activate/"/>
+        <data android:scheme="https" android:host="homestuck.fr" android:pathPrefix="/resetPassword/"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
@@ -209,18 +209,6 @@
         <data android:scheme="https" android:host="dragonite.blog" android:pathPrefix="/dashboard/search/"/>
         <data android:scheme="https" android:host="dragonite.blog" android:pathPrefix="/activate/"/>
         <data android:scheme="https" android:host="dragonite.blog" android:pathPrefix="/resetPassword/"/>
-        <category android:name="android.intent.category.BROWSABLE"/>
-        <category android:name="android.intent.category.DEFAULT"/>
-      </intent-filter>
-      <intent-filter android:autoVerify="true" data-generated="true">
-        <action android:name="android.intent.action.VIEW"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/post/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/fediverse/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/blog/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/article/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/dashboard/search/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/activate/"/>
-        <data android:scheme="https" android:host="neo.tokyonight.city" android:pathPrefix="/resetPassword/"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
